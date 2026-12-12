@@ -1,0 +1,7 @@
+﻿m19x49-published-stock matched None [0.005333018476, 0.00712262414, 0.009188887571]
+   vs published on this mesh: {"ratios": [1.0, 1.0, 1.0], "mean_ratio": 1.0, "mean_improvement_percent": 0.0, "improves_at_all_lift_points": false}
+m19x49-best-stock matched None [0.005236146602, 0.007001716824, 0.009046474208]
+   vs published on this mesh: {"ratios": [0.9818354512672421, 0.9830248917219996, 0.9845015664954422], "mean_ratio": 0.9831206364948946, "mean_improvement_percent": 1.6879363505105438, "improves_at_all_lift_points": true}
+m19x49-best-twisted matched None [0.004894953284, 0.006633746436, 0.0086271807]
+   vs published on this mesh: {"ratios": [0.9178579271811246, 0.9313626980182055, 0.9388710693585218], "mean_ratio": 0.9293638981859506, "mean_improvement_percent": 7.063610181404945, "improves_at_all_lift_points": true}
+seconds 3347.2

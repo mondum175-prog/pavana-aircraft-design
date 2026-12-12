@@ -1,0 +1,105 @@
+{
+  "updated_utc": "2026-12-10T03:45:22.119199+00:00",
+  "phase": "plateau",
+  "generation": 9,
+  "workers": 0,
+  "trials": 137,
+  "matched": 137,
+  "plateau_history": [
+    0.9006416467042477,
+    0.8922284796756417,
+    0.8920796417208406,
+    0.8920796417208406,
+    0.8920788500533372,
+    0.8920788500533372,
+    0.8920788500533372,
+    0.8920780100755353,
+    0.8920780100755353
+  ],
+  "contract": {
+    "airfoil": "best",
+    "bound_deg": 4.0,
+    "base_twist": [
+      1.0078125,
+      -0.30850212200000005,
+      -2.7530864200000003
+    ],
+    "washout_ordering": true,
+    "model_sha256": "5609435aa7589d43ba467a31e751508ea71fd09c7ed4ba51cd7828325288bd72",
+    "reference": [
+      {
+        "target_cl": 0.3,
+        "cdiw": 0.004169025533,
+        "cmy": -0.096898031569
+      },
+      {
+        "target_cl": 0.35,
+        "cdiw": 0.005535843629,
+        "cmy": -0.097998061336
+      },
+      {
+        "target_cl": 0.4,
+        "cdiw": 0.007114947,
+        "cmy": -0.099038386928
+      }
+    ],
+    "quantum_deg": 0.001
+  },
+  "best": {
+    "mean_ratio_vs_published": 0.8920780100755353,
+    "improvement_percent": 10.792198992446467,
+    "twist_change_deg": {
+      "root": 0.582,
+      "kink": 1.819,
+      "tip": 4.0
+    },
+    "twist_deg": {
+      "root": 1.589812,
+      "kink": 1.510498,
+      "tip": 1.246914
+    },
+    "points": [
+      {
+        "target_cl": 0.3,
+        "status": "matched",
+        "actual_cl": 0.30000264553,
+        "cl_error": 2.6455300000116644e-06,
+        "alpha_deg": -1.5564203813,
+        "cdiw": 0.003636635468,
+        "cmy": -0.153740473243,
+        "receipt_path": "work\\twist-best-airfoil\\cases\\g0007-2f9abb2aa812\\am1p5564203813"
+      },
+      {
+        "target_cl": 0.35,
+        "status": "matched",
+        "actual_cl": 0.350001324855,
+        "cl_error": 1.3248550000399817e-06,
+        "alpha_deg": -1.0650800133,
+        "cdiw": 0.004949875413,
+        "cmy": -0.155068624797,
+        "receipt_path": "work\\twist-best-airfoil\\cases\\g0007-2f9abb2aa812\\am1p0650800133"
+      },
+      {
+        "target_cl": 0.4,
+        "status": "matched",
+        "actual_cl": 0.400011083469,
+        "cl_error": 1.1083468999972812e-05,
+        "alpha_deg": -0.5734929709,
+        "cdiw": 0.006473073481,
+        "cmy": -0.156333771824,
+        "receipt_path": "work\\twist-best-airfoil\\cases\\g0007-2f9abb2aa812\\am0p5734929709"
+      }
+    ],
+    "comparison": {
+      "ratios": [
+        0.8722986796828525,
+        0.8941501503166827,
+        0.9097852002270712
+      ],
+      "mean_ratio": 0.8920780100755353,
+      "mean_improvement_percent": 10.792198992446467,
+      "improves_at_all_lift_points": true
+    },
+    "case": "g0007-2f9abb2aa812"
+  }
+}

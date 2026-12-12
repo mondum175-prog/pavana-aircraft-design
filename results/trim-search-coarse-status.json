@@ -1,0 +1,110 @@
+{
+  "updated_utc": "2026-12-10T08:34:20.538915+00:00",
+  "phase": "plateau",
+  "generation": 15,
+  "trials": 213,
+  "scored": 213,
+  "feasible": 210,
+  "mesh": [
+    7,
+    17
+  ],
+  "plateau_history": [
+    0.917314918572759,
+    0.9167504143071721,
+    0.9166819310913037,
+    0.9166819310913037,
+    0.916611077561391,
+    0.9164475498838934,
+    0.9163838782569725,
+    0.9163077807964622,
+    0.9162868064713576,
+    0.9162868064713576,
+    0.9162868064713576,
+    0.9162868064713576
+  ],
+  "reference_trimmed_cdiw": [
+    0.004668177783,
+    0.006057866125,
+    0.00765877946
+  ],
+  "reference_static_margin": 0.16365855783231448,
+  "best": {
+    "mean_ratio_vs_published_trimmed": 0.9162868064713576,
+    "improvement_percent": 8.371319352864237,
+    "camber_controls_over_chord": [
+      0.0075,
+      -0.0111712,
+      0.002,
+      -0.002
+    ],
+    "camber_controls_normalised": [
+      1.0,
+      -0.993,
+      1.0,
+      -1.0
+    ],
+    "twist_change_deg": {
+      "root": -4.0,
+      "kink": -2.68,
+      "tip": -1.896
+    },
+    "twist_deg": {
+      "root": -2.992188,
+      "kink": -2.988502,
+      "tip": -4.649086
+    },
+    "static_margin": 0.14772350827034542,
+    "points": [
+      {
+        "target_cl": 0.3,
+        "status": "trimmed",
+        "steps": 2,
+        "alpha_deg": 4.99898651,
+        "tail_incidence_deg": -4.65858971,
+        "actual_cl": 0.300000087152,
+        "cdiw": 0.004169844983,
+        "cm_residual": -3.21199e-07,
+        "cl_residual": 8.715200000564138e-08,
+        "receipt_path": "work\\trim-search-coarse\\cases\\g0011-ed769b0ac6a3\\cl30-step2",
+        "within_control_limits": true
+      },
+      {
+        "target_cl": 0.35,
+        "status": "trimmed",
+        "steps": 2,
+        "alpha_deg": 5.49480127,
+        "tail_incidence_deg": -4.90624009,
+        "actual_cl": 0.350000313552,
+        "cdiw": 0.005565777754,
+        "cm_residual": -1.090177e-06,
+        "cl_residual": 3.135520000308034e-07,
+        "receipt_path": "work\\trim-search-coarse\\cases\\g0011-ed769b0ac6a3\\cl35-step2",
+        "within_control_limits": true
+      },
+      {
+        "target_cl": 0.4,
+        "status": "trimmed",
+        "steps": 2,
+        "alpha_deg": 5.99078607,
+        "tail_incidence_deg": -5.15022733,
+        "actual_cl": 0.400000570398,
+        "cdiw": 0.007175072067,
+        "cm_residual": -1.969922e-06,
+        "cl_residual": 5.703979999993614e-07,
+        "receipt_path": "work\\trim-search-coarse\\cases\\g0011-ed769b0ac6a3\\cl40-step2",
+        "within_control_limits": true
+      }
+    ],
+    "comparison": {
+      "ratios": [
+        0.8932489671205823,
+        0.9187686949750807,
+        0.9368427573184096
+      ],
+      "mean_ratio": 0.9162868064713576,
+      "improves_at_all_lift_points": true,
+      "feasible": true
+    }
+  }
+}

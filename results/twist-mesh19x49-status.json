@@ -1,0 +1,90 @@
+{
+  "updated_utc": "2026-12-10T06:42:09.277308+00:00",
+  "phase": "plateau",
+  "generation": 6,
+  "workers": 0,
+  "trials": 97,
+  "matched": 76,
+  "plateau_history": [
+    0.9222723390760597,
+    0.9197116376176534,
+    0.9196479774654797,
+    0.9196456858733214,
+    0.9196456858733214,
+    0.9196456858733214
+  ],
+  "contract": {
+    "airfoil": "best",
+    "bound_deg": 4.0,
+    "base_twist": [
+      1.0078125,
+      -0.30850212200000005,
+      -2.7530864200000003
+    ],
+    "washout_ordering": true,
+    "model_sha256": "5609435aa7589d43ba467a31e751508ea71fd09c7ed4ba51cd7828325288bd72",
+    "reference": "published airfoil at stock twist, re-measured on this mesh",
+    "quantum_deg": 0.001,
+    "mesh": [
+      19,
+      49
+    ]
+  },
+  "best": {
+    "mean_ratio_vs_published": 0.9196456858733214,
+    "improvement_percent": 8.03543141266786,
+    "twist_change_deg": {
+      "root": 0.959,
+      "kink": 1.555,
+      "tip": 4.0
+    },
+    "twist_deg": {
+      "root": 1.966812,
+      "kink": 1.246498,
+      "tip": 1.246914
+    },
+    "points": [
+      {
+        "target_cl": 0.3,
+        "status": "matched",
+        "actual_cl": 0.299999803576,
+        "cl_error": -1.9642400000963178e-07,
+        "alpha_deg": -2.4379787056,
+        "cdiw": 0.004833378427,
+        "cmy": -0.178454304002,
+        "receipt_path": "work\\twist-best-airfoil-mesh19x49\\cases\\g0003-7c9d4812f804\\am2p4379787056"
+      },
+      {
+        "target_cl": 0.35,
+        "status": "matched",
+        "actual_cl": 0.349999108181,
+        "cl_error": -8.918189999818082e-07,
+        "alpha_deg": -1.9382414588999999,
+        "cdiw": 0.006566021775,
+        "cmy": -0.180653993186,
+        "receipt_path": "work\\twist-best-airfoil-mesh19x49\\cases\\g0003-7c9d4812f804\\am1p9382414589"
+      },
+      {
+        "target_cl": 0.4,
+        "status": "matched",
+        "actual_cl": 0.40000013352,
+        "cl_error": 1.3352000000077524e-07,
+        "alpha_deg": -1.4425583414,
+        "cdiw": 0.008552755765,
+        "cmy": -0.183260661849,
+        "receipt_path": "work\\twist-best-airfoil-mesh19x49\\cases\\g0003-7c9d4812f804\\am1p4425583414"
+      }
+    ],
+    "comparison": {
+      "ratios": [
+        0.9063137602540674,
+        0.921854364247138,
+        0.9307689331187587
+      ],
+      "mean_ratio": 0.9196456858733214,
+      "mean_improvement_percent": 8.03543141266786,
+      "improves_at_all_lift_points": true
+    },
+    "case": "g0003-7c9d4812f804"
+  }
+}

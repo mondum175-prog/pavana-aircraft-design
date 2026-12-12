@@ -1,0 +1,248 @@
+{
+  "scope": "Wing plus horizontal-tail trim and static margin in VSPAERO.\n\nScope, stated plainly: lifting surfaces only (main wing and horizontal tail as thin\nsurfaces from the archived A-71 model). Fuselage, nacelles, pylons, vertical tail and\nthrust moments are not in this model, so this is a tail-on trim screen, not the full\n30-gate whole-aircraft acceptance. Limits come from the original benchmark:\n|CL residual| < 0.001, |Cm| < 0.001 about the CG, alpha in [-4, 10] deg, tail\nincidence in [-6, 6] deg, static margin 5% to 20% of the reference chord.",
+  "mesh": [
+    19,
+    49
+  ],
+  "designs": {
+    "candidate": {
+      "id": "candidate",
+      "status": "trimmed",
+      "wing_twist_deg": [
+        1.966812,
+        1.246498,
+        1.246914
+      ],
+      "points": [
+        {
+          "target_cl": 0.3,
+          "status": "trimmed",
+          "steps": 2,
+          "alpha_deg": -1.75057003,
+          "tail_incidence_deg": -2.72301485,
+          "actual_cl": 0.299999397941,
+          "cdiw": 0.008277739631,
+          "cm_residual": 1.400828e-06,
+          "cl_residual": -6.020589999877757e-07,
+          "receipt_path": "work\\trim-19x49\\cases\\candidate\\cl30-step2",
+          "within_control_limits": true
+        },
+        {
+          "target_cl": 0.35,
+          "status": "trimmed",
+          "steps": 2,
+          "alpha_deg": -1.24353972,
+          "tail_incidence_deg": -3.06886162,
+          "actual_cl": 0.349999516626,
+          "cdiw": 0.010193738449,
+          "cm_residual": 1.201822e-06,
+          "cl_residual": -4.833739999932085e-07,
+          "receipt_path": "work\\trim-19x49\\cases\\candidate\\cl35-step2",
+          "within_control_limits": true
+        },
+        {
+          "target_cl": 0.4,
+          "status": "trimmed",
+          "steps": 1,
+          "alpha_deg": -0.73709746,
+          "tail_incidence_deg": -3.41027466,
+          "actual_cl": 0.399941286218,
+          "cdiw": 0.01237933239,
+          "cm_residual": -1.5215474e-05,
+          "cl_residual": -5.871378200000832e-05,
+          "receipt_path": "work\\trim-19x49\\cases\\candidate\\cl40-step1",
+          "within_control_limits": true
+        }
+      ],
+      "stock_tail_incidence_deg": -2.338664598,
+      "errors": [],
+      "static_margin_fraction_of_reference_chord": 0.1917122184490803,
+      "lift_curve_slope_per_deg": 0.10629510818275004,
+      "tail_power_dcm_per_deg": -0.029711151396333357,
+      "mean_trimmed_cdiw": 0.01028360349
+    },
+    "best-airfoil-stock-twist": {
+      "id": "best-airfoil-stock-twist",
+      "status": "trimmed",
+      "wing_twist_deg": [
+        1.0078125,
+        -0.30850212200000005,
+        -2.7530864200000003
+      ],
+      "points": [
+        {
+          "target_cl": 0.3,
+          "status": "trimmed",
+          "steps": 2,
+          "alpha_deg": -0.09194487,
+          "tail_incidence_deg": -3.41589969,
+          "actual_cl": 0.299997298931,
+          "cdiw": 0.007760583586,
+          "cm_residual": 8.434188e-06,
+          "cl_residual": -2.7010689999662496e-06,
+          "receipt_path": "work\\trim-19x49\\cases\\best-airfoil-stock-twist\\cl30-step2",
+          "within_control_limits": true
+        },
+        {
+          "target_cl": 0.35,
+          "status": "trimmed",
+          "steps": 2,
+          "alpha_deg": 0.41525231,
+          "tail_incidence_deg": -3.74959983,
+          "actual_cl": 0.349998309681,
+          "cdiw": 0.009684092689,
+          "cm_residual": 5.138932e-06,
+          "cl_residual": -1.6903189999917245e-06,
+          "receipt_path": "work\\trim-19x49\\cases\\best-airfoil-stock-twist\\cl35-step2",
+          "within_control_limits": true
+        },
+        {
+          "target_cl": 0.4,
+          "status": "trimmed",
+          "steps": 2,
+          "alpha_deg": 0.92067605,
+          "tail_incidence_deg": -4.0886155,
+          "actual_cl": 0.400000862275,
+          "cdiw": 0.011879674208,
+          "cm_residual": -2.736686e-06,
+          "cl_residual": 8.622749999576129e-07,
+          "receipt_path": "work\\trim-19x49\\cases\\best-airfoil-stock-twist\\cl40-step2",
+          "within_control_limits": true
+        }
+      ],
+      "stock_tail_incidence_deg": -2.338664598,
+      "errors": [],
+      "static_margin_fraction_of_reference_chord": 0.18662574593257522,
+      "lift_curve_slope_per_deg": 0.10610604517237503,
+      "tail_power_dcm_per_deg": -0.030610748534000032,
+      "mean_trimmed_cdiw": 0.009774783494333333
+    },
+    "published-stock-twist": {
+      "id": "published-stock-twist",
+      "status": "trimmed",
+      "wing_twist_deg": [
+        1.0078125,
+        -0.30850212200000005,
+        -2.7530864200000003
+      ],
+      "points": [
+        {
+          "target_cl": 0.3,
+          "status": "trimmed",
+          "steps": 2,
+          "alpha_deg": 0.72671581,
+          "tail_incidence_deg": -2.66387079,
+          "actual_cl": 0.300010889441,
+          "cdiw": 0.006610274736,
+          "cm_residual": -3.7825828e-05,
+          "cl_residual": 1.08894410000282e-05,
+          "receipt_path": "work\\trim-19x49\\cases\\published-stock-twist\\cl30-step2",
+          "within_control_limits": true
+        },
+        {
+          "target_cl": 0.35,
+          "status": "trimmed",
+          "steps": 2,
+          "alpha_deg": 1.23220259,
+          "tail_incidence_deg": -2.99117748,
+          "actual_cl": 0.350013687993,
+          "cdiw": 0.008500013396,
+          "cm_residual": -4.6840731e-05,
+          "cl_residual": 1.368799300000001e-05,
+          "receipt_path": "work\\trim-19x49\\cases\\published-stock-twist\\cl35-step2",
+          "within_control_limits": true
+        },
+        {
+          "target_cl": 0.4,
+          "status": "trimmed",
+          "steps": 2,
+          "alpha_deg": 1.73866615,
+          "tail_incidence_deg": -3.30887918,
+          "actual_cl": 0.400013659909,
+          "cdiw": 0.010668564947,
+          "cm_residual": -4.6176496e-05,
+          "cl_residual": 1.3659908999985593e-05,
+          "receipt_path": "work\\trim-19x49\\cases\\published-stock-twist\\cl40-step2",
+          "within_control_limits": true
+        }
+      ],
+      "stock_tail_incidence_deg": -2.338664598,
+      "errors": [],
+      "static_margin_fraction_of_reference_chord": 0.18179479488251032,
+      "lift_curve_slope_per_deg": 0.10590550476812502,
+      "tail_power_dcm_per_deg": -0.030654953118500028,
+      "mean_trimmed_cdiw": 0.008592951026333333
+    }
+  },
+  "comparison": {
+    "candidate": {
+      "trimmed_cdiw_ratio_vs_published_stock": [
+        1.2522534934771885,
+        1.19926145690512,
+        1.1603559102371184
+      ],
+      "mean_improvement_percent": -20.39569535398089,
+      "improves_at_all_lift_points": false,
+      "static_margin": 0.1917122184490803,
+      "static_margin_in_range": true,
+      "within_control_limits": true,
+      "tail_incidence_deg": [
+        -2.72301485,
+        -3.06886162,
+        -3.41027466
+      ],
+      "alpha_deg": [
+        -1.75057003,
+        -1.24353972,
+        -0.73709746
+      ],
+      "max_abs_cm_residual": 1.5215474e-05
+    },
+    "best-airfoil-stock-twist": {
+      "trimmed_cdiw_ratio_vs_published_stock": [
+        1.1740183117859446,
+        1.1393032266934087,
+        1.113521290540633
+      ],
+      "mean_improvement_percent": -14.228094300666228,
+      "improves_at_all_lift_points": false,
+      "static_margin": 0.18662574593257522,
+      "static_margin_in_range": true,
+      "within_control_limits": true,
+      "tail_incidence_deg": [
+        -3.41589969,
+        -3.74959983,
+        -4.0886155
+      ],
+      "alpha_deg": [
+        -0.09194487,
+        0.41525231,
+        0.92067605
+      ],
+      "max_abs_cm_residual": 8.434188e-06
+    },
+    "published-stock-twist": {
+      "trimmed_cdiw_ratio_vs_published_stock": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_improvement_percent": 0.0,
+      "improves_at_all_lift_points": false,
+      "static_margin": 0.18179479488251032,
+      "static_margin_in_range": true,
+      "within_control_limits": true,
+      "tail_incidence_deg": [
+        -2.66387079,
+        -2.99117748,
+        -3.30887918
+      ],
+      "alpha_deg": [
+        0.72671581,
+        1.23220259,
+        1.73866615
+      ],
+      "max_abs_cm_residual": 4.6840731e-05
+    }
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "scope": "Viscous (SU2 RANS) section check of the trimmed-search airfoil against the published airfoil.\n\nUses the original project's 2D section pipeline unchanged (same mesher, solver deck and\nmatched-lift controller: Mach 0.72, Re 5.4e6, section CL 0.50), run for both sections in\none local folder so the comparison is like for like. Scope: 2D section drag only.",
+  "condition": {
+    "mach": 0.72,
+    "reynolds": 5400000.0,
+    "target_cl": 0.5,
+    "first_alpha_deg": 2.0
+  },
+  "receipts": {
+    "candidate": {
+      "candidate": "candidate",
+      "section_sha256": "7e529a12ed3e03839460ceea23ec8a648e7e8daf558381374737d4fe004a08a3",
+      "point": "cruise",
+      "condition": {
+        "mach": 0.72,
+        "reynolds": 5400000.0,
+        "target_cl": 0.5,
+        "first_alpha_deg": 2.0
+      },
+      "status": "section_screen_met",
+      "revision": "pavana-a71-section-multipoint-v1",
+      "source": "https://doi.org/10.2514/1.C037365",
+      "path": "work\\viscous\\a71-sections\\1b1ea164eb4179a3c29e8631445ce7a7e0cbca081afe200274f40b2f854b56db\\cruise\\attempt-001\\probe-04-warm",
+      "scope": "2D section diagnostic at matched research conditions",
+      "lift_controller": "su2-fixed-angle-bracket-v1",
+      "mesh_quality": {
+        "mesher": "Gmsh 4.15.2",
+        "mesh_scale": 1.0,
+        "cells": 9407,
+        "wall_edges": 139,
+        "minimum_first_cell_normal_distance_over_chord": 1.999388425745668e-06,
+        "p95_first_cell_normal_distance_over_chord": 2.0000118675466677e-06,
+        "maximum_first_cell_normal_distance_over_chord": 0.0023693245448130895,
+        "sha256": "c9a0e592c5bff61279a0820f933c8551efbb72674eabcefaa17b5be7e322b129"
+      },
+      "fixed_angle_probes": [
+        {
+          "path": "work\\viscous\\a71-sections\\1b1ea164eb4179a3c29e8631445ce7a7e0cbca081afe200274f40b2f854b56db\\cruise\\attempt-001\\probe-01-cold",
+          "alpha_deg": 2.0,
+          "history": {
+            "cl": 0.5541665581,
+            "lift_error": 0.05416655810000004,
+            "cd": 0.0290281073,
+            "cmz_quarter_chord": 0.0301548645,
+            "alpha_deg": 2.0,
+            "alpha_spread": 0.0,
+            "rms_density_log10": -7.00047062,
+            "drag_spread": 7.968000000080355e-08,
+            "moment_spread": 1.8713999999989128e-07,
+            "matched_section_lift": false,
+            "steady_screen": true,
+            "criterion_scope": "Single-mesh research convergence and lift checks"
+          }
+        },
+        {
+          "path": "work\\viscous\\a71-sections\\1b1ea164eb4179a3c29e8631445ce7a7e0cbca081afe200274f40b2f854b56db\\cruise\\attempt-001\\probe-02-warm",
+          "alpha_deg": 1.5,
+          "history": {
+            "cl": 0.4572319998,
+            "lift_error": -0.04276800019999999,
+            "cd": 0.02249354598,
+            "cmz_quarter_chord": 0.02446950922,
+            "alpha_deg": 1.5,
+            "alpha_spread": 0.0,
+            "rms_density_log10": -7.000313131,
+            "drag_spread": 3.883000000010073e-08,
+            "moment_spread": 3.075999999990753e-07,
+            "matched_section_lift": false,
+            "steady_screen": true,
+            "criterion_scope": "Single-mesh research convergence and lift checks"
+          }
+        },
+        {
+          "path": "work\\viscous\\a71-sections\\1b1ea164eb4179a3c29e8631445ce7a7e0cbca081afe200274f40b2f854b56db\\cruise\\attempt-001\\probe-03-warm",
+          "alpha_deg": 1.7206024401928903,
+          "history": {
+            "cl": 0.5007824857,
+            "lift_error": 0.0007824856999999463,
+            "cd": 0.02511615712,
+            "cmz_quarter_chord": 0.02679974904,
+            "alpha_deg": 1.72060244,
+            "alpha_spread": 0.0,
+            "rms_density_log10": -7.000960432,
+            "drag_spread": 8.22800000008228e-08,
+            "moment_spread": 1.5728799999982501e-06,
+            "matched_section_lift": false,
+            "steady_screen": true,
+            "criterion_scope": "Single-mesh research convergence and lift checks"
+          }
+        },
+        {
+          "path": "work\\viscous\\a71-sections\\1b1ea164eb4179a3c29e8631445ce7a7e0cbca081afe200274f40b2f854b56db\\cruise\\attempt-001\\probe-04-warm",
+          "alpha_deg": 1.7166388046267478,
+          "history": {
+            "cl": 0.5000252553,
+            "lift_error": 2.5255299999971115e-05,
+            "cd": 0.02506531576,
+            "cmz_quarter_chord": 0.02674843794,
+            "alpha_deg": 1.716638805,
+            "alpha_spread": 0.0,
+            "rms_density_log10": -7.003768855,
+            "drag_spread": 4.9459999998391346e-08,
+            "moment_spread": 4.3278999999757373e-07,
+            "matched_section_lift": true,
+            "steady_screen": true,
+            "criterion_scope": "Single-mesh research convergence and lift checks"
+          }
+        }
+      ],
+      "history": {
+        "cl": 0.5000252553,
+        "lift_error": 2.5255299999971115e-05,
+        "cd": 0.02506531576,
+        "cmz_quarter_chord": 0.02674843794,
+        "alpha_deg": 1.716638805,
+        "alpha_spread": 0.0,
+        "rms_density_log10": -7.003768855,
+        "drag_spread": 4.9459999998391346e-08,
+        "moment_spread": 4.3278999999757373e-07,
+        "matched_section_lift": true,
+        "steady_screen": true,
+        "criterion_scope": "Single-mesh research convergence and lift checks"
+      },
+      "config_sha256": "7f5797fea72c78d1bca5949f39467c7b8a6c87fa6c8a4b3cc41d6e685fae4609",
+      "separation": {
+        "area_weighted_indicator": 0.014598466291152398,
+        "face_count": 69,
+        "area_or_length": 1.0297738258039226,
+        "maximum_face_indicator": 0.999896589860884,
+        "method": "abdul-kaiyoom-directional-separation-v1",
+        "research_limit_0p1_met": true
+      },
+      "files": {
+        "case.cfg": "7f5797fea72c78d1bca5949f39467c7b8a6c87fa6c8a4b3cc41d6e685fae4609",
+        "airfoil.su2": "c9a0e592c5bff61279a0820f933c8551efbb72674eabcefaa17b5be7e322b129",
+        "history.csv": "75e18661c5c0b909ca30471285be7baf1917de5fcbb33850ac17a745838d37db",
+        "restart_flow.csv": "892126b496f94916ce084c0c4a589c02e6d81bdae671d01552f5cfe35bffacf8"
+      },
+      "updated_utc": "2026-12-10T16:40:39.222390+00:00"
+    },
+    "published": {
+      "candidate": "published",
+      "section_sha256": "1fd4993b4bf4d6046e46e94c2c943b2291f6d9841459602d5094a704bfdc99a7",
+      "point": "cruise",
+      "condition": {
+        "mach": 0.72,
+        "reynolds": 5400000.0,
+        "target_cl": 0.5,
+        "first_alpha_deg": 2.0
+      },
+      "status": "mesh_rejected",
+      "revision": "pavana-a71-section-multipoint-v1",
+      "source": "https://doi.org/10.2514/1.C037365",
+      "path": "work\\viscous\\a71-sections\\a1530b58709d177f9d52c813c3e8b1b24592b6fc341e09c39ba12172a99bd25a\\cruise\\attempt-001",
+      "scope": "2D section diagnostic at matched research conditions",
+      "lift_controller": "su2-fixed-angle-bracket-v1",
+      "blocker": "The viscous mesh has an inverted or collapsed cell",
+      "updated_utc": "2026-12-10T16:33:26.160667+00:00"
+    },
+    "stock-a71": {
+      "candidate": "stock-a71",
+      "section_sha256": "b1b19e693eaa2a4be7266969f9fccb181ba231c80100460ca5215e90b7597ab6",
+      "point": "cruise",
+      "condition": {
+        "mach": 0.72,
+        "reynolds": 5400000.0,
+        "target_cl": 0.5,
+        "first_alpha_deg": 2.0
+      },
+      "status": "section_screen_met",
+      "revision": "pavana-a71-section-multipoint-v1",
+      "source": "https://doi.org/10.2514/1.C037365",
+      "path": "work\\viscous\\a71-sections\\4bfdac2ba0d4bae0ae2f62728435995ab5bff3a6e4b369ce8c7d8f0da82dc307\\cruise\\attempt-001\\probe-06-warm",
+      "scope": "2D section diagnostic at matched research conditions",
+      "lift_controller": "su2-fixed-angle-bracket-v1",
+      "mesh_quality": {
+        "mesher": "Gmsh 4.15.2",
+        "mesh_scale": 1.0,
+        "cells": 9423,
+        "wall_edges": 139,
+        "minimum_first_cell_normal_distance_over_chord": 1.999319306067687e-06,
+        "p95_first_cell_normal_distance_over_chord": 2.0000081429768327e-06,
+        "maximum_first_cell_normal_distance_over_chord": 0.0025118500738308125,
+        "sha256": "8347543a5b9100640854dae8b36d4c38290cf581a9392489e039a3fb37f87f01"
+      },
+      "fixed_angle_probes": [
+        {
+          "path": "work\\viscous\\a71-sections\\4bfdac2ba0d4bae0ae2f62728435995ab5bff3a6e4b369ce8c7d8f0da82dc307\\cruise\\attempt-001\\probe-01-cold",
+          "alpha_deg": 2.0,
+          "history": {
+            "cl": 0.7709421934,
+            "lift_error": 0.27094219340000003,
+            "cd": 0.02688157924,
+            "cmz_quarter_chord": 0.108994666,
+            "alpha_deg": 2.0,
+            "alpha_spread": 0.0,
+            "rms_density_log10": -5.818949988,
+            "drag_spread": 4.485540000001564e-06,
+            "moment_spread": 7.668100000010614e-06,
+            "matched_section_lift": false,
+            "steady_screen": true,
+            "criterion_scope": "Single-mesh research convergence and lift checks"
+          }
+        },
+        {
+          "path": "work\\viscous\\a71-sections\\4bfdac2ba0d4bae0ae2f62728435995ab5bff3a6e4b369ce8c7d8f0da82dc307\\cruise\\attempt-001\\probe-02-warm",
+          "alpha_deg": 1.5,
+          "history": {
+            "cl": 0.6658518156,
+            "lift_error": 0.16585181559999995,
+            "cd": 0.02146551751,
+            "cmz_quarter_chord": 0.1056053542,
+            "alpha_deg": 1.5,
+            "alpha_spread": 0.0,
+            "rms_density_log10": -7.000706516,
+            "drag_spread": 1.596000000006481e-07,
+            "moment_spread": 1.092999999952049e-07,
+            "matched_section_lift": false,
+            "steady_screen": true,
+            "criterion_scope": "Single-mesh research convergence and lift checks"
+          }
+        },
+        {
+          "path": "work\\viscous\\a71-sections\\4bfdac2ba0d4bae0ae2f62728435995ab5bff3a6e4b369ce8c7d8f0da82dc307\\cruise\\attempt-001\\probe-03-warm",
+          "alpha_deg": 0.7109086527615479,
+          "history": {
+            "cl": 0.4987503006,
+            "lift_error": -0.001249699400000026,
+            "cd": 0.01748740842,
+            "cmz_quarter_chord": 0.1047209516,
+            "alpha_deg": 0.7109086528,
+            "alpha_spread": 0.0,
+            "rms_density_log10": -7.000269197,
+            "drag_spread": 1.7870000000586028e-08,
+            "moment_spread": 5.478999999947165e-07,
+            "matched_section_lift": false,
+            "steady_screen": true,
+            "criterion_scope": "Single-mesh research convergence and lift checks"
+          }
+        },
+        {
+          "path": "work\\viscous\\a71-sections\\4bfdac2ba0d4bae0ae2f62728435995ab5bff3a6e4b369ce8c7d8f0da82dc307\\cruise\\attempt-001\\probe-04-warm",
+          "alpha_deg": 1.105454326380774,
+          "history": {
+            "cl": 0.5815107533,
+            "lift_error": 0.08151075330000002,
+            "cd": 0.01889979117,
+            "cmz_quarter_chord": 0.1050350305,
+            "alpha_deg": 1.105454326,
+            "alpha_spread": 0.0,
+            "rms_density_log10": -7.000299123,
+            "drag_spread": 7.170000003442478e-09,
+            "moment_spread": 1.3090000000604007e-07,
+            "matched_section_lift": false,
+            "steady_screen": true,
+            "criterion_scope": "Single-mesh research convergence and lift checks"
+          }
+        },
+        {
+          "path": "work\\viscous\\a71-sections\\4bfdac2ba0d4bae0ae2f62728435995ab5bff3a6e4b369ce8c7d8f0da82dc307\\cruise\\attempt-001\\probe-05-warm",
+          "alpha_deg": 0.9081814895711608,
+          "history": {
+            "cl": 0.5399842014,
+            "lift_error": 0.03998420140000003,
+            "cd": 0.01808109989,
+            "cmz_quarter_chord": 0.104979881,
+            "alpha_deg": 0.9081814896,
+            "alpha_spread": 0.0,
+            "rms_density_log10": -7.000884222,
+            "drag_spread": 6.258999999883552e-08,
+            "moment_spread": 1.1013000000004158e-06,
+            "matched_section_lift": false,
+            "steady_screen": true,
+            "criterion_scope": "Single-mesh research convergence and lift checks"
+          }
+        },
+        {
+          "path": "work\\viscous\\a71-sections\\4bfdac2ba0d4bae0ae2f62728435995ab5bff3a6e4b369ce8c7d8f0da82dc307\\cruise\\attempt-001\\probe-06-warm",
+          "alpha_deg": 0.7168875133838559,
+          "history": {
+            "cl": 0.4999270606,
+            "lift_error": -7.293940000002719e-05,
+            "cd": 0.01750364458,
+            "cmz_quarter_chord": 0.1047280131,
+            "alpha_deg": 0.7168875134,
+            "alpha_spread": 0.0,
+            "rms_density_log10": -7.004041754,
+            "drag_spread": 3.05299999968367e-08,
+            "moment_spread": 1.7480000000236195e-07,
+            "matched_section_lift": true,
+            "steady_screen": true,
+            "criterion_scope": "Single-mesh research convergence and lift checks"
+          }
+        }
+      ],
+      "history": {
+        "cl": 0.4999270606,
+        "lift_error": -7.293940000002719e-05,
+        "cd": 0.01750364458,
+        "cmz_quarter_chord": 0.1047280131,
+        "alpha_deg": 0.7168875134,
+        "alpha_spread": 0.0,
+        "rms_density_log10": -7.004041754,
+        "drag_spread": 3.05299999968367e-08,
+        "moment_spread": 1.7480000000236195e-07,
+        "matched_section_lift": true,
+        "steady_screen": true,
+        "criterion_scope": "Single-mesh research convergence and lift checks"
+      },
+      "config_sha256": "80fae10041c08d3946b0f3503d655b4062f267a8d0fdbb78506dad0f55c264d6",
+      "separation": {
+        "area_weighted_indicator": 0.00010255035344180988,
+        "face_count": 69,
+        "area_or_length": 1.026114540474899,
+        "maximum_face_indicator": 0.0051457822310172485,
+        "method": "abdul-kaiyoom-directional-separation-v1",
+        "research_limit_0p1_met": true
+      },
+      "files": {
+        "case.cfg": "80fae10041c08d3946b0f3503d655b4062f267a8d0fdbb78506dad0f55c264d6",
+        "airfoil.su2": "8347543a5b9100640854dae8b36d4c38290cf581a9392489e039a3fb37f87f01",
+        "history.csv": "3c647e3143997e41d3b51f738e044cb9b7791222dbb829c4055bce4f6edb8831",
+        "restart_flow.csv": "d7f2868101d26f1b06b8d9ad9154d851ab77132b36936d401c45c323d788923a"
+      },
+      "updated_utc": "2026-12-10T16:43:51.281124+00:00"
+    }
+  }
+}
