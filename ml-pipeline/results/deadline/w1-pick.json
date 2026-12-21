@@ -1,0 +1,84 @@
+{
+ "note": "picked by hand from 15 scored designs of w1-19x49, search stopped early for the deadline",
+ "best": {
+  "camber_controls_normalised": [
+   -0.848,
+   -0.648,
+   0.2,
+   -0.86
+  ],
+  "twist_deg": {
+   "root": -2.994188,
+   "kink": -3.080502,
+   "tip": -5.555086
+  },
+  "improvement_percent": 9.32131149261367,
+  "record": {
+   "id": "g0000-72daf129b00e",
+   "status": "trimmed",
+   "wing_twist_deg": [
+    -2.994188,
+    -3.080502,
+    -5.555086
+   ],
+   "points": [
+    {
+     "target_cl": 0.3,
+     "status": "trimmed",
+     "steps": 2,
+     "alpha_deg": 4.73822381,
+     "tail_incidence_deg": -5.3132546,
+     "actual_cl": 0.300000320814,
+     "cdiw": 0.005860776976,
+     "cm_residual": -8.63083e-07,
+     "cl_residual": 3.2081400003214355e-07,
+     "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w1-19x49\\cases\\g0000-72daf129b00e\\cl30-step2",
+     "within_control_limits": true
+    },
+    {
+     "target_cl": 0.35,
+     "status": "trimmed",
+     "steps": 1,
+     "alpha_deg": 5.24625223,
+     "tail_incidence_deg": -5.5961649,
+     "actual_cl": 0.350084456756,
+     "cdiw": 0.007726551953,
+     "cm_residual": -5.5023689e-05,
+     "cl_residual": 8.445675599999536e-05,
+     "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w1-19x49\\cases\\g0000-72daf129b00e\\cl35-step1",
+     "within_control_limits": true
+    },
+    {
+     "target_cl": 0.4,
+     "status": "trimmed",
+     "steps": 2,
+     "alpha_deg": 5.75318138,
+     "tail_incidence_deg": -5.87863718,
+     "actual_cl": 0.399999940747,
+     "cdiw": 0.009865645858,
+     "cm_residual": 7.1696e-08,
+     "cl_residual": -5.9253000006531664e-08,
+     "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w1-19x49\\cases\\g0000-72daf129b00e\\cl40-step2",
+     "within_control_limits": true
+    }
+   ],
+   "stock_tail_incidence_deg": -2.338664598,
+   "errors": [],
+   "static_margin_fraction_of_reference_chord": 0.16337552115060014,
+   "cg_shift_fraction_of_reference_chord": 0.0,
+   "lift_curve_slope_per_deg": 0.1049604810851251,
+   "tail_power_dcm_per_deg": -0.02980898322500001,
+   "mean_trimmed_cdiw": 0.007817658262333334,
+   "comparison": {
+    "ratios": [
+     0.8866162466866643,
+     0.9090046795262721,
+     0.9247397290086535
+    ],
+    "mean_ratio": 0.9067868850738633,
+    "improves_at_all_lift_points": true,
+    "feasible": true
+   }
+  }
+ }
+}

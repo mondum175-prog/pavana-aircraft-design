@@ -1,0 +1,13 @@
+{
+  "name": "pavana-airfoil-lab",
+  "version": "1.0.0",
+  "description": "PAVANA Airfoil Lab: design an airfoil and test it in a live virtual wind tunnel.",
+  "main": "server.js",
+  "scripts": {
+    "build": "node build-vercel.js",
+    "test": "node --test tests/*.test.js",
+    "start": "node server.js"
+  },
+  "private": true,
+  "license": "UNLICENSED"
+}

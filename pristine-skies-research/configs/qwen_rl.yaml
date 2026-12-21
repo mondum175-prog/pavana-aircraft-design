@@ -1,0 +1,81 @@
+version: 1
+profiles:
+  smoke:
+    training:
+      model_name_or_path: Qwen/Qwen3-0.6B
+      max_steps: 4
+      per_device_train_batch_size: 4
+      gradient_accumulation_steps: 1
+      num_generations: 4
+      max_prompt_tokens: 1024
+      max_completion_length: 48
+      learning_rate: 0.00005
+      lora_r: 8
+      lora_alpha: 16
+      verify_adapter_update: true
+      local_files_only: true
+    data:
+      calibration: true
+      train_size: 8
+      holdout_size: 8
+    curriculum:
+      mode: goldilocks
+      exploration_fraction: 0.25
+      min_observations: 1
+    reward:
+      workers: 2
+      timeout: 8
+  qwen4b:
+    training:
+      model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+      backend: transformers
+      quantization: bnb-4bit
+      bf16: true
+      gradient_checkpointing: true
+      per_device_train_batch_size: 1
+      gradient_accumulation_steps: 8
+      num_generations: 4
+      max_prompt_tokens: 1024
+      max_completion_length: 96
+      max_steps: 100
+      learning_rate: 0.00003
+      verify_adapter_update: true
+      local_files_only: true
+    data:
+      train_size: 256
+      holdout_size: 48
+    curriculum:
+      mode: goldilocks
+      exploration_fraction: 0.2
+      min_observations: 2
+    reward:
+      workers: 2
+      timeout: 8
+  vllm-smoke:
+    training:
+      model_name_or_path: Qwen/Qwen3-0.6B
+      backend: vllm-colocate
+      vllm_gpu_memory_utilization: 0.25
+      max_steps: 4
+      per_device_train_batch_size: 4
+      gradient_accumulation_steps: 1
+      num_generations: 4
+      max_prompt_tokens: 1024
+      max_completion_length: 48
+      learning_rate: 0.00005
+      lora_r: 8
+      lora_alpha: 16
+      verify_adapter_update: true
+      local_files_only: true
+    data:
+      calibration: true
+      train_size: 8
+      holdout_size: 8
+    curriculum:
+      mode: goldilocks
+      exploration_fraction: 0.25
+      min_observations: 1
+    reward:
+      workers: 2
+      timeout: 8
+

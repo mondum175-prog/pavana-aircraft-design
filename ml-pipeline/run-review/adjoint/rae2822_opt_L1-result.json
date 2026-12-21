@@ -1,0 +1,207 @@
+{
+ "solver": "ADflow + adjoint, pyGeo FFD, IDWarp, pyOptSparse SLSQP",
+ "coords": "rae2822.dat",
+ "mach": 0.734,
+ "reynolds": 6500000.0,
+ "target_cl": 0.824,
+ "cm_min": -0.092,
+ "area_min": 1.0,
+ "thick_min": 0.15,
+ "level": 1,
+ "cells": 74304,
+ "mpi_procs": 4,
+ "cl": 0.8239972771777629,
+ "cd": 0.011257566497627295,
+ "cd_counts": 112.57566497627295,
+ "cd_pressure": 0.005422699413018084,
+ "cd_viscous": 0.005834867084609214,
+ "cm": -0.08956535136795084,
+ "cm_convention": "about quarter chord of the BASELINE chord line (0.25, 4.06281e-06), positive nose-up (= -cmz of ADflow)",
+ "alpha_deg": 2.7803142446398406,
+ "area_ratio": 0.9999648284967435,
+ "area_ratio_note": "polygon area of the deformed surface-mesh loop / baseline loop; area_ratio_dvcon is the DVConstraints value seen by the optimizer",
+ "area_ratio_dvcon": 1.0000000000000002,
+ "min_thickness_ratio": 0.8082877706530485,
+ "min_thickness_ratio_x": 0.009999999908603894,
+ "thickness_ratios_dvcon": [
+  0.8082877706530485,
+  0.844328168633297,
+  0.8669416084580746,
+  0.8866637496410837,
+  0.9070050887149842,
+  0.9272844249078618,
+  0.9428517015008304,
+  0.9533842600407934,
+  0.9599660834534772,
+  0.9643901556967909,
+  0.9688986589648053,
+  0.9756033251752081,
+  0.9855309733256985,
+  0.9988593857574749,
+  1.015624534743236,
+  1.0342589752323432,
+  1.0523697979272295,
+  1.0682547781130538,
+  1.0827120194910582,
+  1.0970278404156297,
+  1.1113531741884526,
+  1.1241570200905628,
+  1.1330487595466785,
+  1.1340354311155636,
+  1.1235126197212593,
+  1.1005318689536696,
+  1.0729691026028632,
+  1.0468847958924066,
+  1.0241588483708701,
+  1.0052972085910292
+ ],
+ "thickness_ratios_from_coordinates": [
+  0.8082904928207852,
+  0.8443172874935378,
+  0.866920240046562,
+  0.886630140632473,
+  0.9069617688927232,
+  0.9272247783600187,
+  0.9428029518992169,
+  0.9533421151947837,
+  0.9599357051794328,
+  0.9643684546078694,
+  0.9688720892538734,
+  0.9755585693092271,
+  0.985454005946328,
+  0.9987650826495941,
+  1.015505379827819,
+  1.034137872034831,
+  1.0522526673360086,
+  1.0681582098304085,
+  1.082615453353246,
+  1.0969329411335533,
+  1.111249550868249,
+  1.1240601895295799,
+  1.1329763806949489,
+  1.1340307162877616,
+  1.123620365159467,
+  1.1007872692167382,
+  1.0732323853380619,
+  1.0470816803495866,
+  1.0242643938562699,
+  1.0053122652039432
+ ],
+ "max_thickness_baseline": 0.1212604189280328,
+ "max_thickness_final": 0.11873739111348604,
+ "chord_final": 1.0000000023972206,
+ "flow_failed": false,
+ "feasible": true,
+ "iterations": 16,
+ "n_function_evaluations": 18,
+ "n_gradient_evaluations": 16,
+ "max_iter": 16,
+ "converged": false,
+ "stop_reason": "iteration limit",
+ "optimizer_inform": {
+  "value": 9,
+  "message": "Iteration limit exceeded"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "grad_evals": 8,
+   "move_limit": 0.0005000000000535699,
+   "max_step": 0.0003050258699340601,
+   "at_move_limit": false,
+   "merit_gain_counts": 0.28147426226581007,
+   "cd_counts": 112.62718548292492,
+   "cl": 0.8240010348304689,
+   "cm": -0.0884057491037459,
+   "inform": {
+    "value": 9,
+    "message": "Iteration limit exceeded"
+   }
+  },
+  {
+   "round": 2,
+   "grad_evals": 8,
+   "move_limit": 0.0005000000000535699,
+   "max_step": 0.0003091550148329831,
+   "at_move_limit": false,
+   "merit_gain_counts": 0.048818813617318435,
+   "cd_counts": 112.57569729481092,
+   "cl": 0.8239971855865325,
+   "cm": -0.08956534294948235,
+   "inform": {
+    "value": 9,
+    "message": "Iteration limit exceeded"
+   }
+  }
+ ],
+ "iterations_note": "iterations = optimizer gradient evaluations (major iterations summed over all rounds)",
+ "final_design_source": "best-merit iterate of the last optimizer round",
+ "optimality": {
+  "active_constraints": [
+   "cl",
+   "area"
+  ],
+  "multipliers_scaled": [
+   0.8559020791887019,
+   0.6805586493188363
+  ],
+  "n_shape_dvs_at_bound": 0,
+  "objective_gradient_norm_scaled": 0.08844113174966073,
+  "reduced_gradient_norm_scaled": 0.007601720950145846,
+  "reduced_gradient_ratio": 0.08595232557248463,
+  "note": "least-squares KKT residual of the scaled objective gradient w.r.t. active constraints; 0 = stationary"
+ },
+ "start": {
+  "cl": 0.8239998858215143,
+  "cd": 0.011291004072316568,
+  "cm": -0.08687805792393156,
+  "alpha": 2.8108839564070074,
+  "area": 0.9999999999999998,
+  "fail": false,
+  "thk_min": 0.821211506724451,
+  "cdp": 0.005467051132194094,
+  "cdv": 0.00582395294012247
+ },
+ "start_cd_counts": 112.91004072316568,
+ "start_area_ratio": 0.9999676502222888,
+ "restart_from": "/home/monish/pavana-xcheck/adjoint/cases/rae2822_opt_L1_stage2/design_variables_at_stop.json",
+ "n_shape_dvs": 21,
+ "ffd_points": 24,
+ "shape_dv_bound": 0.050000000005356995,
+ "shape_dv_max_abs": 0.010837294728425864,
+ "cp_start": {
+  "upper": {
+   "max_isentropic_mach": 1.3474181399199054,
+   "x_of_max_mach": 0.05152363008694727,
+   "max_cp_rise_over_0.02c": 0.0942430955551451,
+   "x_of_max_cp_rise": 0.5499999999999999
+  },
+  "lower": {
+   "max_isentropic_mach": 0.8371000714134254,
+   "x_of_max_mach": 0.37288900005251624,
+   "max_cp_rise_over_0.02c": 0.04959923719945786,
+   "x_of_max_cp_rise": 0.8319999999999999
+  }
+ },
+ "cp_final": {
+  "upper": {
+   "max_isentropic_mach": 1.3359621886050408,
+   "x_of_max_mach": 0.05152363008694727,
+   "max_cp_rise_over_0.02c": 0.0715721492429453,
+   "x_of_max_cp_rise": 0.5539999999999999
+  },
+  "lower": {
+   "max_isentropic_mach": 0.8375679040550948,
+   "x_of_max_mach": 0.37818340005194895,
+   "max_cp_rise_over_0.02c": 0.05046759762743033,
+   "x_of_max_cp_rise": 0.8319999999999999
+  }
+ },
+ "files": {
+  "coordinates": "/home/monish/pavana-xcheck/adjoint/cases/rae2822_opt_L1/optimized_airfoil.dat",
+  "design_variables": "/home/monish/pavana-xcheck/adjoint/cases/rae2822_opt_L1/design_variables.json",
+  "history": "/home/monish/pavana-xcheck/adjoint/cases/rae2822_opt_L1/history.csv",
+  "optimizer_history": "/home/monish/pavana-xcheck/adjoint/cases/rae2822_opt_L1/opt_hist.hst"
+ },
+ "wall_time_s": 2122.2117173671722
+}

@@ -1,0 +1,9 @@
+void main(){
+  ReadVSPFile("a71-full-aircraft-original.vsp3"); Update();
+  array<string> gs=FindGeoms();
+  for(uint i=0;i<gs.length();i++){ if(GetGeomName(gs[i])=="Pristine_Skies_Mk_II_A_Initial_v01_VerticalTail"){
+    SetParmVal(gs[i],"X_Rel_Location","XForm",29.6); SetParmVal(gs[i],"Z_Rel_Location","XForm",0.7); } }
+  Update();
+  WriteVSPFile("a71-full-aircraft.vsp3", SET_ALL);
+  ExportFile("a71-full-aircraft.stl", SET_ALL, EXPORT_STL);
+}

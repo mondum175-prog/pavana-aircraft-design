@@ -1,0 +1,234 @@
+{
+  "scope": "Stage 3, first pass: centre-of-gravity position against trimmed drag.\n\nThe cambered wing's nose-down pitching moment has to be cancelled by the tail. Moving the\ncentre of gravity aft lets the wing's lift cancel part of it, so the tail carries less\ndownload and trimmed induced drag falls; static margin falls by the same fraction of chord.\nThis sweeps the shift for one design and for the published airfoil at stock twist (each at\nthe same shift, so the comparison stays like for like) and reports drag, tail setting and\nstatic margin, flagging the shifts that keep static margin within 5% to 20%.",
+  "mesh": [
+    19,
+    49
+  ],
+  "rows": [
+    {
+      "cg_shift_fraction_of_reference_chord": 0.0,
+      "candidate": {
+        "status": "trimmed",
+        "static_margin": 0.16067846542449757,
+        "cdiw": [
+          0.006038113896,
+          0.007904804505,
+          0.010055303054
+        ],
+        "tail_incidence_deg": [
+          -5.39793296,
+          -5.68689776,
+          -5.96245761
+        ],
+        "alpha_deg": [
+          4.85690522,
+          5.36312434,
+          5.87095867
+        ],
+        "within_control_limits": true
+      },
+      "published-stock-twist": {
+        "status": "trimmed",
+        "static_margin": 0.18179479488251032,
+        "cdiw": [
+          0.006610274736,
+          0.008500013396,
+          0.010668564947
+        ],
+        "tail_incidence_deg": [
+          -2.66387079,
+          -2.99117748,
+          -3.30887918
+        ],
+        "alpha_deg": [
+          0.72671581,
+          1.23220259,
+          1.73866615
+        ],
+        "within_control_limits": true
+      },
+      "candidate_vs_published_same_cg_percent": 7.135460834696072,
+      "candidate_static_margin_in_range": true
+    },
+    {
+      "cg_shift_fraction_of_reference_chord": 0.03,
+      "candidate": {
+        "status": "trimmed",
+        "static_margin": 0.13067846542449765,
+        "cdiw": [
+          0.005929190762,
+          0.007772159919,
+          0.00989797563
+        ],
+        "tail_incidence_deg": [
+          -5.07689237,
+          -5.31234202,
+          -5.53477033
+        ],
+        "alpha_deg": [
+          4.82205032,
+          5.32248672,
+          5.82450376
+        ],
+        "within_control_limits": true
+      },
+      "published-stock-twist": {
+        "status": "trimmed",
+        "static_margin": 0.15179479488251035,
+        "cdiw": [
+          0.006430188151,
+          0.008282049249,
+          0.010411162654
+        ],
+        "tail_incidence_deg": [
+          -2.33920932,
+          -2.61259565,
+          -2.8764363
+        ],
+        "alpha_deg": [
+          0.69190991,
+          1.1916319,
+          1.69237971
+        ],
+        "within_control_limits": true
+      },
+      "candidate_vs_published_same_cg_percent": 6.292364401971984,
+      "candidate_static_margin_in_range": true
+    },
+    {
+      "cg_shift_fraction_of_reference_chord": 0.06,
+      "candidate": {
+        "status": "trimmed",
+        "static_margin": 0.10067846542449752,
+        "cdiw": [
+          0.005833673595,
+          0.007657473834,
+          0.009764034776
+        ],
+        "tail_incidence_deg": [
+          -4.75603186,
+          -4.93831127,
+          -5.10768276
+        ],
+        "alpha_deg": [
+          4.78725695,
+          5.28185391,
+          5.77805395
+        ],
+        "within_control_limits": true
+      },
+      "published-stock-twist": {
+        "status": "trimmed",
+        "static_margin": 0.1217947948825104,
+        "cdiw": [
+          0.006263670789,
+          0.008088072075,
+          0.010177497846
+        ],
+        "tail_incidence_deg": [
+          -2.01472605,
+          -2.22426905,
+          -2.44453906
+        ],
+        "alpha_deg": [
+          0.65709708,
+          1.15268042,
+          1.64600957
+        ],
+        "within_control_limits": true
+      },
+      "candidate_vs_published_same_cg_percent": 5.417109520123853,
+      "candidate_static_margin_in_range": true
+    },
+    {
+      "cg_shift_fraction_of_reference_chord": 0.09,
+      "candidate": {
+        "status": "trimmed",
+        "static_margin": 0.07067846542449761,
+        "cdiw": [
+          0.005751165467,
+          0.007560779237,
+          0.009653526596
+        ],
+        "tail_incidence_deg": [
+          -4.43558042,
+          -4.56473372,
+          -4.68114077
+        ],
+        "alpha_deg": [
+          4.75240601,
+          5.24122355,
+          5.73161391
+        ],
+        "within_control_limits": true
+      },
+      "published-stock-twist": {
+        "status": "trimmed",
+        "static_margin": 0.09179479488251034,
+        "cdiw": [
+          0.006110732829,
+          0.007907404639,
+          0.009967880753
+        ],
+        "tail_incidence_deg": [
+          -1.69038899,
+          -1.84637263,
+          -2.01295662
+        ],
+        "alpha_deg": [
+          0.6222751,
+          1.11206457,
+          1.59963544
+        ],
+        "within_control_limits": true
+      },
+      "candidate_vs_published_same_cg_percent": 4.473806449069206,
+      "candidate_static_margin_in_range": true
+    },
+    {
+      "cg_shift_fraction_of_reference_chord": 0.11,
+      "candidate": {
+        "status": "trimmed",
+        "static_margin": 0.05067846542449759,
+        "cdiw": [
+          0.005703510855,
+          0.007506294162,
+          0.009595960563
+        ],
+        "tail_incidence_deg": [
+          -4.22209268,
+          -4.31585775,
+          -4.40063374
+        ],
+        "alpha_deg": [
+          4.72917226,
+          5.21413818,
+          5.70156109
+        ],
+        "within_control_limits": true
+      },
+      "published-stock-twist": {
+        "status": "trimmed",
+        "static_margin": 0.07179479488251042,
+        "cdiw": [
+          0.006016328444,
+          0.007797212149,
+          0.009841510823
+        ],
+        "tail_incidence_deg": [
+          -1.47421906,
+          -1.59453031,
+          -1.72536453
+        ],
+        "alpha_deg": [
+          0.59905136,
+          1.08498183,
+          1.56871309
+        ],
+        "within_control_limits": true
+      },
+      "candidate_vs_published_same_cg_percent": 3.8085247656266197,
+      "candidate_static_margin_in_range": true
+    }
+  ]
+}

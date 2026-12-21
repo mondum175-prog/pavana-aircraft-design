@@ -1,0 +1,364 @@
+{
+  "section_file": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\pavana-ml-rebuild\\benchmark\\airfoils\\pavana-w1.dat",
+  "scope": "Wing plus horizontal-tail trim and static margin in VSPAERO.\n\nScope, stated plainly: lifting surfaces only (main wing and horizontal tail as thin\nsurfaces from the archived A-71 model). Fuselage, nacelles, pylons, vertical tail and\nthrust moments are not in this model, so this is a tail-on trim screen, not the full\n30-gate whole-aircraft acceptance. Limits come from the original benchmark:\n|CL residual| < 0.001, |Cm| < 0.001 about the CG, alpha in [-4, 10] deg, tail\nincidence in [-6, 6] deg, static margin 5% to 20% of the reference chord.",
+  "candidate": {
+    "camber_controls_over_chord": [
+      -0.006359999999999999,
+      -0.00729,
+      0.0004,
+      -0.00172
+    ],
+    "twist_deg": {
+      "root": -2.994188,
+      "kink": -3.080502,
+      "tip": -5.555086
+    }
+  },
+  "meshes": {
+    "fine": {
+      "candidate": {
+        "id": "fine-candidate",
+        "status": "trimmed",
+        "wing_twist_deg": [
+          -2.994188,
+          -3.080502,
+          -5.555086
+        ],
+        "points": [
+          {
+            "target_cl": 0.3,
+            "status": "trimmed",
+            "steps": 2,
+            "alpha_deg": 4.73822381,
+            "tail_incidence_deg": -5.3132546,
+            "actual_cl": 0.300000320814,
+            "cdiw": 0.005860776976,
+            "cm_residual": -8.63083e-07,
+            "cl_residual": 3.2081400003214355e-07,
+            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w1-verify\\cases\\fine-candidate\\cl30-step2",
+            "within_control_limits": true
+          },
+          {
+            "target_cl": 0.35,
+            "status": "trimmed",
+            "steps": 1,
+            "alpha_deg": 5.24625223,
+            "tail_incidence_deg": -5.5961649,
+            "actual_cl": 0.350084456756,
+            "cdiw": 0.007726551953,
+            "cm_residual": -5.5023689e-05,
+            "cl_residual": 8.445675599999536e-05,
+            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w1-verify\\cases\\fine-candidate\\cl35-step1",
+            "within_control_limits": true
+          },
+          {
+            "target_cl": 0.4,
+            "status": "trimmed",
+            "steps": 2,
+            "alpha_deg": 5.75318138,
+            "tail_incidence_deg": -5.87863718,
+            "actual_cl": 0.399999940747,
+            "cdiw": 0.009865645858,
+            "cm_residual": 7.1696e-08,
+            "cl_residual": -5.9253000006531664e-08,
+            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w1-verify\\cases\\fine-candidate\\cl40-step2",
+            "within_control_limits": true
+          }
+        ],
+        "stock_tail_incidence_deg": -2.338664598,
+        "errors": [],
+        "static_margin_fraction_of_reference_chord": 0.16337552115060014,
+        "cg_shift_fraction_of_reference_chord": 0.0,
+        "lift_curve_slope_per_deg": 0.1049604810851251,
+        "tail_power_dcm_per_deg": -0.02980898322500001,
+        "mean_trimmed_cdiw": 0.007817658262333334
+      },
+      "published-stock-twist": {
+        "id": "fine-published-stock-twist",
+        "status": "trimmed",
+        "wing_twist_deg": [
+          1.0078125,
+          -0.30850212200000005,
+          -2.7530864200000003
+        ],
+        "points": [
+          {
+            "target_cl": 0.3,
+            "status": "trimmed",
+            "steps": 2,
+            "alpha_deg": 0.72671581,
+            "tail_incidence_deg": -2.66387079,
+            "actual_cl": 0.300010889441,
+            "cdiw": 0.006610274736,
+            "cm_residual": -3.7825828e-05,
+            "cl_residual": 1.08894410000282e-05,
+            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\b3-verify-long\\cases\\fine-published-stock-twist\\cl30-step2",
+            "within_control_limits": true
+          },
+          {
+            "target_cl": 0.35,
+            "status": "trimmed",
+            "steps": 2,
+            "alpha_deg": 1.23220259,
+            "tail_incidence_deg": -2.99117748,
+            "actual_cl": 0.350013687993,
+            "cdiw": 0.008500013396,
+            "cm_residual": -4.6840731e-05,
+            "cl_residual": 1.368799300000001e-05,
+            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\b3-verify-long\\cases\\fine-published-stock-twist\\cl35-step2",
+            "within_control_limits": true
+          },
+          {
+            "target_cl": 0.4,
+            "status": "trimmed",
+            "steps": 2,
+            "alpha_deg": 1.73866615,
+            "tail_incidence_deg": -3.30887918,
+            "actual_cl": 0.400013659909,
+            "cdiw": 0.010668564947,
+            "cm_residual": -4.6176496e-05,
+            "cl_residual": 1.3659908999985593e-05,
+            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\b3-verify-long\\cases\\fine-published-stock-twist\\cl40-step2",
+            "within_control_limits": true
+          }
+        ],
+        "stock_tail_incidence_deg": -2.338664598,
+        "errors": [],
+        "static_margin_fraction_of_reference_chord": 0.18179479488251032,
+        "cg_shift_fraction_of_reference_chord": 0.0,
+        "lift_curve_slope_per_deg": 0.10590550476812502,
+        "tail_power_dcm_per_deg": -0.030654953118500028,
+        "mean_trimmed_cdiw": 0.008592951026333333
+      }
+    },
+    "finer": {
+      "candidate": {
+        "id": "finer-candidate",
+        "status": "trimmed",
+        "wing_twist_deg": [
+          -2.994188,
+          -3.080502,
+          -5.555086
+        ],
+        "points": [
+          {
+            "target_cl": 0.3,
+            "status": "trimmed",
+            "steps": 2,
+            "alpha_deg": 4.65741538,
+            "tail_incidence_deg": -5.32947384,
+            "actual_cl": 0.300000433282,
+            "cdiw": 0.005918716502,
+            "cm_residual": -1.160489e-06,
+            "cl_residual": 4.3328200000081196e-07,
+            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w1-verify\\cases\\finer-candidate\\cl30-step2",
+            "within_control_limits": true
+          },
+          {
+            "target_cl": 0.35,
+            "status": "trimmed",
+            "steps": 1,
+            "alpha_deg": 5.16743315,
+            "tail_incidence_deg": -5.6166296,
+            "actual_cl": 0.350066652412,
+            "cdiw": 0.007795179136,
+            "cm_residual": -6.5464445e-05,
+            "cl_residual": 6.665241200004557e-05,
+            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w1-verify\\cases\\finer-candidate\\cl35-step1",
+            "within_control_limits": true
+          },
+          {
+            "target_cl": 0.4,
+            "status": "trimmed",
+            "steps": 2,
+            "alpha_deg": 5.67656847,
+            "tail_incidence_deg": -5.90589519,
+            "actual_cl": 0.400000107699,
+            "cdiw": 0.009947326993,
+            "cm_residual": -1.3987e-08,
+            "cl_residual": 1.0769899999596433e-07,
+            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w1-verify\\cases\\finer-candidate\\cl40-step2",
+            "within_control_limits": true
+          }
+        ],
+        "stock_tail_incidence_deg": -2.338664598,
+        "errors": [],
+        "static_margin_fraction_of_reference_chord": 0.16601780790929968,
+        "cg_shift_fraction_of_reference_chord": 0.0,
+        "lift_curve_slope_per_deg": 0.10466710936662504,
+        "tail_power_dcm_per_deg": -0.029811439428500022,
+        "mean_trimmed_cdiw": 0.007887074210333333
+      },
+      "published-stock-twist": {
+        "id": "finer-published-stock-twist",
+        "status": "trimmed",
+        "wing_twist_deg": [
+          1.0078125,
+          -0.30850212200000005,
+          -2.7530864200000003
+        ],
+        "points": [
+          {
+            "target_cl": 0.3,
+            "status": "trimmed",
+            "steps": 2,
+            "alpha_deg": 0.63264483,
+            "tail_incidence_deg": -2.67738885,
+            "actual_cl": 0.300008673105,
+            "cdiw": 0.006686211462,
+            "cm_residual": -2.9943273e-05,
+            "cl_residual": 8.673105000023273e-06,
+            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\b3-verify-long\\cases\\finer-published-stock-twist\\cl30-step2",
+            "within_control_limits": true
+          },
+          {
+            "target_cl": 0.35,
+            "status": "trimmed",
+            "steps": 2,
+            "alpha_deg": 1.14067576,
+            "tail_incidence_deg": -3.00699702,
+            "actual_cl": 0.350009799581,
+            "cdiw": 0.00858946692,
+            "cm_residual": -3.3617552e-05,
+            "cl_residual": 9.799581000002888e-06,
+            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\b3-verify-long\\cases\\finer-published-stock-twist\\cl35-step2",
+            "within_control_limits": true
+          },
+          {
+            "target_cl": 0.4,
+            "status": "trimmed",
+            "steps": 2,
+            "alpha_deg": 1.64935352,
+            "tail_incidence_deg": -3.32952859,
+            "actual_cl": 0.400008778687,
+            "cdiw": 0.010772853969,
+            "cm_residual": -2.9936124e-05,
+            "cl_residual": 8.778686999999508e-06,
+            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\b3-verify-long\\cases\\finer-published-stock-twist\\cl40-step2",
+            "within_control_limits": true
+          }
+        ],
+        "stock_tail_incidence_deg": -2.338664598,
+        "errors": [],
+        "static_margin_fraction_of_reference_chord": 0.1863079051056039,
+        "cg_shift_fraction_of_reference_chord": 0.0,
+        "lift_curve_slope_per_deg": 0.10564938706533329,
+        "tail_power_dcm_per_deg": -0.03069803229133336,
+        "mean_trimmed_cdiw": 0.008682844117
+      }
+    }
+  },
+  "benchmark": {
+    "schema": "pavana-relaxed-benchmark-v1",
+    "gates": [
+      {
+        "id": "drag_vs_published",
+        "requirement": "Lower induced drag than the published reference at every lift point, same solver settings",
+        "status": "pass",
+        "evidence": {
+          "ratios": [
+            0.8852122813701102,
+            0.9075276974231596,
+            0.9233697051518993
+          ],
+          "mean_improvement_percent": 9.46301053516102
+        }
+      },
+      {
+        "id": "mesh_independence",
+        "requirement": "The drag advantage changes by under one percentage point between the two finer meshes",
+        "status": "pass",
+        "evidence": {
+          "fine": {
+            "mean_improvement_percent": 9.32131149261367,
+            "ratios": [
+              0.8866162466866643,
+              0.9090046795262721,
+              0.9247397290086535
+            ]
+          },
+          "finer": {
+            "mean_improvement_percent": 9.46301053516102,
+            "ratios": [
+              0.8852122813701102,
+              0.9075276974231596,
+              0.9233697051518993
+            ]
+          }
+        }
+      },
+      {
+        "id": "viscous_check",
+        "requirement": "An independent viscous (SU2) check does not lose to the published reference",
+        "status": "pass",
+        "evidence": {
+          "scope": "2D SU2 RANS section, Mach 0.72, Re 5.4e6, CL 0.50, about 299,520 cells each, 1000 chords, lift matched",
+          "reference_cd": 0.01108519604,
+          "candidate_cd": 0.01087594076
+        }
+      },
+      {
+        "id": "thickness_and_fuel",
+        "requirement": "Section thickness and tank volume are no worse than the stock A-71 wing",
+        "status": "pass",
+        "evidence": {
+          "max_thickness_ratio": 0.1396341357295598,
+          "stock_max_thickness_ratio": 0.13919999933237814,
+          "planform_unchanged": true,
+          "note": "camber and twist only; thickness distribution and planform unchanged"
+        }
+      },
+      {
+        "id": "aircraft_trim",
+        "requirement": "Whole-aircraft trim: residual pitching moment below 0.001 within control limits",
+        "status": "pass",
+        "evidence": {
+          "cm_residual": 6.5464445e-05,
+          "within_control_limits": true,
+          "alpha_deg": [
+            4.65741538,
+            5.16743315,
+            5.67656847
+          ],
+          "tail_incidence_deg": [
+            -5.32947384,
+            -5.6166296,
+            -5.90589519
+          ],
+          "scope": "wing plus horizontal tail only; fuselage, nacelles and thrust moments are not modelled"
+        }
+      },
+      {
+        "id": "static_margin",
+        "requirement": "Positive static margin",
+        "status": "pass",
+        "evidence": {
+          "static_margin": 0.16601780790929968
+        }
+      },
+      {
+        "id": "span_limit",
+        "requirement": "Wingspan no more than 42 m",
+        "status": "pass",
+        "evidence": {
+          "span_m": 39.14
+        }
+      },
+      {
+        "id": "solver_convergence",
+        "requirement": "Every solver history used as evidence is converged",
+        "status": "pass",
+        "evidence": {
+          "all_histories_accepted": true
+        }
+      }
+    ],
+    "counts": {
+      "pass": 8,
+      "fail": 0,
+      "not_assessed": 0
+    },
+    "verdict": "pass"
+  },
+  "static_margin_in_original_5_to_20_percent_range": true
+}

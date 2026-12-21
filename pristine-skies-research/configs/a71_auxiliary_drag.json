@@ -1,0 +1,6 @@
+{
+  "schema": "pavana-a71-auxiliary-drag-v1",
+  "stage": "drag_only",
+  "benchmark_sha256": "7a289e2a62f1f328b9ddbaaabe91e27f00d5b6a9335149cf78842f0ecf4504ae",
+  "reference_method": "https://doi.org/10.3390/aerospace13050400"
+}

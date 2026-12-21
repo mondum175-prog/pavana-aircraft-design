@@ -1,0 +1,24 @@
+{
+ "case": "AIAA ADODG Case 2: RAE 2822 drag minimisation",
+ "definition": {"mach": 0.734, "reynolds": 6500000.0, "cl": 0.824, "cm_min_quarter_chord": -0.092, "area": ">= baseline (about 0.0778 c^2)", "turbulence_model": "not prescribed; mostly Spalart-Allmaras"},
+ "note": "Collected by a research agent on 2026-12-13. 'read' = read from the paper itself; 'secondary' = from later compilation tables, not checked against the original. Compare percentage reduction from a same-mesh baseline and re-analyse on a fine mesh; coarse-mesh optima lose 5 to 30 counts.",
+ "results_counts": [
+  {"group": "Michigan (Coppeans, Fidkowski, Martins, AIAA J 2025)", "optimized": 105.86, "mesh_cells": 72960, "design_variables": 20, "trust": "read", "doi": "10.2514/1.J063892"},
+  {"group": "Senol, Akay, Yigit (Aerospace 2025, SU2)", "baseline": 209.14, "optimized": 103.59, "mesh_cells": 22824, "design_variables": 14, "trust": "read"},
+  {"group": "ICAS 2018 paper 0715", "baseline": 196.8, "optimized": 123.0, "mesh_cells": 41573, "design_variables": 18, "trust": "read"},
+  {"group": "Missouri S&T (Gramanzini thesis, FUN3D)", "baseline": 217.87, "optimized": 132.79, "trust": "read", "caveat": "violates the area constraint"},
+  {"group": "He, Li, Mader, Yildirim, Martins (Michigan 2019)", "baseline": 194.40, "optimized": 108.91, "design_variables": 40, "trust": "secondary"},
+  {"group": "Bisson and Nadarajah (McGill 2015)", "baseline": 178.0, "optimized": 107.1, "trust": "secondary"},
+  {"group": "Carrier et al. (ONERA/Airbus, elsA 2014)", "baseline": 187.7, "optimized": 104.4, "trust": "secondary", "caveat": "another compilation gives 202 -> 111"},
+  {"group": "Lee et al. (Toronto, Jetstream 2015)", "baseline": 234.4, "optimized": 131.8, "trust": "secondary", "caveat": "a snippet gives 119.2 on a fine mesh"},
+  {"group": "Poole, Allen, Rendall (Bristol 2015)", "baseline": 174.3, "optimized": 90.4, "trust": "secondary", "caveat": "low baseline suggests a coarse mesh"},
+  {"group": "Zhang, Han, Shi, Song (2016)", "baseline": 195.02, "optimized": 104.27, "trust": "secondary"},
+  {"group": "Nagawkar, Leifsson, He (2022)", "baseline": 177.1, "optimized": 97.6, "trust": "secondary", "caveat": "low baseline"}
+ ],
+ "existing_datasets": [
+  {"name": "UniFoil (2025)", "solutions": 500000, "airfoils": 34800, "mach_max": 0.85, "trust": "read"},
+  {"name": "PALMO (NASA 2025)", "solutions": 52480, "trust": "secondary"},
+  {"name": "airfoilMNIST (TUM 2023)", "solutions": 150000, "mach_max": 0.6, "trust": "secondary"},
+  {"name": "AirfRANS (2022)", "solutions": 1000, "trust": "secondary", "note": "incompressible"}
+ ]
+}

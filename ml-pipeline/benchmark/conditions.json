@@ -1,0 +1,38 @@
+[
+    {
+        "name":  "a71-cruise",
+        "mach":  0.72,
+        "reynolds":  5400000.0,
+        "target_cl":  0.5
+    },
+    {
+        "name":  "adodg-case2-rae2822",
+        "mach":  0.734,
+        "reynolds":  6500000.0,
+        "target_cl":  0.824
+    },
+    {
+        "name":  "sc2-design",
+        "mach":  0.73,
+        "reynolds":  6500000.0,
+        "target_cl":  0.7
+    },
+    {
+        "name":  "fast-cruise",
+        "mach":  0.76,
+        "reynolds":  6500000.0,
+        "target_cl":  0.55
+    },
+    {
+        "name":  "a320-737-class-section",
+        "mach":  0.71,
+        "reynolds":  6500000.0,
+        "target_cl":  0.65
+    },
+    {
+        "name":  "crm65-design-section",
+        "mach":  0.725,
+        "reynolds":  6500000,
+        "target_cl":  0.784
+    }
+]

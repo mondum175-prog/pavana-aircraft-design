@@ -1,0 +1,478 @@
+{
+  "version": "PS-REQUIREMENTS-1.0-inherited-v3",
+  "date": "2026-11-08",
+  "architectures": [
+    "PS-RL-B00",
+    "PS-RL-B01",
+    "PS-RL-B02",
+    "PS-RL-B03",
+    "PS-RL-B04",
+    "PS-RL-B05"
+  ],
+  "requirements": [
+    {
+      "id": "mission",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": {
+        "passengers": 180,
+        "payload_kg": 18000,
+        "range_nmi": 3000,
+        "mach": 0.78,
+        "altitude_ft": 35000
+      },
+      "units": "mixed",
+      "source": "user_2026-11-07",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "fuel_accounting",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Burned block = taxi + destination trip; carry reserves in mass, exclude unburned reserve from burned block.",
+      "units": "kg",
+      "source": "user_2026-11-07",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "block_fuel_target",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": {
+        "maximum_kg": 18000,
+        "provisional": true
+      },
+      "units": "kg",
+      "source": "user_2026-11-07",
+      "definition_status": "defined",
+      "mandatory": false,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "takeoff_field",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": {
+        "maximum_m": 2000,
+        "mass": "closed mission takeoff mass"
+      },
+      "units": "m",
+      "source": "user_2026-11-07",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "landing_field",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": {
+        "maximum_m": 1800,
+        "mass": "explicit declared maximum landing mass"
+      },
+      "units": "m",
+      "source": "user_2026-11-07",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "baseline_airport",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": {
+        "pressure_altitude_ft": 0,
+        "temperature": "ISA",
+        "surface": "dry paved",
+        "slope": 0,
+        "wind": 0
+      },
+      "units": "mixed",
+      "source": "user_2026-11-07",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "sensitivity_airports",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": {
+        "cases": [
+          "wet runway",
+          "5000 ft pressure altitude, ISA+20 C"
+        ],
+        "baseline_gate": false
+      },
+      "units": "mixed",
+      "source": "user_2026-11-07",
+      "definition_status": "defined",
+      "mandatory": false,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "span",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": {
+        "maximum_unfolded_m": 42,
+        "provisional": true
+      },
+      "units": "m",
+      "source": "user_2026-11-07",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "life",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": {
+        "years": 30,
+        "cycles": 60000,
+        "hours": 90000
+      },
+      "units": "mixed",
+      "source": "user_2026-11-07",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "static_loads",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": {
+        "positive_limit_g": 2.5,
+        "negative_limit_g": -1,
+        "ultimate_factor": 1.5
+      },
+      "units": "mixed",
+      "source": "historical study assumptions",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "numerical_history",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": {
+        "last_samples_min": 8,
+        "CL_range_fraction_lt": 0.005,
+        "CDiw_range_fraction_lt": 0.01,
+        "CMy_range_lt": 0.0001,
+        "CS_range_lt": 0.0001,
+        "abs_CS_lt": 0.0001,
+        "abs_CL_residual_lt": 0.001,
+        "abs_CMy_residual_lt": 0.001
+      },
+      "units": "coefficients",
+      "source": "historical screens",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "trim_bounds",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": {
+        "alpha_deg": [
+          -4,
+          10
+        ],
+        "incidence_deg": [
+          -6,
+          6
+        ]
+      },
+      "units": "degrees",
+      "source": "historical provisional bounds",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "mass_closure",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": {
+        "absolute_residual_lt_kg": 0.2
+      },
+      "units": "kg",
+      "source": "historical screen",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "geometry",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Positive clearances with actual skin/cap/web geometry; cabin, systems, pylon and tank integration",
+      "units": "various",
+      "source": "engineering acceptance coverage",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "fuel_capacity",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Verified usable volume must hold loaded fuel including reserves and taxi at applicable density",
+      "units": "various",
+      "source": "engineering acceptance coverage",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "mass_CG",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "All loading/fuel-burn cases inside verified CG envelope; crew counted once in OEW",
+      "units": "various",
+      "source": "engineering acceptance coverage",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "structure",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Stress, buckling, deflection and all governing load cases with documented allowables",
+      "units": "various",
+      "source": "engineering acceptance coverage",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "trim_control",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Matched lift and moment equilibrium over all required masses and CGs with control reserve",
+      "units": "various",
+      "source": "engineering acceptance coverage",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "propulsion",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Installed thrust and fuel-flow maps valid over every mission and operational case",
+      "units": "various",
+      "source": "engineering acceptance coverage",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "operations",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "High lift, stall, takeoff, landing, all-engine and critical-engine-out climb",
+      "units": "various",
+      "source": "engineering acceptance coverage",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "fatigue_damage_tolerance",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Life objectives supported by load spectrum, fatigue and damage-tolerance evidence",
+      "units": "various",
+      "source": "engineering acceptance coverage",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "numerical_validation",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Independent mesh checks at re-trimmed conditions, physical applicability and uncertainty",
+      "units": "various",
+      "source": "engineering acceptance coverage",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "flutter",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Validated aeroelastic stability over declared flight envelope",
+      "units": "various",
+      "source": "engineering acceptance coverage",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "cabin_egress",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Verified passenger layout and egress",
+      "units": "various",
+      "source": "engineering acceptance coverage",
+      "definition_status": "defined",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "operational_conventions",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Resolve complete field-length implementation, speeds, brake/tire limits, critical-engine failure timing, obstacle path and climb case matrix",
+      "units": "various",
+      "source": "requires engineering definition",
+      "definition_status": "unresolved",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "declared_MLW",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Select and substantiate maximum landing mass, including reserve/loading scenarios; not equal to takeoff mass by default",
+      "units": "various",
+      "source": "requires engineering definition",
+      "definition_status": "unresolved",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "mesh_tolerances",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Adopt matched-lift/trim tolerances for drag, loads and derivatives across three mesh levels",
+      "units": "various",
+      "source": "requires engineering definition",
+      "definition_status": "unresolved",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "stability_control_margins",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Adopt static/dynamic stability and control reserve thresholds over loading envelope",
+      "units": "various",
+      "source": "requires engineering definition",
+      "definition_status": "unresolved",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "fatigue_inspection_basis",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Define load spectrum, material allowables, scatter factors, detectable flaw sizes and inspection intervals",
+      "units": "various",
+      "source": "requires engineering definition",
+      "definition_status": "unresolved",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "flutter_margin",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Adopt dive envelope and flutter clearance requirements",
+      "units": "various",
+      "source": "requires engineering definition",
+      "definition_status": "unresolved",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    },
+    {
+      "id": "structural_complete_cases",
+      "scope": "All PS-RL-B00 through PS-RL-B05 families",
+      "criterion": "Define gust, maneuver, landing, engine, brace joint, cabin pressure and durability load cases",
+      "units": "various",
+      "source": "requires engineering definition",
+      "definition_status": "unresolved",
+      "mandatory": true,
+      "evidence_status": "Unverified",
+      "required_fidelity": "Validated coupled aircraft evidence; see WORKFLOW.md",
+      "uncertainty_allowance": "No numerical uncertainty credit; unresolved model discrepancy blocks acceptance"
+    }
+  ],
+  "implementation_scope": "Multidisciplinary preliminary studies and candidate-bound external evidence; unresolved acceptance definitions stay unresolved",
+  "study_conventions": {
+    "all_architectures": [
+      "PS-RL-B00",
+      "PS-RL-B01",
+      "PS-RL-B02",
+      "PS-RL-B03",
+      "PS-RL-B04",
+      "PS-RL-B05"
+    ],
+    "box_clearance_m": 0.01,
+    "surface_stations": 81,
+    "surface_perimeter_points": 400,
+    "mesh_levels": [
+      [
+        7,
+        17
+      ],
+      [
+        13,
+        33
+      ],
+      [
+        19,
+        49
+      ]
+    ],
+    "drag_change_screen_fraction": 0.01,
+    "status": "Provisional implementation screens, not adopted verification thresholds",
+    "operations_reference": "verification.operations.CONVENTIONS",
+    "maximum_landing_mass_kg": null,
+    "maximum_landing_mass_status": "Explicit per-candidate declaration and substantiation required; never copied from takeoff mass"
+  },
+  "source_registry_sha256": "10921da4e57857f512e68e8c5a4a72b1ad490a72862fabd930545467a4d3ffe5"
+}

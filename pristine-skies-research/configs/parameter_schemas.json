@@ -1,0 +1,557 @@
+{
+  "version": "PS-SCHEMA-1.0",
+  "families": {
+    "PS-RL-B00": {
+      "span_m": {
+        "minimum": 26.0,
+        "maximum": 42.0,
+        "default": 39.14,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "area_m2": {
+        "minimum": 155.0,
+        "maximum": 260.0,
+        "default": 207.9,
+        "unit": "m2",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "taper": {
+        "minimum": 0.2,
+        "maximum": 0.5,
+        "default": 0.25,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "sweep_deg": {
+        "minimum": 12.0,
+        "maximum": 38.0,
+        "default": 25.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "tip_twist_deg": {
+        "minimum": -3.0,
+        "maximum": 1.0,
+        "default": -1.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "root_incidence_deg": {
+        "minimum": -1.0,
+        "maximum": 4.0,
+        "default": 2.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "tc": {
+        "minimum": 0.095,
+        "maximum": 0.16,
+        "default": 0.12,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "cg_fraction_mac": {
+        "minimum": 0.12,
+        "maximum": 0.48,
+        "default": 0.24,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "dihedral_deg": {
+        "minimum": 0.0,
+        "maximum": 8.0,
+        "default": 5.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "body_length_m": {
+        "minimum": 36.0,
+        "maximum": 43.0,
+        "default": 39.5,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "body_diameter_m": {
+        "minimum": 3.8,
+        "maximum": 4.5,
+        "default": 4.0,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "wing_x_m": {
+        "minimum": 11.0,
+        "maximum": 17.0,
+        "default": 13.6982852588,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "tail_area_m2": {
+        "minimum": 22.0,
+        "maximum": 35.0,
+        "default": 28.0,
+        "unit": "m2",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "tail_x_m": {
+        "minimum": 32.0,
+        "maximum": 37.0,
+        "default": 34.0,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      }
+    },
+    "PS-RL-B01": {
+      "span_m": {
+        "minimum": 26.0,
+        "maximum": 42.0,
+        "default": 39.14,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "area_m2": {
+        "minimum": 155.0,
+        "maximum": 260.0,
+        "default": 207.9,
+        "unit": "m2",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "taper": {
+        "minimum": 0.2,
+        "maximum": 0.5,
+        "default": 0.25,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "sweep_deg": {
+        "minimum": 12.0,
+        "maximum": 38.0,
+        "default": 25.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "tip_twist_deg": {
+        "minimum": -3.0,
+        "maximum": 1.0,
+        "default": -1.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "root_incidence_deg": {
+        "minimum": -1.0,
+        "maximum": 4.0,
+        "default": 2.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "tc": {
+        "minimum": 0.095,
+        "maximum": 0.16,
+        "default": 0.12,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "cg_fraction_mac": {
+        "minimum": 0.12,
+        "maximum": 0.48,
+        "default": 0.24,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "dihedral_deg": {
+        "minimum": 0.0,
+        "maximum": 8.0,
+        "default": 5.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "body_length_m": {
+        "minimum": 36.0,
+        "maximum": 43.0,
+        "default": 39.5,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "body_diameter_m": {
+        "minimum": 3.8,
+        "maximum": 4.5,
+        "default": 4.0,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "wing_x_m": {
+        "minimum": 11.0,
+        "maximum": 17.0,
+        "default": 13.6982852588,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "tail_area_m2": {
+        "minimum": 22.0,
+        "maximum": 35.0,
+        "default": 28.0,
+        "unit": "m2",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "tail_x_m": {
+        "minimum": 32.0,
+        "maximum": 37.0,
+        "default": 34.0,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "brace_eta": {
+        "minimum": 0.4,
+        "maximum": 0.7,
+        "default": 0.56,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "brace_chord_m": {
+        "minimum": 0.5,
+        "maximum": 1.4,
+        "default": 0.9,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "brace_tc": {
+        "minimum": 0.09,
+        "maximum": 0.18,
+        "default": 0.12,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "brace_incidence_deg": {
+        "minimum": -2.0,
+        "maximum": 2.0,
+        "default": 0.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      }
+    },
+    "PS-RL-B02": {
+      "span_m": {
+        "minimum": 26.0,
+        "maximum": 42.0,
+        "default": 39.14,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "area_m2": {
+        "minimum": 155.0,
+        "maximum": 260.0,
+        "default": 207.9,
+        "unit": "m2",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "taper": {
+        "minimum": 0.2,
+        "maximum": 0.5,
+        "default": 0.25,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "sweep_deg": {
+        "minimum": 12.0,
+        "maximum": 38.0,
+        "default": 25.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "tip_twist_deg": {
+        "minimum": -3.0,
+        "maximum": 1.0,
+        "default": -1.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "root_incidence_deg": {
+        "minimum": -1.0,
+        "maximum": 4.0,
+        "default": 2.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "tc": {
+        "minimum": 0.095,
+        "maximum": 0.16,
+        "default": 0.12,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "cg_fraction_mac": {
+        "minimum": 0.12,
+        "maximum": 0.48,
+        "default": 0.24,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "body_length_m": {
+        "minimum": 36.0,
+        "maximum": 43.0,
+        "default": 39.5,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "body_diameter_m": {
+        "minimum": 3.8,
+        "maximum": 4.5,
+        "default": 4.0,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "wing_x_m": {
+        "minimum": 11.0,
+        "maximum": 17.0,
+        "default": 13.6982852588,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "gap_m": {
+        "minimum": 3.0,
+        "maximum": 5.5,
+        "default": 3.8,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "stagger_m": {
+        "minimum": 1.0,
+        "maximum": 5.0,
+        "default": 3.0,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "upper_fraction": {
+        "minimum": 0.4,
+        "maximum": 0.6,
+        "default": 0.5,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      }
+    },
+    "PS-RL-B03": {
+      "span_m": {
+        "minimum": 26.0,
+        "maximum": 42.0,
+        "default": 39.14,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "area_m2": {
+        "minimum": 155.0,
+        "maximum": 260.0,
+        "default": 207.9,
+        "unit": "m2",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "taper": {
+        "minimum": 0.2,
+        "maximum": 0.5,
+        "default": 0.25,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "sweep_deg": {
+        "minimum": 12.0,
+        "maximum": 38.0,
+        "default": 25.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "tip_twist_deg": {
+        "minimum": -3.0,
+        "maximum": 1.0,
+        "default": -1.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "root_incidence_deg": {
+        "minimum": -1.0,
+        "maximum": 4.0,
+        "default": 2.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "tc": {
+        "minimum": 0.095,
+        "maximum": 0.16,
+        "default": 0.12,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "cg_fraction_mac": {
+        "minimum": 0.12,
+        "maximum": 0.48,
+        "default": 0.24,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "body_length_m": {
+        "minimum": 36.0,
+        "maximum": 43.0,
+        "default": 39.5,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "body_diameter_m": {
+        "minimum": 3.8,
+        "maximum": 4.5,
+        "default": 4.0,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "wing_x_m": {
+        "minimum": 11.0,
+        "maximum": 17.0,
+        "default": 13.6982852588,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "root_gap_m": {
+        "minimum": 2.0,
+        "maximum": 4.0,
+        "default": 3.0,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "joint_x_offset_m": {
+        "minimum": 4.0,
+        "maximum": 8.0,
+        "default": 6.0,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "aft_fraction": {
+        "minimum": 0.38,
+        "maximum": 0.58,
+        "default": 0.48,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      }
+    },
+    "PS-RL-B04": {
+      "span_m": {
+        "minimum": 26.0,
+        "maximum": 42.0,
+        "default": 39.14,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "area_m2": {
+        "minimum": 155.0,
+        "maximum": 260.0,
+        "default": 207.9,
+        "unit": "m2",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "taper": {
+        "minimum": 0.2,
+        "maximum": 0.5,
+        "default": 0.25,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "sweep_deg": {
+        "minimum": 12.0,
+        "maximum": 38.0,
+        "default": 25.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "tip_twist_deg": {
+        "minimum": -3.0,
+        "maximum": 1.0,
+        "default": -1.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "root_incidence_deg": {
+        "minimum": -1.0,
+        "maximum": 4.0,
+        "default": 2.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "tc": {
+        "minimum": 0.095,
+        "maximum": 0.16,
+        "default": 0.12,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "cg_fraction_mac": {
+        "minimum": 0.12,
+        "maximum": 0.48,
+        "default": 0.24,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "center_half_width_m": {
+        "minimum": 4.0,
+        "maximum": 7.0,
+        "default": 5.8,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "center_length_m": {
+        "minimum": 12.0,
+        "maximum": 18.0,
+        "default": 15.0,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "center_tc": {
+        "minimum": 0.15,
+        "maximum": 0.25,
+        "default": 0.2,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      }
+    },
+    "PS-RL-B05": {
+      "body_length_m": {
+        "minimum": 36.0,
+        "maximum": 43.0,
+        "default": 39.5,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "body_diameter_m": {
+        "minimum": 3.8,
+        "maximum": 4.5,
+        "default": 4.0,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "tc": {
+        "minimum": 0.095,
+        "maximum": 0.16,
+        "default": 0.12,
+        "unit": "dimensionless",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "ring_diameter_m": {
+        "minimum": 9.0,
+        "maximum": 17.0,
+        "default": 13.0,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "ring_chord_m": {
+        "minimum": 4.0,
+        "maximum": 8.0,
+        "default": 6.0,
+        "unit": "m",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      },
+      "ring_angle_deg": {
+        "minimum": -3.0,
+        "maximum": 3.0,
+        "default": 0.0,
+        "unit": "degree",
+        "basis": "Provisional research bounds; CAD validity and engineering feasibility checked separately"
+      }
+    }
+  },
+  "sweep_reference": "quarter chord"
+}

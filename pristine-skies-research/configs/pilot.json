@@ -1,0 +1,12 @@
+{
+  "version": "PS-PILOT-1.0",
+  "seed": 3187,
+  "samples_per_family": 32,
+  "native_samples_per_conventional_family": 2,
+  "wall_time_s": 900,
+  "max_native_aero_calls": 100,
+  "per_native_call_s": 100,
+  "mesh_levels": [[7,17],[13,33],[19,49]],
+  "target_CL": [0.2,0.35,0.55],
+  "rationale": "32 geometry and packaging screens per family. Initial native trim subset in B00 and B01. Connected configurations receive baseline interacting-surface diagnostics. Annular aerodynamics held pending method validation."
+}

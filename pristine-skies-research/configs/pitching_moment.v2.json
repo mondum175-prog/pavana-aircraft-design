@@ -1,0 +1,117 @@
+{
+  "schema": "pavana-pitching-moment-v2",
+  "date": "2026-12-08",
+  "aircraft_benchmark": {
+    "version": "simulation-1.0.0",
+    "path": "../Pristine_Skies_Benchmark/benchmark.v1.json"
+  },
+  "aircraft_benchmark_sha256": "7a289e2a62f1f328b9ddbaaabe91e27f00d5b6a9335149cf78842f0ecf4504ae",
+  "production_status": "approved_full_aircraft_trim",
+  "allocation": {
+    "research": 10,
+    "production": 30
+  },
+  "research_assignments": [
+    "baseline_pitch",
+    "sensitivity",
+    "cruise",
+    "takeoff",
+    "landing",
+    "pareto",
+    "cg_static_margin",
+    "tail_control",
+    "trim_drag",
+    "validation"
+  ],
+  "approved_native": {
+    "scope": "native_isolated_wing",
+    "metric": "max_abs_candidate_cmy_minus_abs_stock_cmy",
+    "stock_reference": "A-71 stock native three-point polar. Section-11 is a drag benchmark only.",
+    "pitch_reference": "Native VSPAERO CMy about its frozen reference point. Use the published solver axes and native signs.",
+    "axes": "OpenVSP x aft, y starboard, z up",
+    "max_extra_abs_cmy": null,
+    "lift_targets": [
+      0.3,
+      0.35,
+      0.4
+    ],
+    "lift_match_tolerance": 2e-05,
+    "drag_definition": "VSPAERO induced drag coefficient CDiw",
+    "mach": 0.78,
+    "reynolds_reference_chord": 37086707.29015501,
+    "mesh": [
+      7,
+      17
+    ],
+    "reference_area_m2": 207.9,
+    "reference_chord_m": 6.0549329844271,
+    "solver_reference_x_m": 19.810580434696003,
+    "native_rotational_reference_m": [
+      19.810580434696003,
+      0,
+      0
+    ],
+    "numerical_pitch_slack": 0,
+    "prediction_uncertainty": null,
+    "applicability": "A-71 isolated-wing measurements for search and geometry nomination. Native CMy is telemetry. Complete-aircraft benchmark acceptance requires independent candidate-bound evidence for all mandatory gates.",
+    "wake": {
+      "nodes": 8,
+      "iterations": 64,
+      "relaxation": 0.5
+    }
+  },
+  "research_methods": {
+    "A": {
+      "form": "Native stock-relative magnitude increase at every required matched lift",
+      "status": "historical_v1_only"
+    },
+    "B": {
+      "form": "abs(signed section Cm minus target) <= engineering half-width",
+      "status": "experimental",
+      "target": null,
+      "half_width": null
+    },
+    "C": {
+      "form": "signed section Cm >= one-sided minimum",
+      "status": "experimental",
+      "pavana_minimum": null,
+      "external_reference": "ADODG Case 2, separate RAE2822 research benchmark"
+    },
+    "D": {
+      "form": "signed section lower <= Cm <= signed section upper",
+      "status": "experimental",
+      "pavana_lower": null,
+      "pavana_upper": null
+    },
+    "E": {
+      "form": "Aircraft CG trim equilibrium plus stability, control authority, full-aircraft drag, structure and mission gates",
+      "status": "approved_production_requires_candidate_bound_aircraft_evidence"
+    },
+    "F": {
+      "form": "No moment constraint in isolated research control",
+      "status": "experimental_ineligible_for_production"
+    }
+  },
+  "research_reference": "Two-dimensional section Cm uses the quarter chord, nose-up positive, force and moment per unit span. Record source axes and transform before interpreting signed values. Aircraft moments use the actual aircraft CG. Native isolated-wing CMy stays in its pinned reference convention.",
+  "migration": "Supersedes the v1 wing cap with the expressly approved, frozen full-aircraft trim and associated gates. Preserve historical solver measurements and v1 verdicts. Use the existing benchmark's required aircraft states, operating conditions, control limits and independent validation.",
+  "evidence_policy": "Independently replayed and hash-bound native observations may nominate candidates or evaluate comparable surrogates. Native evidence cannot establish aircraft trim or other mandatory acceptance gates. Historical trajectories and research-only or failed outcomes cannot enter an on-policy update.",
+  "research_sources": [
+    "https://mdolab.engin.umich.edu/wiki/aerodynamic-design-optimization-workshop",
+    "https://doi.org/10.2514/1.C037365"
+  ],
+  "user_approval": {
+    "date_pacific": "2026-12-08",
+    "decision": "Remove the wing cap and use full-aircraft trim checks"
+  },
+  "aircraft_acceptance": {
+    "scope": "full_aircraft",
+    "reference": "aircraft_center_of_gravity",
+    "required_gates": [
+      "trim_control",
+      "mass_CG",
+      "stability_control_margins"
+    ],
+    "absolute_cm_residual_lt": 0.001,
+    "requires_candidate_bound_evidence": true
+  }
+}

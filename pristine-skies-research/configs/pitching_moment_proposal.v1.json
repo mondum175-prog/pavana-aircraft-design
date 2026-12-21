@@ -1,0 +1,81 @@
+{
+  "version": "a71-pitching-envelope-research-proposal-v0.1.0",
+  "benchmark_sha256": "7a289e2a62f1f328b9ddbaaabe91e27f00d5b6a9335149cf78842f0ecf4504ae",
+  "effective_date_pacific": "2026-12-08",
+  "candidate_sha256": null,
+  "evidence": {},
+  "scope": "Aircraft CG pitching-moment limits require candidate-bound verification by phase.",
+  "flight_envelopes": {
+    "takeoff": {
+      "cm_min": null,
+      "cm_max": null,
+      "numerical_tolerance": null,
+      "uncertainty": null,
+      "reference": "aircraft_cg_nose_up_positive",
+      "conditions": {
+        "mach": null,
+        "reynolds": null,
+        "target_cl": null,
+        "configuration": "takeoff"
+      }
+    },
+    "cruise": {
+      "cm_min": null,
+      "cm_max": null,
+      "numerical_tolerance": null,
+      "uncertainty": null,
+      "reference": "aircraft_cg_nose_up_positive",
+      "conditions": {
+        "mach": 0.78,
+        "reynolds": null,
+        "target_cl": null,
+        "configuration": "cruise"
+      }
+    },
+    "approach": {
+      "cm_min": null,
+      "cm_max": null,
+      "numerical_tolerance": null,
+      "uncertainty": null,
+      "reference": "aircraft_cg_nose_up_positive",
+      "conditions": {
+        "mach": null,
+        "reynolds": null,
+        "target_cl": null,
+        "configuration": "approach"
+      }
+    },
+    "landing": {
+      "cm_min": null,
+      "cm_max": null,
+      "numerical_tolerance": null,
+      "uncertainty": null,
+      "reference": "aircraft_cg_nose_up_positive",
+      "conditions": {
+        "mach": null,
+        "reynolds": null,
+        "target_cl": null,
+        "configuration": "landing"
+      }
+    }
+  },
+  "research_sensitivity": {
+    "study_file": "study_summary.json",
+    "study_sha256": "43adfd0e917434c6b6db89545a40f4329e5bc528c539ff02f686ba12a9e5a534",
+    "metric": "maximum increase in absolute isolated-wing CMy from stock A-71 at the same lift",
+    "approved_screen": 0.005,
+    "experimental_first_positive_archive_cap": 0.02,
+    "experimental_gain_percent": 0.1109,
+    "purpose": "Archived trade-off arm for independent research only."
+  },
+  "decision_basis": [
+    "Acquire phase-specific mass and center-of-gravity envelopes and native trim evidence.",
+    "Demonstrate static and dynamic stability, elevator authority and uncertainty on the same candidate.",
+    "Compare complete-aircraft trimmed drag before seeking approval."
+  ],
+  "citations": [
+    "https://mdolab.engin.umich.edu/wiki/aerodynamic-design-optimization-workshop",
+    "https://doi.org/10.2514/1.C037365",
+    "https://doi.org/10.2514/1.C033328"
+  ]
+}

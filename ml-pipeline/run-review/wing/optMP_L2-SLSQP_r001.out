@@ -1,0 +1,116 @@
+
+
+
+
+   ---------------------------------------------------------------------------
+     START OF THE SEQUENTIAL LEAST SQUARES PROGRAMMING ALGORITHM
+   ---------------------------------------------------------------------------
+
+     PARAMETERS:
+        ACC =   0.1000D-07
+        MAXITER =  99
+        IPRINT =   1
+        IOUT =  60
+
+
+     ITER =    1     OBJ =  0.19897854E+00
+     ITER =    2     OBJ =  0.19873945E+00
+     ITER =    3     OBJ =  0.19774244E+00
+     ITER =    4     OBJ =  0.19633952E+00
+     ITER =    5     OBJ =  0.19623413E+00
+     ITER =    6     OBJ =  0.19608019E+00
+     ITER =    7     OBJ =  0.19593039E+00
+     ITER =    8     OBJ =  0.19577693E+00
+     ITER =    9     OBJ =  0.19562679E+00
+     ITER =   10     OBJ =  0.19539362E+00
+     ITER =   11     OBJ =  0.19466818E+00
+     ITER =   12     OBJ =  0.19404251E+00
+     ITER =   13     OBJ =  0.19386282E+00
+     ITER =   14     OBJ =  0.19384122E+00
+     ITER =   15     OBJ =  0.19378185E+00
+     ITER =   16     OBJ =  0.19371870E+00
+     ITER =   17     OBJ =  0.19362617E+00
+     ITER =   18     OBJ =  0.19351480E+00
+     ITER =   19     OBJ =  0.19343560E+00
+     ITER =   20     OBJ =  0.19334707E+00
+     ITER =   21     OBJ =  0.19330274E+00
+     ITER =   22     OBJ =  0.19315403E+00
+     ITER =   23     OBJ =  0.19305656E+00
+     ITER =   24     OBJ =  0.19290580E+00
+     ITER =   25     OBJ =  0.19283155E+00
+     ITER =   26     OBJ =  0.19279820E+00
+     ITER =   27     OBJ =  0.19276229E+00
+     ITER =   28     OBJ =  0.19273036E+00
+     ITER =   29     OBJ =  0.19268218E+00
+     ITER =   30     OBJ =  0.19262610E+00
+     ITER =   31     OBJ =  0.19257473E+00
+     ITER =   32     OBJ =  0.19252706E+00
+     ITER =   33     OBJ =  0.19251993E+00
+     ITER =   34     OBJ =  0.19250250E+00
+     ITER =   35     OBJ =  0.19246911E+00
+     ITER =   36     OBJ =  0.19242669E+00
+     ITER =   37     OBJ =  0.19236828E+00
+     ITER =   38     OBJ =  0.19232170E+00
+     ITER =   39     OBJ =  0.19227971E+00
+     ITER =   40     OBJ =  0.19226922E+00
+     ITER =   41     OBJ =  0.19223640E+00
+     ITER =   42     OBJ =  0.19218264E+00
+     ITER =   43     OBJ =  0.19209175E+00
+     ITER =   44     OBJ =  0.19199532E+00
+     ITER =   45     OBJ =  0.19189660E+00
+     ITER =   46     OBJ =  0.19182525E+00
+     ITER =   47     OBJ =  0.19177160E+00
+     ITER =   48     OBJ =  0.19175452E+00
+     ITER =   49     OBJ =  0.19171819E+00
+     ITER =   50     OBJ =  0.19165384E+00
+     ITER =   51     OBJ =  0.19157883E+00
+     ITER =   52     OBJ =  0.19154692E+00
+     ITER =   53     OBJ =  0.19152598E+00
+     ITER =   54     OBJ =  0.19150680E+00
+     ITER =   55     OBJ =  0.19148873E+00
+     ITER =   56     OBJ =  0.19147116E+00
+     ITER =   57     OBJ =  0.19145293E+00
+     ITER =   58     OBJ =  0.19143458E+00
+     ITER =   59     OBJ =  0.19139239E+00
+     ITER =   60     OBJ =  0.19137671E+00
+     ITER =   61     OBJ =  0.19135913E+00
+     ITER =   62     OBJ =  0.19134776E+00
+     ITER =   63     OBJ =  0.19133054E+00
+     ITER =   64     OBJ =  0.19131590E+00
+     ITER =   65     OBJ =  0.19129643E+00
+     ITER =   66     OBJ =  0.19125128E+00
+     ITER =   67     OBJ =  0.19119098E+00
+     ITER =   68     OBJ =  0.19112983E+00
+     ITER =   69     OBJ =  0.19111525E+00
+     ITER =   70     OBJ =  0.19111466E+00
+     ITER =   71     OBJ =  0.19111058E+00
+     ITER =   72     OBJ =  0.19107543E+00
+     ITER =   73     OBJ =  0.19103205E+00
+     ITER =   74     OBJ =  0.19099635E+00
+     ITER =   75     OBJ =  0.19096904E+00
+     ITER =   76     OBJ =  0.19096110E+00
+     ITER =   77     OBJ =  0.19094480E+00
+     ITER =   78     OBJ =  0.19093722E+00
+     ITER =   79     OBJ =  0.19092299E+00
+     ITER =   80     OBJ =  0.19090659E+00
+     ITER =   81     OBJ =  0.19089766E+00
+     ITER =   82     OBJ =  0.19088536E+00
+     ITER =   83     OBJ =  0.19088291E+00
+     ITER =   84     OBJ =  0.19088182E+00
+     ITER =   85     OBJ =  0.19087416E+00
+     ITER =   86     OBJ =  0.19086673E+00
+     ITER =   87     OBJ =  0.19085038E+00
+     ITER =   88     OBJ =  0.19084151E+00
+     ITER =   89     OBJ =  0.19083190E+00
+     ITER =   90     OBJ =  0.19082919E+00
+     ITER =   91     OBJ =  0.19082510E+00
+     ITER =   92     OBJ =  0.19082216E+00
+     ITER =   93     OBJ =  0.19081317E+00
+     ITER =   94     OBJ =  0.19081291E+00
+     ITER =   95     OBJ =  0.19081276E+00
+     ITER =   96     OBJ =  0.19081330E+00
+     ITER =   97     OBJ =  0.19081512E+00
+     ITER =   98     OBJ =  0.19081343E+00
+     ITER =   99     OBJ =  0.19081304E+00
+        NUMBER OF FUNC-CALLS:  NFUNC = 130
+        NUMBER OF GRAD-CALLS:  NGRAD = 100

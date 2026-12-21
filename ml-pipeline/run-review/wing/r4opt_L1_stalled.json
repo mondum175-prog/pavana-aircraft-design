@@ -1,0 +1,1 @@
+{"cd_counts": 108.67, "cl": 0.5000, "level": 1, "farfield": 1000, "note": "residual stalled near 1.4e-8 to 3e-8 (target 3e-8) with steady forces; run hit its 300-minute limit before the off-design points; CL 0.50 value read from the solver log, not a converged result"}

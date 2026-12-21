@@ -1,0 +1,21 @@
+utc 2026-12-21T04:22:34Z
+running:
+  65973 timeout -k 30 20h nice -n 19 /home/monish/pavana-xcheck/adjoint/opt_airfoil.sh wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 -
+  65973 /bin/bash /home/monish/pavana-xcheck/adjoint/opt_airfoil.sh wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 --ffd-points 42 --le
+  65953 prterun --bind-to none -np 8 python /home/monish/pavana-xcheck/adjoint/opt_airfoil.py wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles
+  65953 python /home/monish/pavana-xcheck/adjoint/opt_airfoil.py wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 --ffd-points 42 --level
+  65953 python /home/monish/pavana-xcheck/adjoint/opt_airfoil.py wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 --ffd-points 42 --level
+  65953 python /home/monish/pavana-xcheck/adjoint/opt_airfoil.py wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 --ffd-points 42 --level
+  65953 python /home/monish/pavana-xcheck/adjoint/opt_airfoil.py wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 --ffd-points 42 --level
+  65953 python /home/monish/pavana-xcheck/adjoint/opt_airfoil.py wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 --ffd-points 42 --level
+  65953 python /home/monish/pavana-xcheck/adjoint/opt_airfoil.py wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 --ffd-points 42 --level
+  65953 python /home/monish/pavana-xcheck/adjoint/opt_airfoil.py wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 --ffd-points 42 --level
+  65953 python /home/monish/pavana-xcheck/adjoint/opt_airfoil.py wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 --ffd-points 42 --level
+   3222 timeout -k 30 300m nice -n 19 /home/monish/pavana-xcheck/adjoint/opt_airfoil.sh wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 
+   3222 /bin/bash /home/monish/pavana-xcheck/adjoint/opt_airfoil.sh wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 --ffd-points 42 --le
+   3202 prterun --bind-to none -np 5 python /home/monish/pavana-xcheck/adjoint/opt_airfoil.py wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles
+   3202 python /home/monish/pavana-xcheck/adjoint/opt_airfoil.py wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 --ffd-points 42 --level
+   3202 python /home/monish/pavana-xcheck/adjoint/opt_airfoil.py wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 --ffd-points 42 --level
+   3202 python /home/monish/pavana-xcheck/adjoint/opt_airfoil.py wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 --ffd-points 42 --level
+   3202 python /home/monish/pavana-xcheck/adjoint/opt_airfoil.py wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 --ffd-points 42 --level
+   3202 python /home/monish/pavana-xcheck/adjoint/opt_airfoil.py wing/pavana-b3.dat --mach 0.72 --reynolds 5.4e6 --cl 0.50 --farfield 1000 --robust --l2conv 3e-8 --ncycles 9000 --ffd-points 42 --level

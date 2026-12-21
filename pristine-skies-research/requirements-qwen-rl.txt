@@ -1,0 +1,8 @@
+# Install a CUDA-capable PyTorch build for the host before these packages.
+trl==1.19.0
+transformers==4.57.3
+datasets==4.8.5
+accelerate==1.16.0
+peft==0.22.0
+bitsandbytes==0.50.2
+PyYAML==6.0.4

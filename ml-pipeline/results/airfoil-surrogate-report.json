@@ -1,0 +1,196 @@
+{
+  "device": "NVIDIA GeForce RTX 4070",
+  "target": "mean induced drag over CL 0.30, 0.35, 0.40 (measured VSPAERO, matched lift)",
+  "four_control": {
+    "cohort": "four_control",
+    "trials": 37505,
+    "controls": 4,
+    "measured_min_mean_cdiw": 0.005396775051333334,
+    "measured_best_controls_normalised": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "random_holdout": {
+      "test_points": 3750,
+      "quadratic_rmse_drag_counts": 0.005827173457426012,
+      "ensemble_rmse_drag_counts": 0.005638924863789043,
+      "ensemble_mean_predicted_sigma_drag_counts": 0.0007821056410530028,
+      "rmse_as_percent_of_measured_range": {
+        "quadratic": 0.06926770848876232,
+        "ensemble": 0.06702999430319131
+      }
+    },
+    "frontier_holdout": {
+      "test_points": 1875,
+      "quadratic_rmse_drag_counts": 0.0035945445166196866,
+      "ensemble_rmse_drag_counts": 0.0014944002369747817,
+      "ensemble_mean_predicted_sigma_drag_counts": 0.0005774272224433237,
+      "rmse_as_percent_of_measured_range": {
+        "quadratic": 0.042728410874708016,
+        "ensemble": 0.017763960646888094
+      }
+    },
+    "plateau": {
+      "quadratic_optimum_controls": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "quadratic_optimum_cdiw": 0.005397158130713034,
+      "ensemble_optimum_controls": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ensemble_optimum_cdiw": 0.005396739114075899,
+      "ensemble_sigma_at_optimum": 6.836639698803992e-08,
+      "measured_best_on_box_boundary": true,
+      "controls_at_limit": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drag_increase_per_unit_step_back_inside": [
+        1.0570511221885681e-05,
+        0.00012773089110851288,
+        9.918585419654846e-06,
+        5.634501576423645e-06
+      ],
+      "predicted_gain_left_inside_box_percent": 0.0006659024527207421
+    },
+    "train_seconds": 354.15699999999924
+  },
+  "six_control": {
+    "cohort": "six_control",
+    "trials": 9937,
+    "controls": 6,
+    "measured_min_mean_cdiw": 0.005319853568999999,
+    "measured_best_controls_normalised": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "random_holdout": {
+      "test_points": 993,
+      "quadratic_rmse_drag_counts": 0.054723948165763606,
+      "ensemble_rmse_drag_counts": 0.055126581613475216,
+      "ensemble_mean_predicted_sigma_drag_counts": 0.003687152329742819,
+      "rmse_as_percent_of_measured_range": {
+        "quadratic": 0.4446554301398071,
+        "ensemble": 0.44792699871045505
+      }
+    },
+    "frontier_holdout": {
+      "test_points": 496,
+      "quadratic_rmse_drag_counts": 0.2892970441388075,
+      "ensemble_rmse_drag_counts": 0.2897961539593073,
+      "ensemble_mean_predicted_sigma_drag_counts": 0.00276744783820409,
+      "rmse_as_percent_of_measured_range": {
+        "quadratic": 2.3506619297654114,
+        "ensemble": 2.3547174100324617
+      }
+    },
+    "plateau": {
+      "quadratic_optimum_controls": [
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "quadratic_optimum_cdiw": 0.005343771077856422,
+      "ensemble_optimum_controls": [
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ensemble_optimum_cdiw": 0.005342632066458464,
+      "ensemble_sigma_at_optimum": 1.0730526582847233e-06,
+      "measured_best_on_box_boundary": true,
+      "controls_at_limit": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "drag_increase_per_unit_step_back_inside": [
+        -9.73232090473175e-06,
+        -6.26780092716217e-05,
+        3.096647560596466e-05,
+        0.00022086314857006073,
+        -2.468004822731018e-06,
+        2.1513551473617554e-05
+      ],
+      "predicted_gain_left_inside_box_percent": 0.0
+    },
+    "train_seconds": 867.1869999999981
+  },
+  "two_control": {
+    "cohort": "two_control",
+    "trials": 170806,
+    "controls": 2,
+    "measured_min_mean_cdiw": 0.005413328401666667,
+    "measured_best_controls_normalised": [
+      1.0,
+      1.0
+    ],
+    "random_holdout": {
+      "test_points": 17080,
+      "quadratic_rmse_drag_counts": 0.0065559329068059675,
+      "ensemble_rmse_drag_counts": 0.00586012322890283,
+      "ensemble_mean_predicted_sigma_drag_counts": 0.00044654236755442415,
+      "rmse_as_percent_of_measured_range": {
+        "quadratic": 0.08131410337151716,
+        "ensemble": 0.0726838838619214
+      }
+    },
+    "frontier_holdout": {
+      "test_points": 8540,
+      "quadratic_rmse_drag_counts": 0.004995896796859104,
+      "ensemble_rmse_drag_counts": 0.0007642282272195028,
+      "ensemble_mean_predicted_sigma_drag_counts": 0.00022856420488979112,
+      "rmse_as_percent_of_measured_range": {
+        "quadratic": 0.06196476906459834,
+        "ensemble": 0.009478823830403358
+      }
+    },
+    "plateau": {
+      "quadratic_optimum_controls": [
+        1.0,
+        1.0
+      ],
+      "quadratic_optimum_cdiw": 0.005413817949770527,
+      "ensemble_optimum_controls": [
+        1.0,
+        1.0
+      ],
+      "ensemble_optimum_cdiw": 0.005413427017629147,
+      "ensemble_sigma_at_optimum": 3.6696185645723745e-08,
+      "measured_best_on_box_boundary": true,
+      "controls_at_limit": [
+        true,
+        true
+      ],
+      "drag_increase_per_unit_step_back_inside": [
+        1.3597309589385986e-05,
+        0.0001462642103433609
+      ],
+      "predicted_gain_left_inside_box_percent": 0.0
+    },
+    "train_seconds": 1695.2189999999973
+  }
+}

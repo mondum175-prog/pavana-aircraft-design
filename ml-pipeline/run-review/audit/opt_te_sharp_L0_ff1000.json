@@ -1,0 +1,9 @@
+{
+ "source": "HIST start line, mesh deformed from the baseline grid by IDWarp",
+ "cd_counts": 106.497105,
+ "cl": 0.82284426,
+ "cm": -0.08526445,
+ "alpha_deg": 2.949699,
+ "area_ratio": 1.00013881,
+ "log": "opt_te_sharp_L0_ff1000.log"
+}

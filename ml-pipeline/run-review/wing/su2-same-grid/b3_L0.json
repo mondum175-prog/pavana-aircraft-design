@@ -1,0 +1,82 @@
+{
+ "name": "b3_L0",
+ "solver": "SU2 8.6.0, SA, JST",
+ "grid": "same nodes and cells as ADflow",
+ "utc": "2026-12-17T22:50:19.447862+00:00",
+ "jst": [
+  0.5,
+  0.02
+ ],
+ "target_cl": 0.5,
+ "lift_matched": true,
+ "final": {
+  "alpha_deg": 1.6892736674396656,
+  "cl": 0.5000441055,
+  "cd": 0.01152318049,
+  "cm_nose_up_positive": -0.05443536674,
+  "iterations": 2461,
+  "rms_density": -8.094343352,
+  "residual_drop_orders": 5.573398235999999,
+  "cd_range_last_200": 9.13720000000548e-07,
+  "cl_range_last_200": 2.9413000000033662e-06,
+  "forces_converged": true,
+  "exit_code": 0,
+  "seconds": 1473.6,
+  "folder": "solve-03"
+ },
+ "solves": [
+  {
+   "alpha_deg": 1.638422,
+   "cl": 0.4890042737,
+   "cd": 0.01132540466,
+   "cm_nose_up_positive": -0.05467274002,
+   "iterations": 4924,
+   "rms_density": -8.179770048,
+   "residual_drop_orders": 5.4563452009999995,
+   "cd_range_last_200": 9.45499999994992e-08,
+   "cl_range_last_200": 9.674999999986778e-06,
+   "forces_converged": true,
+   "exit_code": 0,
+   "seconds": 4941.2,
+   "folder": "solve-01"
+  },
+  {
+   "alpha_deg": 1.7031027429411765,
+   "cl": 0.5029902801,
+   "cd": 0.01158198181,
+   "cm_nose_up_positive": -0.05437121246,
+   "iterations": 3750,
+   "rms_density": -8.299558237,
+   "residual_drop_orders": 6.448586451,
+   "cd_range_last_200": 3.6655999999940514e-07,
+   "cl_range_last_200": 9.998000000011054e-06,
+   "forces_converged": true,
+   "exit_code": 0,
+   "seconds": 2827.3,
+   "folder": "solve-02"
+  },
+  {
+   "alpha_deg": 1.6892736674396656,
+   "cl": 0.5000441055,
+   "cd": 0.01152318049,
+   "cm_nose_up_positive": -0.05443536674,
+   "iterations": 2461,
+   "rms_density": -8.094343352,
+   "residual_drop_orders": 5.573398235999999,
+   "cd_range_last_200": 9.13720000000548e-07,
+   "cl_range_last_200": 2.9413000000033662e-06,
+   "forces_converged": true,
+   "exit_code": 0,
+   "seconds": 1473.6,
+   "folder": "solve-03"
+  }
+ ],
+ "adflow": {
+  "cd": 0.0116160959,
+  "cm": -0.05646315,
+  "cl": 0.49999604,
+  "alpha_deg": 1.638422,
+  "cells": null
+ },
+ "su2_minus_adflow_counts": -0.9291540999999993
+}

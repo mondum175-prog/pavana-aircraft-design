@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAVANA · AI-designed airliner wings, verified by physics</title>
+  <meta name="claude:search" content="A dark, single-page project showcase for PAVANA, an AI and CFD airliner-wing design project. Visitors read the mission, headline drag results, bar charts of mesh checks and trim results, new candidate airfoils with an airfoil overlay and aircraft renders, a pass/fail scoreboard, a short neural-network overview and an open dataset table. Similar to a research project landing page or hackathon demo site.">
+  <meta name="description" content="PAVANA uses machine learning and CFD on one home PC to search for lower-drag airliner wings, and publishes what passed and what didn't.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Days+One&family=IBM+Plex+Mono:wght@400;500;600;700&family=Laila:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="glass-theme.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to content</a>
+
+  <!-- Landing intro: a window that fills the screen as you scroll -->
+  <section class="intro" id="intro" aria-label="PAVANA introduction">
+    <div class="intro-stage">
+      <canvas class="intro-flow" aria-hidden="true"></canvas>
+      <div class="intro-window">
+        <div class="intro-brand">
+          <p class="intro-name">PAVANA</p>
+          <p class="intro-line">By Monish Dumpa and Aadit Jain</p>
+        </div>
+      </div>
+      <p class="intro-cue" aria-hidden="true">Scroll</p>
+    </div>
+  </section>
+
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="PAVANA home">PAVANA</a>
+    <nav aria-label="Primary navigation">
+      <a href="#mission">Mission</a>
+      <a href="#results">Results</a>
+      <a href="#candidates">Airfoils</a>
+      <a href="#model">Model</a>
+      <a href="#data">Data</a>
+      <a href="#next">Status</a>
+      <a href="#sources">Sources</a>
+      <a href="https://pavana-airfoil-lab.vercel.app" target="_blank" rel="noopener">Airfoil Lab</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Landing: static, no intro animation -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-inner">
+        <h1 id="heroTitle">PAVANA</h1>
+        <p class="hero-byline">By Monish Dumpa and Aadit Jain</p>
+        <div class="hero-mission-block" id="mission" aria-labelledby="heroMissionLabel">
+          <p class="kicker" id="heroMissionLabel">Our mission</p>
+          <p class="hero-mission">Driven by the conviction that cleaner flight begins with better wings, we design aircraft that burn less fuel for a more sustainable future.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#results">See what we beat</a>
+          <a class="btn" href="#candidates">Meet the new airfoils</a>
+        </div>
+      </div>
+
+      <dl class="stat-row" aria-label="Headline results">
+        <div class="stat">
+          <dt>Wing alone</dt>
+          <dd><strong>7.9%</strong> less induced drag</dd>
+          <p>than the published SuperFoil VT/DD 26246 wing, a result confirmed on three meshes</p>
+        </div>
+        <div class="stat">
+          <dt>Wing + tail, trimmed</dt>
+          <dd><strong>10.5%</strong> less induced drag</dd>
+          <p>than the published airfoil trimmed the same way, while passing all 8 benchmark gates on the finest mesh</p>
+        </div>
+        <div class="stat">
+          <dt>New airfoils</dt>
+          <dd><strong>2.6–5.8%</strong> less viscous drag</dd>
+          <p>Across 4 new airfoil candidates, each outperforms a published airfoil from the <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noreferrer">SuperFoil dataset</a> (VT/DD 26246) on the finest SU2 mesh</p>
+        </div>
+        <div class="stat">
+          <dt>Open data</dt>
+          <dd><strong>164,668</strong> records</dd>
+          <p>drawn together from five openly licensed aerospace datasets</p>
+        </div>
+      </dl>
+      <div class="prestige" aria-label="Who we benchmark against">
+        <p class="prestige-label">Benchmarked against a reference airfoil from</p>
+        <ul>
+          <li><strong>Tsinghua University</strong><span>AeroLab, School of Aerospace Engineering</span></li>
+          <li><strong>Peer-reviewed, Springer</strong><span><em>Structural and Multidisciplinary Optimization</em>, 2026</span></li>
+          <li><strong>AIAA Journal authors</strong><span>The same group publishes its SuperFoil data in the AIAA's flagship journal</span></li>
+          <li><strong>Built on industry classics</strong><span>Seeded from well-known supercritical airfoils such as ONERA OAT15A and RAE 2822</span></li>
+        </ul>
+        <a class="src" href="#reference">Why this reference matters</a>
+      </div>
+    </section>
+
+    <!-- What we beat -->
+    <section class="section" id="results" aria-labelledby="beatTitle">
+      <div class="section-head">
+        <h2 id="beatTitle" class="display-title">Achievements</h2>
+        <p class="section-sub">Each result below answers a single question: can a wing designed on one home PC outperform published research? Measured on the same A-71 wing planform at matched lift (C<sub>L</sub> 0.30, 0.35 and 0.40) and Mach 0.78, the 3D results show that it can. The viscous results, measured on 2D sections at Mach 0.72, reinforce that conclusion.</p>
+      </div>
+
+      <p class="prestige-callout">Measured under identical solver settings, every result below outperforms <strong>airfoil VT/DD 26246</strong> from <strong>SuperFoil</strong>, a peer-reviewed dataset from <strong>Tsinghua University's AeroLab</strong>.</p>
+      <article class="chart-card latest-card" aria-labelledby="latestTitle">
+        <header>
+          <p class="kicker">Latest · <span data-asof></span></p>
+          <h3 id="latestTitle">Once each aircraft is trimmed, our airfoil outperforms the published wing, NASA SC(2)-0614 and DFVLR R4</h3>
+        </header>
+        <div class="latest-tiles">
+          <div class="cand-tile"><span>Trimmed induced drag vs the published wing</span><strong>10.5% lower</strong><em>Wing + tail, finest 25×65 mesh; 10.4% on 19×49</em></div>
+          <div class="cand-tile"><span>Benchmark gates passed</span><strong>8 of 8</strong><em>Including the independent SU2 viscous check: section drag 0.01095 vs 0.01109</em></div>
+          <div class="cand-tile"><span>Trimmed induced drag vs NASA SC(2)-0614 and DFVLR R4</span><strong>About 11.5% lower</strong><em>Same wing and tail, each airfoil given its own twist search</em></div>
+        </div>
+        <div class="chart" id="chartEqualMoment" role="img" aria-label="Trimmed induced drag of each airfoil on the same wing versus the published airfoil"></div>
+        <p class="chart-note">Fitted to the same A-71 wing and tail and given its own twist search, every airfoil is trimmed at C<sub>L</sub> 0.30, 0.35 and 0.40 with the tail held inside its −6° limit. This matters because an airfoil's pitching moment must then be paid for in trimmed drag, which reveals how it would truly perform on an aircraft. Mean trimmed induced drag vs the published airfoil (left of zero is better). VSPAERO, 19×49 mesh.</p>
+      </article>
+
+      <div class="beat-grid">
+        <article class="beat-card">
+          <div class="beat-figure"><strong>−7.9%</strong><span>induced drag</span></div>
+          <h3>Wing alone vs the published wing</h3>
+          <dl>
+            <dt>What we beat</dt><dd>Airfoil VT/DD 26246, fitted to the same A-71 wing with its stock twist. Source: <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noreferrer">SuperFoil</a> (Tsinghua University). <a class="src" href="#reference">How reputable?</a></dd>
+            <dt>Holds under</dt><dd>Isolated wing, VSPAERO, finest 25×65 mesh; lower at all three lift points</dd>
+            <dt>Mesh check</dt><dd>8.04% on 19×49, 7.89% on 25×65 (under 1 point apart)</dd>
+          </dl>
+        </article>
+        <article class="beat-card">
+          <div class="beat-figure"><strong>−12.0%</strong><span>trimmed induced drag</span></div>
+          <h3>Wing + tail, trimmed, vs the published airfoil trimmed</h3>
+          <dl>
+            <dt>What we beat</dt><dd>Airfoil VT/DD 26246, fitted to the same wing and trimmed with the same tail. Source: <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noreferrer">SuperFoil</a> (Tsinghua University). <a class="src" href="#reference">How reputable?</a></dd>
+            <dt>Holds under</dt><dd>Wing and horizontal tail trimmed to |C<sub>m</sub>| &lt; 0.001, static margin 16.7%, 25×65 mesh</dd>
+            <dt>Mesh check</dt><dd>11.78% on 19×49, 11.95% on 25×65</dd>
+          </dl>
+        </article>
+        <article class="beat-card">
+          <div class="beat-figure"><strong>−2.6 to −5.8%</strong><span>viscous section drag</span></div>
+          <h3>New airfoils vs the published airfoil</h3>
+          <dl>
+            <dt>What we beat</dt><dd>Airfoil VT/DD 26246, as a 2D section under identical SU2 settings. Source: <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noreferrer">SuperFoil</a> (Tsinghua University). <a class="src" href="#reference">How reputable?</a></dd>
+            <dt>Holds under</dt><dd>2D section, SU2 RANS on the finest mesh, Mach 0.72, Re 5.4 million, section C<sub>L</sub> 0.50; four candidates confirmed</dd>
+            <dt>Trimmed drag</dt><dd>The two leaders are 5.9% and 4.5% lower in early twist-search results</dd>
+          </dl>
+        </article>
+      </div>
+
+      <section class="ref-panel" id="reference" aria-labelledby="refTitle">
+        <h3 id="refTitle">Who we beat: a peer-reviewed reference from Tsinghua University</h3>
+        <div class="ref-grid single">
+          <article>
+            <p class="ref-tag">The reference we beat</p>
+            <h4>SuperFoil airfoil VT/DD 26246</h4>
+            <dl>
+              <dt>What it is</dt><dd>A transonic supercritical airfoil, the type of wing section used on modern airliners, from SuperFoil: 1,420 airfoils with about 20,000 RANS flow solutions, built for drag-divergence studies.</dd>
+              <dt>Who published it</dt><dd>Yunjia Yang, Runze Li, Yufei Zhang and Haixin Chen, AeroLab, School of Aerospace Engineering, Tsinghua University. The dataset is public on <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noreferrer">Hugging Face</a> under CC BY-SA 4.0.</dd>
+              <dt>How reputable</dt><dd>High. The VT/DD set is described in a peer-reviewed paper in <a class="src" href="https://link.springer.com/10.1007/s00158-026-04259-0" target="_blank" rel="noreferrer"><em>Structural and Multidisciplinary Optimization</em></a> (Springer, 2026). The same group's related SuperFoil sets appear in the <em>AIAA Journal</em>, the flagship journal of the American Institute of Aeronautics and Astronautics. Tsinghua is one of China's leading engineering universities.</dd>
+              <dt>Pedigree</dt><dd>The SuperFoil airfoils were generated starting from blends of classic supercritical test airfoils that aerodynamicists have used for decades, including ONERA's OAT15A and the RAE 2822, then diversified by optimization. Each one was solved with RANS CFD on a 381×81 structured mesh.</dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- Results, charted -->
+    <section class="section" aria-labelledby="storyTitle">
+      <div class="section-head">
+        <h2 id="storyTitle" class="display-title">Errors and how we overcame them</h2>
+      </div>
+
+      <article class="chart-card">
+        <header>
+          <p class="kicker">Result 1 · Wing alone</p>
+          <h3>Re-twisted with care, the wing cut induced drag by 7.9%, confirmed on three meshes</h3>
+        </header>
+        <div class="legend" aria-hidden="true">
+          <span><i class="sw sw-ours"></i>PAVANA wing</span>
+          <span><i class="sw sw-reference"></i>Published airfoil, same twist freedom</span>
+        </div>
+        <div class="chart" id="chartWingAlone" role="img" aria-label="Induced drag reduction versus the published wing, by mesh"></div>
+        <p class="chart-note">Induced-drag reduction vs the published wing at stock twist, mean of three lift points (higher is better). VSPAERO vortex lattice, Mach 0.78. The faded bar is the coarse-mesh claim that shrank on finer meshes.</p>
+        <p class="lesson"><strong>Lesson:</strong> the coarse mesh overstated the gain by about 3 points, and most of the gain came from twist rather than from our airfoil. This illustrates why a single measurement is never enough.</p>
+        <p class="overcame"><strong>How we overcame it:</strong> recognizing the risk, we made mesh checks a required step, and the 7.9% gain held steady across both of the finest meshes.</p>
+      </article>
+
+      <article class="chart-card">
+        <header>
+          <p class="kicker">Result 2 · Add the tail</p>
+          <h3>The wing-alone winner lost once trimmed. Searching for trimmed drag directly found 12%.</h3>
+        </header>
+        <div class="chart" id="chartTrim" role="img" aria-label="Trimmed induced drag versus the published airfoil"></div>
+        <p class="chart-note">Trimmed induced drag vs the published airfoil trimmed the same way (left of zero is better). Wing plus horizontal tail, trimmed so C<sub>L</sub> hits its target and C<sub>m</sub> ≈ 0 about the CG.</p>
+        <p class="lesson"><strong>Why:</strong> induced drag scales roughly as C<sub>L</sub>² / (π e AR). Because a nose-down pitching moment requires a tail download, the wing must make up that lost lift, and wing-alone gains therefore do not carry over to the aircraft.</p>
+        <p class="overcame"><strong>How we overcame it:</strong> rebuilding the search around trimmed drag, we found a design that cut trimmed induced drag by 12.0% against the published airfoil.</p>
+      </article>
+
+      <article class="chart-card two-col">
+        <header>
+          <p class="kicker">Result 3 · The viscous gate</p>
+          <h3>A 19% "win" on a coarse mesh became a 6.2% loss on the finest one</h3>
+        </header>
+        <div class="trap">
+          <div class="trap-tile good"><span>Coarse SU2 mesh</span><strong>−19%</strong><em>section drag ("a win")</em></div>
+          <div class="trap-tile bad"><span>Finest SU2 mesh</span><strong>+6.2%</strong><em>section drag (a loss)</em></div>
+          <p>A mesh study revealed that the coarse SU2 mesh moves drag by about 25%, far too much to rank airfoils reliably. Accepting that lesson, we redid the 96-airfoil viscous map on a finer mesh and dropped the pick. The trimmed winner from Result 2 also fails here, with section drag of 0.0251 against 0.0175 for the stock airfoil, because removing aft camber creates a shock at cruise Mach.</p>
+          <p class="overcame"><strong>How we overcame it:</strong> remapping 96 airfoils on the finer mesh, we found four that outperform the published airfoil by 2.6% to 5.8% in viscous drag. <a class="src" href="#candidates">See the new airfoils</a></p>
+        </div>
+        <div>
+          <div class="chart" id="chartViscous" role="img" aria-label="Finest-mesh section drag for three airfoils"></div>
+          <p class="chart-note">Finest-mesh 2D section drag coefficient (lower is better). SU2 RANS, Mach 0.72, Re 5.4 million, section C<sub>L</sub> 0.50.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Candidate airfoils -->
+    <section class="section" id="candidates" aria-labelledby="candTitle">
+      <div class="section-head">
+        <h2 id="candTitle" class="display-title">Envision it</h2>
+        <p class="section-sub">Mapping 96 airfoils with SU2 RANS on a fine mesh, we ranked them by trimmed drag and confirmed four on the finest mesh. The reference is airfoil VT/DD 26246 from the <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noreferrer">SuperFoil dataset</a> of supercritical airfoils (Yang, Li, Zhang and Chen; CC BY-SA 4.0). Updated <span data-asof></span>.</p>
+      </div>
+
+      <div class="cand-grid">
+        <div class="cand-figures">
+          <div class="cand-tile">
+            <span>Viscous section drag vs the published airfoil</span>
+            <strong>2.6% to 5.8% lower</strong>
+            <em>All four confirmed candidates, finest SU2 mesh, Mach 0.72, Re 5.4 million, section C<sub>L</sub> 0.50</em>
+          </div>
+          <div class="cand-tile">
+            <span>Two leading airfoils, trimmed induced drag after twist optimization</span>
+            <strong>5.9% and 4.5% lower</strong>
+            <em>Wing + tail trimmed, VSPAERO, early twist-search results</em>
+          </div>
+        </div>
+        <div class="foil-figs">
+        <figure class="figure-card">
+          <img src="assets/airfoils-overlay.svg" alt="Wing section at the kink station: the stock A-71 section, the published SuperFoil 26246 reference and the PAVANA lead candidate overlaid" loading="lazy">
+          <figcaption>Wing section at the kink station: stock A-71, the published reference and the PAVANA lead candidate. Vertical scale stretched 2.2× so the differences show.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="assets/airfoils-true-scale.svg" alt="The stock A-71 section, the published SuperFoil VT/DD 26246 reference and the PAVANA lead candidate side by side at true scale" loading="lazy">
+          <figcaption>The same three sections side by side at true scale, with no vertical stretch.</figcaption>
+        </figure>
+        </div>
+      </div>
+
+      <figure class="chart-card plane3d-card">
+        <header class="plane3d-head">
+          <div>
+            <p class="kicker">Interactive · A-71 in 3D</p>
+            <h3>Explore the A-71 for yourself</h3>
+          </div>
+          <div class="plane3d-modes">
+            <span class="mode-label is-on" data-side="off">Disintegrate</span>
+            <button type="button" class="squash-toggle" id="planeModeSwitch" role="switch" aria-checked="false" aria-label="Reveal pressure instead of disintegrating"><span class="knob"></span></button>
+            <span class="mode-label" data-side="on">Reveal pressure</span>
+          </div>
+        </header>
+        <canvas id="plane3d" tabindex="0" aria-label="Interactive particle model of the A-71 aircraft. Drag to spin it, move the cursor through it to scatter the particles, click to fling it."></canvas>
+        <figcaption class="chart-note">Built from about 25,000 points placed on the A-71's OpenVSP geometry, this model invites you to explore the aircraft we optimize. Drag to spin it, and move your cursor through it to scatter its particles. Switching to <em>Reveal pressure</em> paints an illustrative pressure pattern onto its skin, and a click sends it spinning.</figcaption>
+      </figure>
+
+      <div class="render-row">
+        <figure class="figure-card"><img src="assets/a71-perspective.png" alt="A-71 aircraft, perspective view" loading="lazy"><figcaption>Perspective</figcaption></figure>
+        <figure class="figure-card"><img src="assets/a71-top.png" alt="A-71 aircraft, top view" loading="lazy"><figcaption>Top</figcaption></figure>
+        <figure class="figure-card"><img src="assets/a71-side.png" alt="A-71 aircraft, side view" loading="lazy"><figcaption>Side</figcaption></figure>
+        <figure class="figure-card"><img src="assets/a71-front.png" alt="A-71 aircraft, front view" loading="lazy"><figcaption>Front</figcaption></figure>
+      </div>
+    </section>
+
+
+    <!-- Model -->
+    <section class="section" id="model" aria-labelledby="modelTitle">
+      <div class="section-head">
+        <h2 id="modelTitle">A learned guide, checked by physics at every step.</h2>
+      </div>
+
+      <ol class="pipeline" aria-label="PAVANA pipeline">
+        <li><span>Data</span><p>218,248 solver-measured wing trials, plus 164,668 open aerospace records</p></li>
+        <li><span>Learn</span><p>A neural-network drag model with uncertainty</p></li>
+        <li><span>Search</span><p>CMA-ES plus model-picked candidates, 12–18 solvers in parallel</p></li>
+        <li><span>Measure</span><p>OpenVSP geometry and VSPAERO at matched lift</p></li>
+        <li><span>Trim</span><p>Wing-plus-tail solver for C<sub>m</sub> ≈ 0 and static margin</p></li>
+        <li><span>Verify</span><p>SU2 RANS viscous checks and mesh-convergence studies</p></li>
+      </ol>
+
+      <article class="chart-card flat nn-card">
+          <header>
+            <p class="kicker">Inside the model</p>
+            <h3>How the neural networks think</h3>
+          </header>
+          <div class="nn-wrap">
+<svg class="nn-diagram" viewBox="0 0 640 430" role="img" aria-labelledby="nnTitle nnDesc" xmlns="http://www.w3.org/2000/svg">
+<title id="nnTitle">How PAVANA's neural networks think</title>
+<desc id="nnDesc">Shape controls for camber and twist go into an ensemble of neural networks. Each network predicts the wing's drag. Where the predictions agree the model is confident; where they spread apart it is uncertain. The search sends the most promising and most uncertain shapes to the flow solvers, and each measured result is fed back to retrain the networks.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8eef7"/></marker>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,0.16)"/><stop offset="1" stop-color="rgba(255,255,255,0.05)"/></linearGradient>
+</defs>
+<text x="20" y="24" class="step" text-anchor="start">1 · Shape in</text>
+<text x="200" y="24" class="step" text-anchor="start">2 · Ensemble thinks</text>
+<text x="452" y="24" class="step" text-anchor="start">3 · Drag out</text>
+<rect x="20" y="40" width="150" height="250" rx="12" class="blk"/>
+<path d="M35.0,95.0 L38.0,90.2 L41.0,88.2 L44.0,86.7 L47.0,85.5 L50.0,84.5 L53.0,83.6 L56.0,82.9 L59.0,82.2 L62.0,81.7 L65.0,81.3 L68.0,80.9 L71.0,80.7 L74.0,80.5 L77.0,80.3 L80.0,80.3 L83.0,80.3 L86.0,80.3 L89.0,80.5 L92.0,80.7 L95.0,80.9 L98.0,81.2 L101.0,81.5 L104.0,81.9 L107.0,82.4 L110.0,82.9 L113.0,83.4 L116.0,84.0 L119.0,84.6 L122.0,85.3 L125.0,86.0 L128.0,86.8 L131.0,87.5 L134.0,88.4 L137.0,89.2 L140.0,90.1 L143.0,91.0 L146.0,91.9 L149.0,92.8 L152.0,93.8 L155.0,94.8 L155.0,95.2 L152.0,95.4 L149.0,95.6 L146.0,95.7 L143.0,95.9 L140.0,96.0 L137.0,96.2 L134.0,96.3 L131.0,96.5 L128.0,96.6 L125.0,96.8 L122.0,96.9 L119.0,97.1 L116.0,97.3 L113.0,97.5 L110.0,97.7 L107.0,97.9 L104.0,98.1 L101.0,98.4 L98.0,98.6 L95.0,98.9 L92.0,99.2 L89.0,99.5 L86.0,99.7 L83.0,100.0 L80.0,100.3 L77.0,100.6 L74.0,100.8 L71.0,101.1 L68.0,101.3 L65.0,101.5 L62.0,101.6 L59.0,101.8 L56.0,101.8 L53.0,101.8 L50.0,101.6 L47.0,101.4 L44.0,100.9 L41.0,100.2 L38.0,99.0 L35.0,95.0 Z" class="foil"/>
+<circle cx="59.0" cy="92.0" r="3.5" class="handle"/>
+<circle cx="83.0" cy="90.1" r="3.5" class="handle"/>
+<circle cx="107.0" cy="90.1" r="3.5" class="handle"/>
+<circle cx="131.0" cy="92.0" r="3.5" class="handle"/>
+<text x="95" y="135" class="small" text-anchor="middle">airfoil section</text>
+<rect x="32" y="158" width="126" height="40" rx="8" class="chip"/>
+<text x="44" y="175" class="t" text-anchor="start">camber</text>
+<text x="44" y="190" class="small" text-anchor="start">×4</text>
+<rect x="32" y="208" width="126" height="40" rx="8" class="chip"/>
+<text x="44" y="225" class="t" text-anchor="start">twist</text>
+<text x="44" y="240" class="small" text-anchor="start">root · kink · tip</text>
+<text x="95" y="272" class="small" text-anchor="middle">a few numbers</text>
+<text x="95" y="286" class="small" text-anchor="middle">describe the wing</text>
+<path d="M172,165 L196,165" class="arrow" marker-end="url(#ah)"/>
+<rect x="232" y="72" width="200" height="210" rx="14" class="net back"/>
+<rect x="224" y="64" width="200" height="210" rx="14" class="net back"/>
+<rect x="216" y="56" width="200" height="210" rx="14" class="net back"/>
+<rect x="208" y="48" width="200" height="210" rx="14" class="net back"/>
+<rect x="200" y="40" width="200" height="210" rx="14" class="net"/>
+<line x1="230.0" y1="115.0" x2="276.7" y2="85.0" class="edge"/>
+<line x1="230.0" y1="115.0" x2="276.7" y2="115.0" class="edge"/>
+<line x1="230.0" y1="115.0" x2="276.7" y2="145.0" class="edge"/>
+<line x1="230.0" y1="115.0" x2="276.7" y2="175.0" class="edge"/>
+<line x1="230.0" y1="115.0" x2="276.7" y2="205.0" class="edge"/>
+<line x1="230.0" y1="145.0" x2="276.7" y2="85.0" class="edge"/>
+<line x1="230.0" y1="145.0" x2="276.7" y2="115.0" class="edge"/>
+<line x1="230.0" y1="145.0" x2="276.7" y2="145.0" class="edge"/>
+<line x1="230.0" y1="145.0" x2="276.7" y2="175.0" class="edge"/>
+<line x1="230.0" y1="145.0" x2="276.7" y2="205.0" class="edge"/>
+<line x1="230.0" y1="175.0" x2="276.7" y2="85.0" class="edge"/>
+<line x1="230.0" y1="175.0" x2="276.7" y2="115.0" class="edge"/>
+<line x1="230.0" y1="175.0" x2="276.7" y2="145.0" class="edge"/>
+<line x1="230.0" y1="175.0" x2="276.7" y2="175.0" class="edge"/>
+<line x1="230.0" y1="175.0" x2="276.7" y2="205.0" class="edge"/>
+<line x1="276.7" y1="85.0" x2="323.3" y2="85.0" class="edge"/>
+<line x1="276.7" y1="85.0" x2="323.3" y2="115.0" class="edge"/>
+<line x1="276.7" y1="85.0" x2="323.3" y2="145.0" class="edge"/>
+<line x1="276.7" y1="85.0" x2="323.3" y2="175.0" class="edge"/>
+<line x1="276.7" y1="85.0" x2="323.3" y2="205.0" class="edge"/>
+<line x1="276.7" y1="115.0" x2="323.3" y2="85.0" class="edge"/>
+<line x1="276.7" y1="115.0" x2="323.3" y2="115.0" class="edge"/>
+<line x1="276.7" y1="115.0" x2="323.3" y2="145.0" class="edge"/>
+<line x1="276.7" y1="115.0" x2="323.3" y2="175.0" class="edge"/>
+<line x1="276.7" y1="115.0" x2="323.3" y2="205.0" class="edge"/>
+<line x1="276.7" y1="145.0" x2="323.3" y2="85.0" class="edge"/>
+<line x1="276.7" y1="145.0" x2="323.3" y2="115.0" class="edge"/>
+<line x1="276.7" y1="145.0" x2="323.3" y2="145.0" class="edge"/>
+<line x1="276.7" y1="145.0" x2="323.3" y2="175.0" class="edge"/>
+<line x1="276.7" y1="145.0" x2="323.3" y2="205.0" class="edge"/>
+<line x1="276.7" y1="175.0" x2="323.3" y2="85.0" class="edge"/>
+<line x1="276.7" y1="175.0" x2="323.3" y2="115.0" class="edge"/>
+<line x1="276.7" y1="175.0" x2="323.3" y2="145.0" class="edge"/>
+<line x1="276.7" y1="175.0" x2="323.3" y2="175.0" class="edge"/>
+<line x1="276.7" y1="175.0" x2="323.3" y2="205.0" class="edge"/>
+<line x1="276.7" y1="205.0" x2="323.3" y2="85.0" class="edge"/>
+<line x1="276.7" y1="205.0" x2="323.3" y2="115.0" class="edge"/>
+<line x1="276.7" y1="205.0" x2="323.3" y2="145.0" class="edge"/>
+<line x1="276.7" y1="205.0" x2="323.3" y2="175.0" class="edge"/>
+<line x1="276.7" y1="205.0" x2="323.3" y2="205.0" class="edge"/>
+<line x1="323.3" y1="85.0" x2="370.0" y2="145.0" class="edge"/>
+<line x1="323.3" y1="115.0" x2="370.0" y2="145.0" class="edge"/>
+<line x1="323.3" y1="145.0" x2="370.0" y2="145.0" class="edge"/>
+<line x1="323.3" y1="175.0" x2="370.0" y2="145.0" class="edge"/>
+<line x1="323.3" y1="205.0" x2="370.0" y2="145.0" class="edge"/>
+<circle cx="230.0" cy="115.0" r="7" class="node in"/>
+<circle cx="230.0" cy="145.0" r="7" class="node in"/>
+<circle cx="230.0" cy="175.0" r="7" class="node in"/>
+<circle cx="276.7" cy="85.0" r="7" class="node"/>
+<circle cx="276.7" cy="115.0" r="7" class="node"/>
+<circle cx="276.7" cy="145.0" r="7" class="node"/>
+<circle cx="276.7" cy="175.0" r="7" class="node"/>
+<circle cx="276.7" cy="205.0" r="7" class="node"/>
+<circle cx="323.3" cy="85.0" r="7" class="node"/>
+<circle cx="323.3" cy="115.0" r="7" class="node"/>
+<circle cx="323.3" cy="145.0" r="7" class="node"/>
+<circle cx="323.3" cy="175.0" r="7" class="node"/>
+<circle cx="323.3" cy="205.0" r="7" class="node"/>
+<circle cx="370.0" cy="145.0" r="7" class="node out"/>
+<text x="230.0" y="238" class="small" text-anchor="middle">shape</text>
+<text x="370.0" y="238" class="small" text-anchor="middle">drag</text>
+<text x="304" y="292" class="small" text-anchor="middle">several networks, trained separately</text>
+<text x="304" y="306" class="small" text-anchor="middle">on 218,248 solver-measured wings</text>
+<path d="M410,145 L446,145" class="arrow" marker-end="url(#ah)"/>
+<rect x="452" y="40" width="168" height="250" rx="12" class="blk"/>
+<text x="536" y="66" class="small" text-anchor="middle">each network votes</text>
+<line x1="470" y1="108" x2="602" y2="108" class="axis"/>
+<rect x="503.6" y="97" width="22.6" height="22" rx="11" class="band ok"/>
+<circle cx="509.6" cy="108" r="4.5" class="vote"/>
+<circle cx="513.6" cy="108" r="4.5" class="vote"/>
+<circle cx="516.2" cy="108" r="4.5" class="vote"/>
+<circle cx="517.5" cy="108" r="4.5" class="vote"/>
+<circle cx="520.2" cy="108" r="4.5" class="vote"/>
+<line x1="515.4" y1="93" x2="515.4" y2="123" class="mean"/>
+<text x="536" y="140" class="t" text-anchor="middle">agree → confident</text>
+<line x1="470" y1="190" x2="602" y2="190" class="axis"/>
+<rect x="487.8" y="179" width="93.8" height="22" rx="11" class="band wide"/>
+<circle cx="493.8" cy="190" r="4.5" class="vote"/>
+<circle cx="514.9" cy="190" r="4.5" class="vote"/>
+<circle cx="538.6" cy="190" r="4.5" class="vote"/>
+<circle cx="557.1" cy="190" r="4.5" class="vote"/>
+<circle cx="575.6" cy="190" r="4.5" class="vote"/>
+<line x1="536.0" y1="175" x2="536.0" y2="205" class="mean"/>
+<text x="536" y="222" class="t" text-anchor="middle">disagree → uncertain</text>
+<text x="470" y="262" class="small" text-anchor="start">lower drag</text>
+<text x="602" y="262" class="small" text-anchor="end">higher</text>
+<rect x="350" y="350" width="270" height="70" rx="12" class="blk act"/>
+<text x="485" y="378" class="t" text-anchor="middle">Search picks the shapes with</text>
+<text x="485" y="396" class="t" text-anchor="middle">lowest predicted drag or most doubt</text>
+<rect x="20" y="350" width="270" height="70" rx="12" class="blk act"/>
+<text x="155" y="378" class="t" text-anchor="middle">Flow solvers measure them</text>
+<text x="155" y="396" class="small" text-anchor="middle">VSPAERO · SU2 RANS</text>
+<path d="M536,292 C536,320 536,330 536,346" class="arrow" marker-end="url(#ah)"/>
+<path d="M346,385 L294,385" class="arrow" marker-end="url(#ah)"/>
+<path d="M250,348 V316" class="arrow loop" marker-end="url(#ah)"/>
+<text x="242" y="338" class="small loopt" text-anchor="end">results retrain the networks</text>
+</svg>
+          </div>
+        </article>
+
+      <div class="model-grid one">
+        <article class="model-card">
+          <h3>The neural network, in brief</h3>
+          <p>At its core, PAVANA's drag model is a small team of neural networks trained on wings the solvers have already measured. Given a handful of shape controls for camber and twist, each network predicts the wing's induced drag. Where the networks agree, the prediction is trusted, and where they disagree, the model recognizes its own uncertainty.</p>
+          <p>This design allows the search to spend expensive solver time only on the most promising and most informative shapes. The network never decides a result. It suggests candidates, and every number on this page was measured by a solver, which reflects our commitment to evidence over prediction.</p>
+          <dl class="model-stats">
+            <div><dt>Training data</dt><dd>218,248 measured trials</dd></div>
+            <div><dt>Error on unseen frontier designs</dt><dd>~0.02% of the measured drag range</dd></div>
+            <div><dt>Hardware</dt><dd>One RTX 4070 GPU</dd></div>
+          </dl>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- Data -->
+    <section class="section" id="data" aria-labelledby="dataTitle">
+      <div class="section-head">
+        <h2 id="dataTitle">164,668 openly licensed aerospace records in one table.</h2>
+        <p class="section-sub">Built so that others can build on it, the table keeps each row's source, original ID, license and required credit. It is now being prepared for open release.</p>
+      </div>
+      <div class="data-grid">
+        <div>
+          <div class="chart" id="chartDataset" role="img" aria-label="Records by source dataset"></div>
+          <div class="table-shell compact">
+            <table>
+              <thead><tr><th scope="col">Source</th><th scope="col">Category</th><th scope="col">License</th><th scope="col" class="num">Records</th></tr></thead>
+              <tbody id="datasetRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <article class="model-card">
+          <h3>PAVANA v0.1.0 beam dataset</h3>
+          <p>Generated analytically and checked by an independent verifier, this is our own openly licensed screening dataset for lightweight aluminium aircraft support members.</p>
+          <dl class="model-stats" id="beamStats"></dl>
+          <p class="fine">Mass and primary-aluminium CO₂e scenarios per design. Licensed CC BY 4.0 (data) and MIT (code).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Status -->
+    <section class="section" id="next" aria-labelledby="nextTitle">
+      <div class="section-head">
+        <h2 id="nextTitle">What comes next.</h2>
+        <p class="section-sub">Where the work stands as of <span data-asof></span>.</p>
+      </div>
+      <ol class="timeline">
+        <li class="done"><h3>Viscous map on a finer SU2 mesh</h3><p>We solved 87 of 96 airfoils and measured the published, stock and earlier-pick airfoils on the finest mesh.</p></li>
+        <li class="done"><h3>Rank viscous-passing airfoils by trimmed drag</h3><p>Of the 26 candidates, 11 outperformed the published airfoil on both measures at stock twist.</p></li>
+        <li class="done"><h3>Confirm the shortlist on the finest SU2 mesh</h3><p>We confirmed four airfoils at 2.6% to 5.8% below the published airfoil.</p></li>
+        <li class="done"><h3>Coarse twist searches for the two leaders</h3><p>The two leaders reached 5.9% and 4.5% below the published airfoil in trimmed induced drag.</p></li>
+        <li class="done"><h3>Gradient-based airfoil design with ADflow</h3><p>Designed with adjoint gradients, a new PAVANA airfoil passes all 8 benchmark gates, with 10.5% less trimmed induced drag than the published wing on the finest mesh.</p></li>
+        <li class="done"><h3>Head-to-head with classic supercritical airfoils</h3><p>Scored at equal moment on the same wing and tail, the PAVANA airfoil outperforms NASA SC(2)-0614 and DFVLR R4, two classics of supercritical design.</p></li>
+        <li class="active"><h3>Finer-mesh twist optimization and final verification</h3><p>Next comes a 19×49 twist search for the two leaders, followed by full verification on the finest 25×65 mesh.</p></li>
+        <li><h3>Toward the whole aircraft</h3><p>Adding the fuselage, nacelles and thrust to the trim model and running a full 3D viscous check, we will take PAVANA from the wing to the whole aircraft, bringing us one step closer to flight that burns less fuel.</p></li>
+      </ol>
+    </section>
+      <!-- Sources -->
+    <section class="section" id="sources" aria-labelledby="sourcesTitle">
+      <div class="section-head">
+        <h2 id="sourcesTitle" class="display-title">Sources</h2>
+      </div>
+      <div class="sources-grid">
+        <div class="sources-group">
+          <h3>The reference we beat</h3>
+          <ol>
+            <li>Y. Yang, R. Li, Y. Zhang and H. Chen (AeroLab, Tsinghua University). VT/DD supercritical airfoil set. <em>Structural and Multidisciplinary Optimization</em>, Springer, 2026. <a class="src" href="https://link.springer.com/10.1007/s00158-026-04259-0" target="_blank" rel="noopener">link.springer.com/10.1007/s00158-026-04259-0</a></li>
+            <li>SuperFoil dataset, Tsinghua University AeroLab. Hugging Face, CC BY-SA 4.0. Source of reference airfoil VT/DD 26246. <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noopener">huggingface.co/datasets/yunplus/SuperFoil</a></li>
+          </ol>
+        </div>
+        <div class="sources-group">
+          <h3>Classic airfoils we compare against</h3>
+          <ol>
+            <li>C. D. Harris. NASA Supercritical Airfoils: A Matrix of Family-Related Airfoils (includes SC(2)-0614). NASA TP-2969, 1990.</li>
+            <li>DFVLR R4 supercritical airfoil, German Aerospace Research Establishment (DFVLR, now DLR).</li>
+          </ol>
+        </div>
+        <div class="sources-group">
+          <h3>Classic airfoils SuperFoil was seeded from</h3>
+          <ol>
+            <li>P. H. Cook, M. A. McDonald and M. C. P. Firmin. Aerofoil RAE 2822: pressure distributions, and boundary layer and wake measurements. AGARD AR-138, 1979.</li>
+            <li>L. Jacquin, P. Molton, S. Deck, B. Maury and D. Soulevant. Experimental study of shock oscillation over a transonic supercritical profile (ONERA OAT15A). <em>AIAA Journal</em> 47(9), 2009. <a class="src" href="https://researchportal.ip-paris.fr/en/publications/experimental-study-of-shock-oscillation-over-a-transonic-supercri/" target="_blank" rel="noopener">researchportal.ip-paris.fr</a></li>
+          </ol>
+        </div>
+        <div class="sources-group">
+          <h3>Machine learning</h3>
+          <ol>
+            <li>C. R. Qi, H. Su, K. Mo and L. J. Guibas. PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation. CVPR 2017, Stanford University. <a class="src" href="https://arxiv.org/abs/1612.00593" target="_blank" rel="noopener">arxiv.org/abs/1612.00593</a></li>
+            <li>B. Lakshminarayanan, A. Pritzel and C. Blundell. Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles. NeurIPS 2017. <a class="src" href="https://arxiv.org/abs/1612.01474" target="_blank" rel="noopener">arxiv.org/abs/1612.01474</a></li>
+            <li>N. Hansen. The CMA Evolution Strategy: A Tutorial. 2016. <a class="src" href="https://arxiv.org/abs/1604.00772" target="_blank" rel="noopener">arxiv.org/abs/1604.00772</a></li>
+            <li>A. Paszke et al. PyTorch: An Imperative Style, High-Performance Deep Learning Library. NeurIPS 2019. <a class="src" href="https://arxiv.org/abs/1912.01703" target="_blank" rel="noopener">arxiv.org/abs/1912.01703</a></li>
+          </ol>
+        </div>
+        <div class="sources-group">
+          <h3>Datasets in our 164,668-record table</h3>
+          <ol>
+            <li>AeroVerse. Hugging Face, CC BY 4.0. 104,705 conceptual aircraft. <a class="src" href="https://huggingface.co/datasets/fyyqwq/AeroVerse" target="_blank" rel="noopener">huggingface.co/datasets/fyyqwq/AeroVerse</a></li>
+            <li>S. Yoo, L. Jeong, J. Ra, D. Lee, S. Yang, H. Jeong and N. Kang (KAIST, Hanyang University, Narnia Labs). DeepJEB++: Foundation Model-Driven Large-Scale 3D Engineering Dataset via 2D Latent Space Augmentation. 2026. Data: ODC-By 1.0. <a class="src" href="https://arxiv.org/abs/2606.12994" target="_blank" rel="noopener">arxiv.org/abs/2606.12994</a></li>
+            <li>S. Hong, Y. Kwon, D. Shin, J. Park and N. Kang (KAIST). DeepJEB: 3D Deep Learning-based Synthetic Jet Engine Bracket Dataset. 2024. Data: ODC-By. <a class="src" href="https://arxiv.org/abs/2406.09047" target="_blank" rel="noopener">arxiv.org/abs/2406.09047</a></li>
+            <li>SimJEB: Simulated Jet Engine Bracket Dataset (upstream of DeepJEB). Harvard Dataverse. <a class="src" href="https://doi.org/10.7910/DVN/XFUWJG" target="_blank" rel="noopener">doi.org/10.7910/DVN/XFUWJG</a></li>
+            <li>P. Koratikere, A. Dikshit and L. Leifsson (Purdue University). High-Fidelity Aerostructural Dataset of Transonic Wings in Cruise Conditions. Data: CC BY 4.0. <a class="src" href="https://arxiv.org/abs/2610.36442" target="_blank" rel="noopener">arxiv.org/abs/2610.36442</a></li>
+            <li>PAVANA Sustainable Aerospace Structures v0.1.0 (our own beam dataset). CC BY 4.0 data, MIT code.</li>
+          </ol>
+        </div>
+        <div class="sources-group">
+          <h3>Solvers and tools</h3>
+          <ol>
+            <li>OpenVSP and VSPAERO, NASA open-source parametric geometry and vortex-lattice aerodynamics. <a class="src" href="https://openvsp.org" target="_blank" rel="noopener">openvsp.org</a></li>
+            <li>ADflow, part of the MACH-Aero framework, University of Michigan MDO Lab: RANS solver with adjoint gradients, used to design the new airfoil. <a class="src" href="https://github.com/mdolab/adflow" target="_blank" rel="noopener">github.com/mdolab/adflow</a></li>
+            <li>T. D. Economon, F. Palacios, S. R. Copeland, T. W. Lukaczyk and J. J. Alonso. SU2: An Open-Source Suite for Multiphysics Simulation and Design. <em>AIAA Journal</em> 54(3), 2016. <a class="src" href="https://doi.org/10.2514/1.J053813" target="_blank" rel="noopener">doi.org/10.2514/1.J053813</a></li>
+            <li>C. Geuzaine and J.-F. Remacle. Gmsh: a 3-D finite element mesh generator with built-in pre- and post-processing facilities. <em>International Journal for Numerical Methods in Engineering</em> 79(11), 2009. <a class="src" href="https://gmsh.info" target="_blank" rel="noopener">gmsh.info</a></li>
+            <li>AI tools: OpenAI Codex built the original pipeline; Anthropic's Claude rebuilt, re-verified and ran it.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div>
+      <a class="wordmark" href="#top">PAVANA</a>
+      <p class="byline">By Monish Dumpa and Aadit Jain</p>
+    </div>
+    <div class="credits">
+      <p><strong>Solvers:</strong> OpenVSP / VSPAERO, ADflow, SU2, Gmsh. <strong>Reference airfoil:</strong> SuperFoil VT/DD 26246.</p>
+      <p><strong>Data:</strong> AeroVerse (CC BY 4.0), DeepJEB and DeepJEB++ (ODC-By 1.0), Purdue Transonic Wing Aerostructural Dataset (CC BY 4.0).</p>
+      <p><strong>AI tools:</strong> the original pipeline was built with OpenAI Codex; it was rebuilt, re-verified and run with Anthropic's Claude.</p>
+      <p class="fine">Results as of <span data-asof></span>.</p>
+    </div>
+  </footer>
+
+  <script src="sky.js"></script>
+  <script src="data.js"></script>
+  <script src="charts.js"></script>
+  <script src="plane3d.js"></script>
+  <script src="intro-flow.js"></script>
+  <script src="fx.js"></script>
+</body>
+</html>

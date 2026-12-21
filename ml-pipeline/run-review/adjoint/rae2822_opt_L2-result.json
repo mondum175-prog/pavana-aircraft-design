@@ -1,0 +1,224 @@
+{
+ "solver": "ADflow + adjoint, pyGeo FFD, IDWarp, pyOptSparse SLSQP",
+ "coords": "rae2822.dat",
+ "mach": 0.734,
+ "reynolds": 6500000.0,
+ "target_cl": 0.824,
+ "cm_min": -0.092,
+ "area_min": 1.0,
+ "thick_min": 0.15,
+ "level": 2,
+ "cells": 18576,
+ "mpi_procs": 4,
+ "cl": 0.8239996075283412,
+ "cd": 0.011950075830811271,
+ "cd_counts": 119.50075830811271,
+ "cd_pressure": 0.005955367519724091,
+ "cd_viscous": 0.005994708311087178,
+ "cm": -0.09199998684995446,
+ "cm_convention": "about quarter chord of the BASELINE chord line (0.25, 4.06281e-06), positive nose-up (= -cmz of ADflow)",
+ "alpha_deg": 2.692388539751194,
+ "area_ratio": 0.9999667735632525,
+ "area_ratio_note": "polygon area of the deformed surface-mesh loop / baseline loop; area_ratio_dvcon is the DVConstraints value seen by the optimizer",
+ "area_ratio_dvcon": 1.0000000000000002,
+ "min_thickness_ratio": 0.8293588656795191,
+ "min_thickness_ratio_x": 0.009999999908603894,
+ "thickness_ratios_dvcon": [
+  0.8293588656795191,
+  0.8530111284208466,
+  0.8704618206571263,
+  0.8878422562247303,
+  0.9073488054417971,
+  0.9275002643194982,
+  0.942844036197661,
+  0.9530471547532395,
+  0.9594032942081439,
+  0.9638171310340211,
+  0.9683952266517257,
+  0.9751001747167487,
+  0.9848743060435785,
+  0.9978595496215135,
+  1.014086265162743,
+  1.032220733359364,
+  1.0502303560758508,
+  1.0666222091272681,
+  1.081879315765475,
+  1.0968277584567137,
+  1.1113887076226079,
+  1.124146091416897,
+  1.1328836278828671,
+  1.1338531823838984,
+  1.1236997300570017,
+  1.1015616930377927,
+  1.0747868782529766,
+  1.0490153412556034,
+  1.0259388854680247,
+  1.0059007009143863
+ ],
+ "thickness_ratios_from_coordinates": [
+  0.8293624181250245,
+  0.8530253221187114,
+  0.870450335166163,
+  0.8878624762795043,
+  0.9073431137632433,
+  0.9274372660706209,
+  0.9427575586758233,
+  0.9529986371543876,
+  0.9593670409320999,
+  0.963798304282195,
+  0.9683884476115245,
+  0.9750688573539469,
+  0.9848002974000548,
+  0.9977807888533479,
+  1.0139777886106132,
+  1.032080598513102,
+  1.0500819659266085,
+  1.066514449097394,
+  1.0817625282727472,
+  1.0966917563445227,
+  1.1112412421487357,
+  1.1240230750535125,
+  1.1327447554063996,
+  1.1338151124319313,
+  1.1237252873569787,
+  1.1017982599266924,
+  1.075008696585047,
+  1.0493903283048769,
+  1.02604128832156,
+  1.005930482101285
+ ],
+ "max_thickness_baseline": 0.12125431936662308,
+ "max_thickness_final": 0.11865807118993177,
+ "chord_final": 1.000000001943249,
+ "flow_failed": false,
+ "feasible": true,
+ "iterations": 70,
+ "n_function_evaluations": 71,
+ "n_gradient_evaluations": 70,
+ "max_iter": 70,
+ "converged": false,
+ "stop_reason": "iteration limit",
+ "optimizer_inform": {
+  "value": 9,
+  "message": "Iteration limit exceeded"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "grad_evals": 24,
+   "move_limit": 0.0020000000002142796,
+   "max_step": 0.002000000000214279,
+   "at_move_limit": true,
+   "merit_gain_counts": 1.019384521823534,
+   "cd_counts": 120.85357555697355,
+   "cl": 0.8239971806187558,
+   "cm": -0.09199981107793063,
+   "inform": {
+    "value": 9,
+    "message": "Iteration limit exceeded"
+   }
+  },
+  {
+   "round": 2,
+   "grad_evals": 24,
+   "move_limit": 0.003000000000321419,
+   "max_step": 0.003000000000321419,
+   "at_move_limit": true,
+   "merit_gain_counts": 0.8626387494086417,
+   "cd_counts": 119.99345823032313,
+   "cl": 0.823998861567265,
+   "cm": -0.09199997879852374,
+   "inform": {
+    "value": 9,
+    "message": "Iteration limit exceeded"
+   }
+  },
+  {
+   "round": 3,
+   "grad_evals": 22,
+   "move_limit": 0.004500000000482129,
+   "max_step": 0.004500000000482128,
+   "at_move_limit": true,
+   "merit_gain_counts": 0.49361240275217627,
+   "cd_counts": 119.50077172757766,
+   "cl": 0.8239994788339324,
+   "cm": -0.09199997209169086,
+   "inform": {
+    "value": 9,
+    "message": "Iteration limit exceeded"
+   }
+  }
+ ],
+ "iterations_note": "iterations = optimizer gradient evaluations (major iterations summed over all rounds)",
+ "final_design_source": "best-merit iterate of the last optimizer round",
+ "optimality": {
+  "active_constraints": [
+   "cl",
+   "cm",
+   "area"
+  ],
+  "multipliers_scaled": [
+   0.9577261474287186,
+   0.5088143002032829,
+   0.7243574692949397
+  ],
+  "n_shape_dvs_at_bound": 0,
+  "objective_gradient_norm_scaled": 0.09821039413851539,
+  "reduced_gradient_norm_scaled": 0.002902213630826487,
+  "reduced_gradient_ratio": 0.0295509824218119,
+  "note": "least-squares KKT residual of the scaled objective gradient w.r.t. active constraints; 0 = stationary"
+ },
+ "start": {
+  "cl": 0.8239997188507742,
+  "cd": 0.012187676742682185,
+  "cm": -0.09199976972261029,
+  "alpha": 2.521706505399089,
+  "area": 0.9999999999999994,
+  "fail": false,
+  "thk_min": 0.9635852477298754,
+  "cdp": 0.00624631787635743,
+  "cdv": 0.00594135886632475
+ },
+ "start_cd_counts": 121.87676742682184,
+ "start_area_ratio": 1.0000296320667812,
+ "restart_from": "/home/monish/pavana-xcheck/adjoint/cases/rae2822_opt_L2_stage1/design_variables_at_stop.json",
+ "n_shape_dvs": 21,
+ "ffd_points": 24,
+ "shape_dv_bound": 0.050000000005356995,
+ "shape_dv_max_abs": 0.011065624343362652,
+ "cp_start": {
+  "upper": {
+   "max_isentropic_mach": 1.3829650941715494,
+   "x_of_max_mach": 0.05152363008694727,
+   "max_cp_rise_over_0.02c": 0.08463663383400366,
+   "x_of_max_cp_rise": 0.5439999999999999
+  },
+  "lower": {
+   "max_isentropic_mach": 0.8572249470314363,
+   "x_of_max_mach": 0.3834810000513814,
+   "max_cp_rise_over_0.02c": 0.040547397064273655,
+   "x_of_max_cp_rise": 0.4999999999999999
+  }
+ },
+ "cp_final": {
+  "upper": {
+   "max_isentropic_mach": 1.339267512600935,
+   "x_of_max_mach": 0.05152363008694727,
+   "max_cp_rise_over_0.02c": 0.0631446880739931,
+   "x_of_max_cp_rise": 0.586
+  },
+  "lower": {
+   "max_isentropic_mach": 0.8368605041475105,
+   "x_of_max_mach": 0.36231060005364957,
+   "max_cp_rise_over_0.02c": 0.047557992613002364,
+   "x_of_max_cp_rise": 0.8359999999999999
+  }
+ },
+ "files": {
+  "coordinates": "/home/monish/pavana-xcheck/adjoint/cases/rae2822_opt_L2/optimized_airfoil.dat",
+  "design_variables": "/home/monish/pavana-xcheck/adjoint/cases/rae2822_opt_L2/design_variables.json",
+  "history": "/home/monish/pavana-xcheck/adjoint/cases/rae2822_opt_L2/history.csv",
+  "optimizer_history": "/home/monish/pavana-xcheck/adjoint/cases/rae2822_opt_L2/opt_hist.hst"
+ },
+ "wall_time_s": 2164.2598865032196
+}

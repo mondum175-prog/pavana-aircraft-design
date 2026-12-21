@@ -1,0 +1,106 @@
+{
+  "updated_utc": "2026-12-13T22:12:07.834912+00:00",
+  "phase": "plateau",
+  "generation": 8,
+  "trials": 189,
+  "scored": 185,
+  "feasible": 168,
+  "mesh": [
+    19,
+    49
+  ],
+  "plateau_history": [
+    0.9456792278123607,
+    0.9456792278123607,
+    0.9456792278123607,
+    0.945674826024427,
+    0.9429176013944546,
+    0.9429176013944546,
+    0.9429176013944546,
+    0.9429176013944546
+  ],
+  "reference_trimmed_cdiw": [
+    0.006610274736,
+    0.008500013396,
+    0.010668564947
+  ],
+  "reference_static_margin": 0.18179479488251032,
+  "best": {
+    "mean_ratio_vs_published_trimmed": 0.9429176013944546,
+    "improvement_percent": 5.708239860554542,
+    "camber_controls_over_chord": [
+      0.0009675,
+      -0.003915,
+      0.001776,
+      0.000548
+    ],
+    "camber_controls_normalised": [
+      0.129,
+      -0.348,
+      0.888,
+      0.274
+    ],
+    "twist_change_deg": {
+      "root": -3.184,
+      "kink": -4.0,
+      "tip": -2.212
+    },
+    "twist_deg": {
+      "root": -2.176188,
+      "kink": -4.308502,
+      "tip": -4.965086
+    },
+    "static_margin": 0.16220891885100075,
+    "points": [
+      {
+        "target_cl": 0.3,
+        "status": "trimmed",
+        "steps": 2,
+        "alpha_deg": 4.54309454,
+        "tail_incidence_deg": -5.43768891,
+        "actual_cl": 0.300000611619,
+        "cdiw": 0.00614919517,
+        "cm_residual": -1.638697e-06,
+        "cl_residual": 6.116190000016175e-07,
+        "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\b2-19x49\\cases\\g0004-7add7089ed75\\cl30-step2",
+        "within_control_limits": true
+      },
+      {
+        "target_cl": 0.35,
+        "status": "trimmed",
+        "steps": 2,
+        "alpha_deg": 5.05085429,
+        "tail_incidence_deg": -5.71921428,
+        "actual_cl": 0.35000034234,
+        "cdiw": 0.008025913896,
+        "cm_residual": -9.92685e-07,
+        "cl_residual": 3.423400000146515e-07,
+        "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\b2-19x49\\cases\\g0004-7add7089ed75\\cl35-step2",
+        "within_control_limits": true
+      },
+      {
+        "target_cl": 0.4,
+        "status": "trimmed",
+        "steps": 2,
+        "alpha_deg": 5.55862626,
+        "tail_incidence_deg": -5.99774793,
+        "actual_cl": 0.399999995919,
+        "cdiw": 0.01018080968,
+        "cm_residual": -4.9767e-08,
+        "cl_residual": -4.081000037903237e-09,
+        "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\b2-19x49\\cases\\g0004-7add7089ed75\\cl40-step2",
+        "within_control_limits": true
+      }
+    ],
+    "comparison": {
+      "ratios": [
+        0.9302480480139608,
+        0.9442236761387806,
+        0.9542810800306224
+      ],
+      "mean_ratio": 0.9429176013944546,
+      "improves_at_all_lift_points": true,
+      "feasible": true
+    }
+  }
+}

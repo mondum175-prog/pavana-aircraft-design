@@ -1,0 +1,13 @@
+{
+  "version": "PAVANA-MASTER-1.0",
+  "duration_days": 7,
+  "model": "standard",
+  "maximum_attempts": 3,
+  "inference_timeout_s": 55,
+  "poll_interval_s": 10,
+  "idle_threshold_s": 120,
+  "disk_warning_gib": 28,
+  "disk_minimum_gib": 24,
+  "memory_minimum_gib": {"schoolwork": 16, "balanced": 14, "full": 14},
+  "frozen_benchmark_sha256": "7a289e2a62f1f328b9ddbaaabe91e27f00d5b6a9335149cf78842f0ecf4504ae"
+}

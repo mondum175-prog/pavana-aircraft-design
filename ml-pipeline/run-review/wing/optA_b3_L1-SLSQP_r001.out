@@ -1,0 +1,30 @@
+
+
+
+
+   ---------------------------------------------------------------------------
+     START OF THE SEQUENTIAL LEAST SQUARES PROGRAMMING ALGORITHM
+   ---------------------------------------------------------------------------
+
+     PARAMETERS:
+        ACC =   0.1000D-07
+        MAXITER =  99
+        IPRINT =   1
+        IOUT =  60
+
+
+     ITER =    1     OBJ =  0.18063119E+00
+     ITER =    2     OBJ =  0.17869620E+00
+     ITER =    3     OBJ =  0.17380293E+00
+     ITER =    4     OBJ =  0.17380390E+00
+     ITER =    5     OBJ =  0.17377425E+00
+     ITER =    6     OBJ =  0.17364447E+00
+     ITER =    7     OBJ =  0.17360545E+00
+     ITER =    8     OBJ =  0.17359751E+00
+     ITER =    9     OBJ =  0.17357119E+00
+     ITER =   10     OBJ =  0.17356470E+00
+     ITER =   11     OBJ =  0.17354707E+00
+     ITER =   12     OBJ =  0.17354129E+00
+     ITER =   13     OBJ =  0.17352421E+00
+     ITER =   14     OBJ =  0.17350703E+00
+     ITER =   15     OBJ =  0.17347245E+00

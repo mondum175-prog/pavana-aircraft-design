@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "default_model": "standard",
+  "timeout_s": 120,
+  "generation": {
+    "temperature": 0.1,
+    "seed": 315,
+    "num_ctx": 8192,
+    "num_predict": 1100
+  }
+}

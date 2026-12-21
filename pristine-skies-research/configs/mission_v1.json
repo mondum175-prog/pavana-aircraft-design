@@ -1,0 +1,85 @@
+{
+  "version": "PS-MISSION-1.0",
+  "passengers": 180,
+  "passenger_kg": 80,
+  "baggage_kg_per_passenger": 20,
+  "additional_payload_kg": 0,
+  "range_m": 5556000,
+  "mach": 0.78,
+  "altitude_m": 10668,
+  "airport": {
+    "elevation_m": 0,
+    "temperature_K": 288.15,
+    "slope": 0,
+    "wind_m_s": 0,
+    "surface": "dry paved"
+  },
+  "takeoff_field_limit_m": 2000,
+  "landing_field_limit_m": 1800,
+  "declared_mlw_kg": null,
+  "climb_distance_m": 222240,
+  "descent_distance_m": 185200,
+  "climb_mass_fraction": 0.025,
+  "descent_mass_fraction": 0.003,
+  "diversion_m": 370400,
+  "hold_s": 2700,
+  "contingency_fraction": 0.05,
+  "taxi_kg": 300,
+  "burned_block_limit_kg": 18000,
+  "span_limit_m": 42,
+  "fuel_density_kg_m3": 800,
+  "fuel_assumptions": {
+    "systems_volume_fraction": 0.1,
+    "unusable_liquid_fraction": 0.05,
+    "expansion_fraction": 0.03
+  },
+  "propulsion": {
+    "method": "historical provisional constant TSFC",
+    "tsfc_kg_N_s": 1.7e-05,
+    "assumed_installed_cruise_thrust_N": 75000,
+    "validated_map": null
+  },
+  "structure": {
+    "material": "provisional isotropic aluminum",
+    "density_kg_m3": 2780,
+    "E_Pa": 73100000000,
+    "normal_screen_Pa": 300000000,
+    "shear_screen_Pa": 100000000,
+    "ultimate_factor": 1.5
+  },
+  "control": {
+    "alpha_deg": [
+      -4,
+      10
+    ],
+    "stabilator_deg": [
+      -6,
+      6
+    ],
+    "static_margin_min": null,
+    "dynamic_stability_requirements": null
+  },
+  "sensitivity_ranges": {
+    "passenger_kg": [
+      70,
+      100
+    ],
+    "baggage_kg_per_passenger": [
+      15,
+      30
+    ],
+    "fuel_density_kg_m3": [
+      775,
+      840
+    ],
+    "tsfc_kg_N_s": [
+      1.5e-05,
+      2e-05
+    ],
+    "climb_mass_fraction": [
+      0.02,
+      0.035
+    ]
+  },
+  "basis": "Preserves the established 18,000 kg payload and mission. Passenger and baggage split and sensitivity ranges are study assumptions. SI internally. Alternate and hold use cruise conditions in the preliminary legacy integration."
+}

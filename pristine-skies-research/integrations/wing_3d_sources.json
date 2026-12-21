@@ -1,0 +1,161 @@
+{
+  "schema": "pavana-3d-wing-source-registry-v1",
+  "scope": "Aircraft aerodynamic inverse design literature and research-only supervised cohorts.",
+  "sources": {
+    "optiwing3d": {
+      "paper": "https://doi.org/10.2514/6.2026-0368",
+      "title": "OptiWing3D: A Diverse Dataset of Optimized Wing Designs",
+      "authors": "Diniz and Fuge",
+      "publication_year": 2026,
+      "reader": "https://arxiv.org/abs/2512.12867",
+      "data": "https://huggingface.co/datasets/Cashen/optiwing3d_engibench",
+      "original_data": "https://huggingface.co/datasets/Cashen/OptiWing3D/blob/d74fde78d5e52dca315d698a1de5304a198f06fa/README.md",
+      "license": "CC-BY-NC-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "license_detail": "The author’s original dataset declares the license. The same author's structured Parquet conversion has no separate license declaration, so the source restrictions are retained.",
+      "revision": "898b8cab74f6dff3f3ed60cfe6066e7f15a912fc",
+      "format_notes": "https://github.com/cashend/OptiWing3D/blob/7d6f9483e3a50eeee3d22670de6539d048de8137/notebooks/example_usage.ipynb",
+      "supervision": "Paired released RANS section geometry, CL and matched surface Cp. Source drag field kept auxiliary pending documented normalization.",
+      "assets": {
+        "train.parquet": {
+          "path": "data/train.parquet",
+          "bytes": 133755024,
+          "sha256": "7722456e23be332c8d1bca620104b9cdb6e70d114b31a5a1af5895ce2607fd95"
+        },
+        "validation.parquet": {
+          "path": "data/validation.parquet",
+          "bytes": 29562241,
+          "sha256": "b511e36e6625e0f330721e78af34e0b9850fdf8eac2182a76c6df067018f7612"
+        },
+        "test.parquet": {
+          "path": "data/test.parquet",
+          "bytes": 29897659,
+          "sha256": "488784582202132e94945480cf07b5fc99a03b66593c72e27c7f8fd2a0755a2d"
+        }
+      }
+    },
+    "superwing": {
+      "paper": "https://doi.org/10.1038/s41597-026-07769-0",
+      "title": "SuperWing: a comprehensive transonic wing dataset for data-driven aerodynamic design",
+      "authors": "Yunjia Yang et al.",
+      "publication_year": 2026,
+      "data": "https://huggingface.co/datasets/yunplus/SuperWing",
+      "data_doi": "https://doi.org/10.57967/hf/8651",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "revision": "1cd417b5d4036b5ae70f6befce2204c4b5ccb15c",
+      "supervision": "Released surface mesh geometry and native ADflow integrated labels. Keep remeshed coefficient labels auxiliary.",
+      "assets": {
+        "configs.dat": {
+          "path": "configs.dat",
+          "bytes": 5079529,
+          "sha256": "78f673f75b665d6b1250382c4ddfbe3de6704de0a0d2dca745470f284d0c043d"
+        },
+        "index.npy": {
+          "path": "index.npy",
+          "bytes": 2770304,
+          "sha256": "6028984561df7a4f377a757ada1edc4edfeb724d45c4b522e70c8ccc0f6c1671"
+        },
+        "training_samples_index.txt": {
+          "path": "training_samples_index.txt",
+          "bytes": 146006,
+          "sha256": "e8c24aba62fc28e0de6323cf2adba20d32b7f292b72f2ed06184f53dea2e341d"
+        },
+        "origingeom.npy": {
+          "path": "origingeom.npy",
+          "bytes": 3372853736,
+          "sha256": "74dc08f26e92c00c8c59b4abd562e58ced9cefbf737ec55702ab02aadaf70cff"
+        }
+      },
+      "fixed_conditions": {
+        "source": "https://arxiv.org/html/2512.14397v1#S2.SS2",
+        "reynolds": 20000000,
+        "freestream_temperature_k": 300
+      },
+      "paper_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13427721/"
+    },
+    "blendednet_plus_plus": {
+      "paper": "https://arxiv.org/abs/2512.03280",
+      "title": "BlendedNet++: A Large-Scale Blended Wing Body Aerodynamics Dataset and Benchmark",
+      "authors": "Sung et al.",
+      "publication_year": 2025,
+      "data": "https://doi.org/10.7910/DVN/ICIDK4",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "revision": "Harvard Dataverse v1.0, released 2026-01-15",
+      "dataset_record": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/ICIDK4",
+      "supervision": "Released simulated FUN3D RANS integrated coefficients and planform parameters. The bounded importer takes compact training metadata only and cannot reproduce held-out results or surface scoring.",
+      "first_shard_url": "https://dataverse.harvard.edu/api/access/datafile/13355836",
+      "first_shard_bytes": 1887436800,
+      "range_bytes": 8388608,
+      "prefix_sha256": "bc33ce77e7946354780012b3111e22ef625c625bcd683103963b11e757887d22",
+      "member_sha256": {
+        "train/mesh_parms.csv": "b73f39d620be172b0f3fbae6396200f28c004b8e067cc0f6cfeaea696773fc30",
+        "train/case_data.dat": "5cf4f2f5a78dacec4a4f1f85dc8a2fa8f26f4743ded34f997c42a178d139f5d9"
+      }
+    },
+    "meng_2026": {
+      "paper": "https://doi.org/10.1016/j.cja.2026.104487",
+      "title": "A physics-constrained conditional generative adversarial network with gradient penalty framework for the inverse design of wings",
+      "authors": "Meng, Liu and Tao",
+      "publication_year": 2026,
+      "supervision": "Method reference. No authenticated public paired dataset found. Multi-section Cp plus CL/CD and a pretrained forward physics loss inform architecture only."
+    },
+    "lin_2025": {
+      "paper": "https://doi.org/10.1063/5.0271723",
+      "title": "Multi-point aerodynamic inverse design of flying wing using the conditional diffusion model",
+      "authors": "Jia-hao Lin et al.",
+      "publication_year": 2025,
+      "supervision": "Method reference. No authenticated public paired training dataset found. Reported profile recovery and improvements are aggregates."
+    },
+    "lin_2026": {
+      "paper": "https://doi.org/10.1016/j.engappai.2025.113125",
+      "title": "A velocity-prediction lightweight diffusion model for three-dimensional aircraft aerodynamic inverse design",
+      "authors": "Jia-hao Lin et al.",
+      "publication_year": 2026,
+      "supervision": "Method reference. No authenticated public paired training dataset found."
+    },
+    "yu_2026": {
+      "paper": "https://arxiv.org/abs/2610.35963",
+      "title": "Condition-Enhanced Generative Adversarial Network for Aerodynamic Configuration Design of Commercial Aircraft",
+      "authors": "Youzheng Yu, Jiaqing Kou and Weiwei Zhang",
+      "publication_year": 2026,
+      "supervision": "Method reference. No authenticated downloadable per-case 2,500-row OpenVSP release found. Published reference design, bounds and aggregate validation are contextual evidence."
+    },
+    "liu_2026": {
+      "paper": "https://doi.org/10.1016/j.ast.2026.112570",
+      "title": "Generative inverse design of aircraft aerodynamic shapes for optimal trajectory performance",
+      "authors": "Chengpeng Liu et al.",
+      "publication_year": 2026,
+      "supervision": "Method reference. No authenticated public per-case geometry and trajectories found. Its mission scope is distinct from fixed-condition wing aerodynamics."
+    },
+    "sharma_2024": {
+      "paper": "https://doi.org/10.3390/aerospace11020137",
+      "title": "Mission-Driven Inverse Design of Blended Wing Body Aircraft with Machine Learning",
+      "authors": "Rohan Sharma and Serhat Hosder",
+      "publication_year": 2024,
+      "supervision": "Method reference. The published data-availability statement directs users to request the data from the authors."
+    },
+    "yang_2026": {
+      "paper": "https://doi.org/10.1007/s00158-026-04318-6",
+      "title": "Physics-guided generative design with gradient-based source-space optimization on flow matching",
+      "authors": "Aobo Yang et al.",
+      "publication_year": 2026,
+      "supervision": "Method reference. No publicly authenticated paired CRM case data attached to the paper was located. Surrogate-predicted aggregate results only describe the study."
+    },
+    "yang_2024": {
+      "paper": "https://www.icas.org/icas_archive/icas2024/data/papers/icas2024_0431_paper.pdf",
+      "title": "Data-driven Aerodynamic Shape Optimization and Multi-fidelity Design Exploration using Conditional Diffusion-based Geometry Sampling Method",
+      "authors": "Aobo Yang et al.",
+      "publication_year": 2024,
+      "supervision": "Method reference. No authenticated public paired CRM case dataset found. Paper comparisons only describe the study."
+    },
+    "yang_surface_2026": {
+      "paper": "https://doi.org/10.1016/j.ast.2026.113333",
+      "title": "Aerodynamic prediction and surface generation methods for three-dimensional wings using deep learning",
+      "authors": "Nan Yang et al.",
+      "publication_year": 2026,
+      "supervision": "Method reference. No authenticated dataset release found. XFLR5 predictions use a distinct aerodynamic fidelity."
+    }
+  }
+}

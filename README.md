@@ -2,7 +2,7 @@
 
 PAVANA is an AI-driven wing design system. It searches the airfoil shape and twist of an airliner wing for lower drag using a GPU surrogate model, a CMA-ES optimizer and the VSPAERO and SU2 flow solvers, all on one home PC. Every design is then measured by real flow solvers against a published, peer-reviewed reference.
 
-**Live site: [pavana-khaki.vercel.app](https://pavana-khaki.vercel.app)** · Submitted to FRONTIER//26 (SHIP track)
+**Live site: [pavana-khaki.vercel.app](https://pavana-khaki.vercel.app)** · **Airfoil Lab: [pavana-airfoil-lab.vercel.app](https://pavana-airfoil-lab.vercel.app)** · Submitted to FRONTIER//26 (SHIP track)
 
 ![PAVANA](gallery/01-pavana-cover.jpg)
 
@@ -52,10 +52,14 @@ Finish the finer-mesh twist optimization for the two leading airfoils and verify
 
 ## What's in this repository
 
-This repository holds the result data and images. The ML and optimizer source code is not included.
+This repository holds the source code for the website, the Airfoil Lab and the ML and optimization pipeline, plus the result data and images. Large solver outputs, trained checkpoints and raw datasets are not included.
 
 | Path | Contents |
 | --- | --- |
+| `site/` | Source of the PAVANA website ([pavana-khaki.vercel.app](https://pavana-khaki.vercel.app)). `npm run build` writes `dist/`; `node server.js` serves it locally |
+| `airfoil-lab/` | Source of the interactive Airfoil Lab ([pavana-airfoil-lab.vercel.app](https://pavana-airfoil-lab.vercel.app)) |
+| `ml-pipeline/` | The `pavana_ml` package: VSPAERO bridge, CMA-ES and surrogate search, twist and trim searches, SU2 and ADflow section checks, the 8-gate benchmark, tests, reference airfoils, run reviews and result reports |
+| `pristine-skies-research/` | The original pipeline: `run.py`, the structural Qwen3 LoRA beam-selection trainer (`qwen_rl/`), PointNet forward and inverse models and wing-search integrations (`integrations/`), configs and tests |
 | `results/` | Benchmark reports, search status files, the surrogate-model accuracy report and the coarse SU2 viscous map. `receipt_path` fields point to local solver folders that aren't included |
 | `data/` | The published reference wing's measured drag on the contract mesh |
 | `gallery/` | Submission images: results, renders, airfoils and the pipeline |

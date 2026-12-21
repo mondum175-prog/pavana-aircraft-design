@@ -1,0 +1,5 @@
+{
+    "scope":  "2D SU2 RANS section, Mach 0.72, Re 5.4e6, CL 0.50, about 299,520 cells each, 1000 chords, lift matched",
+    "reference_cd":  0.01108519604,
+    "candidate_cd":  0.01094778646
+}

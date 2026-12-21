@@ -1,0 +1,97 @@
+{
+ "name": "opt_L0_ff1000_b",
+ "solver": "SU2 8.6.0, SA, JST",
+ "grid": "same nodes and cells as ADflow",
+ "utc": "2026-12-17T04:37:39.903562+00:00",
+ "jst": [
+  0.5,
+  0.02
+ ],
+ "target_cl": 0.824,
+ "lift_matched": true,
+ "final": {
+  "alpha_deg": 2.9374729854717736,
+  "cl": 0.8239668397,
+  "cd": 0.0106157608,
+  "cm_nose_up_positive": -0.08787102503,
+  "iterations": 1180,
+  "rms_density": -7.676991057,
+  "residual_drop_orders": 4.1859231150000005,
+  "cd_range_last_200": 9.627400000006975e-07,
+  "cl_range_last_200": 2.9310999999365706e-06,
+  "forces_converged": true,
+  "exit_code": 0,
+  "seconds": 685.8,
+  "folder": "solve-04"
+ },
+ "solves": [
+  {
+   "alpha_deg": 2.9221916428829267,
+   "cl": 0.8191996846,
+   "cd": 0.01057420834,
+   "cm_nose_up_positive": -0.08778628857,
+   "iterations": 4280,
+   "rms_density": -7.337117062,
+   "residual_drop_orders": 4.6398628639999995,
+   "cd_range_last_200": 1.9838899999995857e-06,
+   "cl_range_last_200": 1.1010400000066589e-05,
+   "forces_converged": true,
+   "exit_code": 0,
+   "seconds": 2439.4,
+   "folder": "solve-01"
+  },
+  {
+   "alpha_deg": 2.950428792294691,
+   "cl": 0.8274421228,
+   "cd": 0.01068410897,
+   "cm_nose_up_positive": -0.08791939056,
+   "iterations": 3426,
+   "rms_density": -8.068920559,
+   "residual_drop_orders": 5.9628338030000005,
+   "cd_range_last_200": 2.9896999999973195e-07,
+   "cl_range_last_200": 1.6433199999998926e-05,
+   "forces_converged": true,
+   "exit_code": 0,
+   "seconds": 2135.0,
+   "folder": "solve-02"
+  },
+  {
+   "alpha_deg": 2.9386366825525467,
+   "cl": 0.8243091732,
+   "cd": 0.01062237878,
+   "cm_nose_up_positive": -0.0878807427,
+   "iterations": 2115,
+   "rms_density": -7.97094327,
+   "residual_drop_orders": 5.485635202,
+   "cd_range_last_200": 5.545599999993295e-07,
+   "cl_range_last_200": 1.6268899999949404e-05,
+   "forces_converged": true,
+   "exit_code": 0,
+   "seconds": 2934.7,
+   "folder": "solve-03"
+  },
+  {
+   "alpha_deg": 2.9374729854717736,
+   "cl": 0.8239668397,
+   "cd": 0.0106157608,
+   "cm_nose_up_positive": -0.08787102503,
+   "iterations": 1180,
+   "rms_density": -7.676991057,
+   "residual_drop_orders": 4.1859231150000005,
+   "cd_range_last_200": 9.627400000006975e-07,
+   "cl_range_last_200": 2.9310999999365706e-06,
+   "forces_converged": true,
+   "exit_code": 0,
+   "seconds": 685.8,
+   "folder": "solve-04"
+  }
+ ],
+ "adflow": {
+  "cd": 0.01063053762097023,
+  "cm": -0.08919492719579546,
+  "cl": 0.8263478021552689,
+  "alpha_deg": 2.9221916428829267,
+  "cells": 297216
+ },
+ "su2_minus_adflow_counts": -0.14776820970230364
+}

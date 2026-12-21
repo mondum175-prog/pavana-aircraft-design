@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAVANA Airfoil Lab · Design an airfoil and test it in a virtual wind tunnel</title>
+  <meta name="claude:search" content="An interactive airfoil design tool and virtual wind tunnel in a dark purple glass style over a hangar backdrop. Visitors drag control points or set NACA four-digit parameters to shape a wing section, then run an animated airflow test with smoke particles, streamlines and a pressure field, and read lift, drag, pressure and polar charts. Similar to XFOIL or an aerospace education simulator.">
+  <meta name="description" content="Shape your own airfoil by dragging control points or setting NACA parameters, then test it in a live wind tunnel. Panel-method aerodynamics with a boundary-layer drag estimate, solved in your browser.">
+  <meta name="theme-color" content="#06050f">
+  <meta property="og:title" content="PAVANA Airfoil Lab">
+  <meta property="og:description" content="Design your own airfoil and watch the air flow past it. Real panel-method physics in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Days+One&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306050f'/%3E%3Cpath d='M8 36c10-12 30-14 48-4-16 4-34 8-48 4z' fill='%23b69cff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <a class="skip-link" href="#design">Skip to the designer</a>
+
+  <section class="intro" id="intro" aria-label="Welcome">
+    <div class="intro-stage">
+      <p class="intro-word w1" aria-hidden="true">Shape</p>
+      <p class="intro-word w2" aria-hidden="true">a wing</p>
+      <p class="intro-word w3" aria-hidden="true">and watch</p>
+      <p class="intro-word w4" aria-hidden="true">the air flow</p>
+      <div class="intro-window">
+        <div class="intro-sky"></div>
+        <div class="intro-brand">
+          <p class="intro-name">AIRFOIL LAB</p>
+          <p class="intro-line">Design an airfoil and test it in a virtual wind tunnel</p>
+        </div>
+      </div>
+      <p class="intro-cue" aria-hidden="true">Scroll</p>
+    </div>
+  </section>
+
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="Airfoil Lab home">PAVANA <span class="wordmark-sub">Airfoil Lab</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="#design">Design</a>
+      <a href="#tunnel">Wind tunnel</a>
+      <a href="#results">Results</a>
+      <a href="#method">Method</a>
+      <a href="#credits">Credits</a>
+      <a class="nav-out" href="https://pavana-khaki.vercel.app" target="_blank" rel="noopener">PAVANA ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="heroTitle" class="display-title">AIRFOIL LAB</h1>
+          <p class="byline">By Monish Dumpa and Aadit Jain</p>
+          <div class="hero-mission-block">
+            <p class="hero-mission">Shape your own wing section, then put it in the wind tunnel. Every change is solved with real potential-flow physics, live in your browser.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#design">Start designing</a>
+            <a class="btn" href="#method">How the physics works</a>
+          </div>
+        </div>
+        <figure class="hero-tunnel glass" aria-label="Live flow preview">
+          <div class="hud-row"><span class="hud-chip"><i class="live-dot"></i>Live solution</span><span class="hud-chip mono" id="heroHud">NACA 4412 · α 6°</span></div>
+          <canvas id="heroFlow" class="hero-canvas" aria-hidden="true"></canvas>
+          <figcaption>Smoke particles follow the computed velocity field. Faster air is brighter.</figcaption>
+        </figure>
+      </div>
+      <dl class="stat-row" aria-label="What the lab does">
+        <div class="stat glass"><dt>Panel method</dt><dd><strong>160</strong> panels</dd><p>Hess–Smith source and vortex panels with a Kutta condition at the trailing edge</p></div>
+        <div class="stat glass"><dt>Solve time</dt><dd><strong id="statSolve">–</strong> ms</dd><p>measured on your device for the current design, so dragging feels instant</p></div>
+        <div class="stat glass"><dt>Drag estimate</dt><dd><strong>Cd</strong> from the boundary layer</dd><p>laminar and turbulent boundary layers, transition and separation</p></div>
+        <div class="stat glass"><dt>Take it with you</dt><dd><strong>.dat</strong> export</dd><p>download your airfoil in Selig format for XFOIL, OpenVSP or CAD</p></div>
+      </dl>
+    </section>
+
+    <!-- ============ DESIGN ============ -->
+    <section class="section" id="design" aria-labelledby="designTitle">
+      <div class="section-head">
+        <h2 id="designTitle">Shape the section</h2>
+        <p class="section-sub">Drag the twelve control points to sculpt the upper and lower surfaces, or start from a NACA four-digit profile. Each point pulls on its own stretch of the surface, like the handles in a drawing app, and the curve always stays smooth.</p>
+      </div>
+
+      <div class="bench">
+        <div class="panel glass editor-panel">
+          <div class="panel-bar">
+            <div class="design-name">
+              <label class="sr-only" for="designName">Design name</label>
+              <input id="designName" class="name-input" value="NACA 2412" spellcheck="false" maxlength="40">
+              <span class="tag" id="designTag">Preset</span>
+            </div>
+            <div class="toolset" role="toolbar" aria-label="Editor tools">
+              <button class="tool" id="undoBtn" type="button" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 7H4V2M4 7a9 9 0 1 1-1.5 7"/></svg></button>
+              <button class="tool" id="redoBtn" type="button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M15 7h5V2M20 7a9 9 0 1 0 1.5 7"/></svg></button>
+              <span class="tool-sep"></span>
+              <button class="tool toggle" id="symBtn" type="button" aria-pressed="false" title="Keep the section symmetric">Symmetric</button>
+              <button class="tool toggle" id="vscaleBtn" type="button" aria-pressed="false" title="Stretch the vertical axis to see small changes">Y ×2</button>
+            </div>
+          </div>
+          <div class="editor-wrap" data-keys>
+            <canvas id="editor" class="editor-canvas" tabindex="0" aria-label="Airfoil editor. Use left and right arrows to pick a control point, up and down arrows to move it."></canvas>
+            <div class="editor-tip" id="editorTip" hidden></div>
+          </div>
+          <div class="geo-row" aria-live="polite">
+            <div><span>Max thickness</span><b id="gThick">–</b></div>
+            <div><span>Max camber</span><b id="gCamber">–</b></div>
+            <div><span>Leading-edge radius</span><b id="gRle">–</b></div>
+            <div><span>Section area</span><b id="gArea">–</b></div>
+          </div>
+        </div>
+
+        <aside class="panel glass side-panel" aria-label="Design controls">
+          <h3 class="panel-title">Start from</h3>
+          <div class="chips" id="presets" role="group" aria-label="Presets"></div>
+
+          <h3 class="panel-title">NACA four-digit</h3>
+          <div class="naca-code" id="nacaCode" aria-live="polite">NACA 2412</div>
+          <div class="field">
+            <label for="nM">Max camber <output id="oM">2%</output></label>
+            <input type="range" id="nM" min="0" max="9" step="1" value="2">
+          </div>
+          <div class="field">
+            <label for="nP">Camber position <output id="oP">40%</output></label>
+            <input type="range" id="nP" min="1" max="9" step="1" value="4">
+          </div>
+          <div class="field">
+            <label for="nT">Thickness <output id="oT">12%</output></label>
+            <input type="range" id="nT" min="4" max="30" step="1" value="12">
+          </div>
+
+          <div class="live-mini" aria-live="polite">
+            <p class="mini-label">Quick check at <span id="miniCond">α 4°</span></p>
+            <div class="mini-grid">
+              <div><span>C<sub>l</sub></span><b id="mCl">–</b></div>
+              <div><span>C<sub>d</sub></span><b id="mCd">–</b></div>
+              <div><span>L/D</span><b id="mLD">–</b></div>
+            </div>
+          </div>
+
+          <div class="file-actions">
+            <button class="btn btn-sm" id="importBtn" type="button">Import .dat</button>
+            <button class="btn btn-sm" id="exportBtn" type="button">Export .dat</button>
+            <button class="btn btn-sm" id="shareBtn" type="button">Copy link</button>
+            <input type="file" id="importFile" accept=".dat,.txt,.csv" hidden>
+          </div>
+          <p class="note" id="fileNote" role="status"></p>
+          <a class="btn btn-primary btn-block" href="#tunnel" id="toTunnel">Test it in the wind tunnel <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ WIND TUNNEL ============ -->
+    <section class="section" id="tunnel" aria-labelledby="tunnelTitle">
+      <div class="section-head">
+        <h2 id="tunnelTitle">Put it in the airflow</h2>
+        <p class="section-sub">Set the angle of attack and flight condition, then run the test. Smoke follows the computed flow; the pressure field shows where the air speeds up (blue) and piles up (magenta).</p>
+      </div>
+
+      <div class="tunnel-shell glass">
+        <div class="tunnel-head">
+          <div class="hud-row">
+            <span class="hud-chip" id="tunnelState"><i class="live-dot idle"></i>Ready</span>
+            <span class="hud-chip mono" id="tunnelHud">α 4.0° · Re 3.0 M · M 0.20</span>
+          </div>
+          <div class="toolset" role="group" aria-label="Display layers">
+            <button class="tool toggle" type="button" data-layer="smoke" aria-pressed="true">Smoke</button>
+            <button class="tool toggle" type="button" data-layer="streamlines" aria-pressed="true">Streamlines</button>
+            <button class="tool toggle" type="button" data-layer="field" aria-pressed="true">Pressure field</button>
+            <button class="tool toggle" type="button" data-layer="surfaceCp" aria-pressed="false">Surface Cp</button>
+          </div>
+        </div>
+        <div class="tunnel-stage">
+          <canvas id="tunnelCanvas" class="tunnel-canvas" aria-label="Wind tunnel test section showing airflow past your airfoil"></canvas>
+          <div class="rail rail-top" aria-hidden="true"></div><div class="rail rail-bottom" aria-hidden="true"></div>
+          <div class="flow-arrow" aria-hidden="true"><span>FLOW</span></div>
+          <button class="run-overlay" id="runOverlay" type="button"><span class="run-ring"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span>Run airflow test</span></button>
+          <div class="legend" aria-hidden="true"><span>slow</span><i></i><span>fast</span></div>
+        </div>
+
+        <div class="tunnel-controls">
+          <div class="field big">
+            <label for="alpha">Angle of attack <output id="oAlpha">4.0°</output></label>
+            <input type="range" id="alpha" min="-8" max="18" step="0.5" value="4">
+          </div>
+          <div class="field">
+            <label for="re">Reynolds number <output id="oRe">3.0 M</output></label>
+            <input type="range" id="re" min="5" max="7.3" step="0.05" value="6.477">
+          </div>
+          <div class="field">
+            <label for="mach">Mach number <output id="oMach">0.20</output></label>
+            <input type="range" id="mach" min="0" max="0.75" step="0.01" value="0.2">
+          </div>
+          <div class="run-actions">
+            <button class="btn btn-primary" id="runBtn" type="button">Run airflow test</button>
+            <button class="btn" id="resetFlow" type="button">Reset smoke</button>
+          </div>
+        </div>
+
+        <div class="readouts" aria-live="polite">
+          <div class="readout"><span>Lift coefficient</span><b id="rCl">–</b><small id="rClNote">Cl</small></div>
+          <div class="readout"><span>Drag coefficient</span><b id="rCd">–</b><small id="rCounts">C<sub>d</sub></small></div>
+          <div class="readout"><span>Lift-to-drag</span><b id="rLD">–</b><small>L/D</small></div>
+          <div class="readout"><span>Pitching moment</span><b id="rCm">–</b><small>C<sub>m</sub> about ¼ chord</small></div>
+        </div>
+        <div class="status-lines" id="statusLines" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section class="section" id="results" aria-labelledby="resultsTitle">
+      <div class="section-head">
+        <h2 id="resultsTitle">Read the data</h2>
+        <p class="section-sub">The same solution, as an engineer would read it. Hover any curve for exact values. Hollow points on the lift curve mean the upper-surface flow has started to separate.</p>
+      </div>
+      <div class="compare-row">
+        <button class="tool toggle" id="compareBtn" type="button" aria-pressed="false">Compare with NACA 0012</button>
+        <span class="note" id="resultsCond"></span>
+      </div>
+      <div class="chart-grid">
+        <figure class="chart-card glass wide">
+          <figcaption><h3>Pressure distribution</h3><span class="legend-inline"><i class="sw sw-up"></i>Upper <i class="sw sw-lo"></i>Lower <i class="sw sw-base"></i><span class="base-label">NACA 0012</span></span></figcaption>
+          <canvas id="cpChart" class="chart"></canvas>
+        </figure>
+        <figure class="chart-card glass">
+          <figcaption><h3>Lift curve</h3><span class="legend-inline">Lift coefficient vs angle of attack</span></figcaption>
+          <canvas id="clChart" class="chart"></canvas>
+        </figure>
+        <figure class="chart-card glass">
+          <figcaption><h3>Drag polar</h3><span class="legend-inline">Lift vs drag coefficient</span></figcaption>
+          <canvas id="polarChart" class="chart"></canvas>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ METHOD ============ -->
+    <section class="section" id="method" aria-labelledby="methodTitle">
+      <div class="section-head">
+        <h2 id="methodTitle">How the numbers are made</h2>
+        <p class="section-sub">Classic, well-tested methods from the aerodynamics textbooks, small enough to run sixty times a second. Here is what each one does and where it stops being right.</p>
+      </div>
+      <div class="method-grid">
+        <article class="method-card glass">
+          <p class="step-no">A</p>
+          <h3>Geometry</h3>
+          <p>Each surface is a Kulfan CST curve: a round-nose, sharp-tail class function times a fifth-order Bernstein polynomial. Your twelve control points set the six weights per surface. Bernstein curves never wiggle more than their control points do, so the surface stays smooth however you drag.</p>
+        </article>
+        <article class="method-card glass">
+          <p class="step-no">B</p>
+          <h3>Potential flow</h3>
+          <p>The surface is split into 160 straight panels, each carrying a constant source, plus one vortex strength shared by all of them. Requiring no flow through any panel and smooth flow off the trailing edge (the Kutta condition) gives a 161-equation system, solved once per shape.</p>
+        </article>
+        <article class="method-card glass">
+          <p class="step-no">C</p>
+          <h3>Compressibility</h3>
+          <p>Surface pressures are corrected for Mach number with the Kármán–Tsien rule. The dashed line on the pressure chart is the critical pressure coefficient. If the curve crosses it, the air locally goes supersonic and shock waves would form.</p>
+        </article>
+        <article class="method-card glass">
+          <p class="step-no">D</p>
+          <h3>Boundary layer and drag</h3>
+          <p>From the stagnation point back, Thwaites' method follows the laminar layer, Michel's criterion picks transition and Head's method carries the turbulent layer. Squire–Young turns the trailing-edge momentum thickness into a drag coefficient, and the separation point feeds a Kirchhoff stall model for lift.</p>
+        </article>
+      </div>
+      <div class="limits glass">
+        <h3>Know the limits</h3>
+        <ul>
+          <li><b>Stall is approximate.</b> While the flow is attached, lift comes straight from potential flow. Once the boundary layer separates, the lab scales it with the Kirchhoff flow model from the predicted separation point. Real wings can stall earlier or more sharply.</li>
+          <li><b>Drag is an estimate.</b> The boundary layer does not feed back into the outer flow, so drag is in the right range for comparing designs but usually reads a little higher than a fully coupled code such as XFOIL, and is least reliable near stall.</li>
+          <li><b>Subsonic only.</b> Results past the critical Mach number are shown but are not trustworthy, because shocks are not modelled.</li>
+          <li><b>Check before you build.</b> For a real design, confirm with XFOIL or RANS CFD, as PAVANA does with SU2.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CREDITS ============ -->
+    <section class="section" id="credits" aria-labelledby="creditsTitle">
+      <div class="section-head">
+        <h2 id="creditsTitle">References and credits</h2>
+      </div>
+      <div class="sources-grid">
+        <div class="sources-group glass">
+          <h3>Methods</h3>
+          <ol>
+            <li>Hess, J. L. and Smith, A. M. O. (1967). Calculation of potential flow about arbitrary bodies. <em>Progress in Aerospace Sciences</em>, 8, 1–138.</li>
+            <li>Kulfan, B. M. (2008). Universal parametric geometry representation method. <em>Journal of Aircraft</em>, 45(1), 142–158.</li>
+            <li>Katz, J. and Plotkin, A. (2001). <em>Low-Speed Aerodynamics</em>, 2nd ed. Cambridge University Press.</li>
+            <li>Abbott, I. H. and von Doenhoff, A. E. (1959). <em>Theory of Wing Sections</em>. Dover. (NACA four-digit equations.)</li>
+            <li>Thwaites, B. (1949). Approximate calculation of the laminar boundary layer. <em>Aeronautical Quarterly</em>, 1, 245–280.</li>
+            <li>Michel, R. (1951). Étude de la transition sur les profils d'aile. ONERA Report 1/1578A.</li>
+            <li>Head, M. R. (1958). Entrainment in the turbulent boundary layer. ARC R&amp;M 3152.</li>
+            <li>Squire, H. B. and Young, A. D. (1938). The calculation of the profile drag of aerofoils. ARC R&amp;M 1838.</li>
+            <li>Tsien, H. S. (1939). Two-dimensional subsonic flow of compressible fluids. <em>Journal of the Aeronautical Sciences</em>, 6(10), 399–407.</li>
+            <li>Leishman, J. G. and Beddoes, T. S. (1989). A semi-empirical model for dynamic stall. <em>Journal of the American Helicopter Society</em>, 34(3), 3–17. (Kirchhoff separated-flow lift.)</li>
+            <li>Cebeci, T. and Bradshaw, P. (1977). <em>Momentum Transfer in Boundary Layers</em>. Hemisphere. (Thwaites and Head correlations.)</li>
+          </ol>
+        </div>
+        <div class="sources-group glass">
+          <h3>Design and assets</h3>
+          <ol>
+            <li><b>Hangar background:</b> rendered procedurally for this site by a small ray tracer (<code>tools/render_hangar.py</code>). No photographs or third-party images are used.</li>
+            <li><b>Fonts:</b> Days One (Cyreal), Instrument Serif (Instrument), IBM Plex Sans and IBM Plex Mono (IBM), all under the SIL Open Font License, served by Google Fonts.</li>
+            <li><b>Interface:</b> shares its glass design system with the <a href="https://pavana-khaki.vercel.app" target="_blank" rel="noopener">PAVANA showcase site</a>.</li>
+            <li><b>Code:</b> the solver, editor and flow renderer are written from scratch in plain JavaScript with no libraries.</li>
+          </ol>
+        </div>
+      </div>
+      <footer class="footer glass">
+        <p><span class="wordmark small">PAVANA</span> Airfoil Lab · By Monish Dumpa and Aadit Jain · An educational tool. Results are estimates from simplified physics and are not for certification or flight.</p>
+        <a class="btn btn-sm" href="#top">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/aero.js"></script>
+  <script src="js/flow.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pager.js"></script>
+  <script>
+    window.FX_CONFIG = {
+      magnets: ".btn, .topbar nav a:not(.nav-out)",
+      tilt: ".stat, .method-card",
+      skeleton: ".chart-card",
+      genie: "main > section:not(#design):not(#tunnel), .footer",
+      progress: '.hero-actions .btn[href^="#"]',
+      progressLabel: "Opening the lab"
+    };
+  </script>
+  <script src="js/fx.js"></script>
+</body>
+</html>
