@@ -1,5 +1,6 @@
 {
-    "scope":  "2D SU2 RANS section, Mach 0.72, Re 5.4e6, CL 0.50, about 299,520 cells each, 1000 chords, lift matched",
-    "reference_cd":  0.01108519604,
-    "candidate_cd":  0.01087594076
+ "correction": "Corrected 2026-12-21: 'published' here is pavana-published.dat, an early PAVANA shape (13.9% thick), not SuperFoil VT/DD 26246. Do not use as a reference value. See CORRECTION.md.",
+ "scope": "2D SU2 RANS section, Mach 0.72, Re 5.4e6, CL 0.50, about 299,520 cells each, 1000 chords, lift matched",
+ "candidate_cd": 0.01087594076,
+ "early_pavana_section_cd": 0.01108519604
 }

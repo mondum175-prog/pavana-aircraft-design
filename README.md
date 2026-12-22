@@ -8,13 +8,15 @@ PAVANA is an AI-driven wing design system. It searches the airfoil shape and twi
 
 ## Results
 
+> **Correction, 21 December 2026.** Two viscous-drag claims were withdrawn because those runs used the wrong airfoil file. The latest design passes 7 of 8 benchmark gates, and the induced-drag results are unchanged. Details are in [CORRECTION.md](CORRECTION.md).
+
 The reference is airfoil **VT/DD 26246** from **SuperFoil**, a peer-reviewed supercritical airfoil dataset from Tsinghua University's AeroLab. Every comparison uses identical solver settings.
 
 | Result | Measured against | Conditions |
 | --- | --- | --- |
 | **7.9% less induced drag**, wing alone | VT/DD 26246 on the same wing at its stock twist | VSPAERO, isolated wing, lower at all three lift points; 8.04% on the 19×49 mesh and 7.89% on 25×65 |
 | **12.0% less trimmed induced drag**, wing plus tail | VT/DD 26246 on the same wing, trimmed with the same tail | Trimmed to \|Cm\| < 0.001, static margin 16.7%; 11.78% on 19×49 and 11.95% on 25×65 |
-| **4 new airfoils with 2.6% to 5.8% less viscous drag** | VT/DD 26246 as a 2D section | SU2 RANS on the finest mesh, Mach 0.72, Re 5.4 million, section CL 0.50 |
+| **10.5% less trimmed induced drag** with the latest airfoil, passing 7 of 8 benchmark gates | VT/DD 26246 on the same wing, trimmed with the same tail | VSPAERO; 10.37% on 19×49 and 10.52% on 25×65. The viscous gate is open |
 | **5.9% and 4.5% lower trimmed induced drag** for the two leading new airfoils | VT/DD 26246, trimmed | Early coarse-mesh twist searches; finer-mesh confirmation is running |
 
 Each row is its own design and its own measurement. The results cover the wing and horizontal tail.
@@ -43,7 +45,8 @@ Everything runs on one Windows PC (RTX 4070, 20 CPU threads, 48 GB memory cap). 
 
 - **Coarse meshes overstated gains.** The first wing-alone result looked bigger on a coarse mesh (10.8%). Mesh checks became a required step, and the 7.9% gain held across both of the finest meshes.
 - **The wing-alone winner lost once the tail was added.** A nose-down pitching moment forces a tail download that the wing must make up. We rebuilt the search around trimmed drag, and the new design cut trimmed induced drag by 12.0%.
-- **A 19% viscous "win" became a 6.2% loss on the finest mesh.** A mesh study showed the coarse SU2 mesh moved drag by about 25%. We remapped 96 airfoils on a finer mesh and found four that beat the published airfoil by 2.6% to 5.8%.
+- **A coarse viscous mesh misled us.** A mesh study showed the coarse SU2 mesh moved drag by about 25%, and on the finest mesh our earlier pick had 7.1% more section drag than the stock airfoil. We dropped it and remapped 96 airfoils on a finer mesh.
+- **We compared against the wrong airfoil file.** The viscous runs labelled "published" had used an early PAVANA shape. We withdrew both claims that relied on it and are repeating the comparison with the true VT/DD 26246 shape.
 - **Running a CFD campaign on a home PC.** Memory caps, dropped connections and a USB archive drive that corrupted mid-run. We moved to standalone resumable jobs, and a checksum recovery verified 7,772 files.
 
 ## What's next

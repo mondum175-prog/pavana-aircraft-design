@@ -14,10 +14,10 @@
 
 - RAE 2822 case is closed as a tie with He 2019 (see rae2822-final-summary.md). Nothing is running on it any more.
 - The "CL 0.76 off-design run on the RAE design" was the last point of a lift sweep (cases/polar.sh: baseline and 40-control optimum at CL 0.76 to 0.84, ADflow L1, 1000 chords) meant to show how the single-point optimum behaves away from its design lift. That point never settled inside its 120-minute limit and the watchdog kept restarting it, so it looked permanent. Stopped by hand at 22:55 UTC on Dec 18; no result is claimed from it.
-- FINISHED 2026-12-19 00:10 UTC (8 of 8 checks, 10.52% on 25x65; wing/wing-checks/w2t-verify.json): trimB\w2-19x49 (VSPAERO): twist re-search for the multi-point wing section w2, because w2 was first verified with the twist found for w1. Followed by the 8-check verification (w2t-verify).
+- FINISHED 2026-12-19 00:10 UTC (7 of 8 checks after the 2026-12-21 correction, viscous check open; 10.52% on 25x65; wing/wing-checks/w2t-verify.json): trimB\w2-19x49 (VSPAERO): twist re-search for the multi-point wing section w2, because w2 was first verified with the twist found for w1. Followed by the 8-check verification (w2t-verify).
 - cases/cmp.sh (ADflow, L1, 1000 chords): SC(2)-0614, SC(2)-0714, DFVLR R4 and Boeing 737 sections at Mach 0.72, Re 5.4e6, CL 0.50 / 0.45 / 0.55, so the comparison airfoils have numbers at the same conditions and mesh family as the PAVANA wing sections. Results land in run-review/wing as cmp_*.json.
 - Wing-section records are in run-review/wing: optimizer histories (optA_b3_L1 = single-point run that produced w1; optMP_L2 = three-lift run that produced w2; optMP_L1 = abandoned, too slow), result JSONs, log tails, SU2 same-grid results, wing check reports.
-- Finished today: w2 against the published section at 100 chords, finest mesh (wing/w2_L0_ff100.json, publishedmp_L0_ff100.json).
+- Finished today: w2 against an early PAVANA section (labelled "published" in error, see CORRECTION.md) at 100 chords, finest mesh (wing/w2_L0_ff100.json, publishedmp_L0_ff100.json).
 # Changes to the runs (newest first)
 
 - 2026-12-15 04:20 UTC: run-review/ snapshot added to every 3-hourly sync. Per-run solver output tails are not included (the raw solver folders are large); failures.md lists each case that ended without a result since the previous sync, and the job logs are tailed.

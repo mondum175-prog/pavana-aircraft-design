@@ -29,10 +29,11 @@ test("finest-mesh wing-alone gain is 7.89%", () => {
   assert.ok(D.wingAlone.some((r) => r.value === 7.89 && r.label.includes("25×65")));
 });
 
-test("latest design passes all 8 gates at 10.52% on the finest mesh", () => {
-  assert.strictEqual(D.latest.gatesPassed, 8);
+test("latest design passes 7 of 8 gates at 10.52%, with no viscous claim against the published airfoil", () => {
+  assert.strictEqual(D.latest.gatesPassed, 7);
   assert.strictEqual(D.latest.trimmedFinest, 10.52);
-  assert.ok(D.latest.viscous.ours < D.latest.viscous.published);
+  assert.strictEqual(D.latest.viscous, undefined);
+  assert.ok(!D.viscousFinest.some((r) => r.series === "reference"));
 });
 
 test("equal-moment ranking: PAVANA leads at -10.4%, classics are behind the reference", () => {

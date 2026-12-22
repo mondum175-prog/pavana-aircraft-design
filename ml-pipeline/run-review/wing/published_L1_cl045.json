@@ -1,4 +1,5 @@
 {
+ "correction": "Corrected 2026-12-21: 'published' here is pavana-published.dat, an early PAVANA shape (13.9% thick), not SuperFoil VT/DD 26246. Do not use as a reference value. See CORRECTION.md.",
  "cd_counts": 117.19579,
  "cl": 0.45000438,
  "cm": -0.1522829,
