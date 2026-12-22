@@ -120,76 +120,7 @@
     });
   }
 
-  // ---------- line chart (convergence) ----------
-  function lines(container, seriesList) {
-    const width = container.clientWidth || 640;
-    const height = 280;
-    const m = { t: 12, r: 16, b: 40, l: 44 };
-    const svg = el("svg", { viewBox: `0 0 ${width} ${height}`, width, height, class: "viz" });
-    const maxN = Math.max(...seriesList.map((s) => s.points.length));
-    const yMin = 7, yMax = 11.5;
-    const xs = (i) => m.l + (i / (maxN - 1)) * (width - m.l - m.r);
-    const ys = (v) => m.t + (1 - (v - yMin) / (yMax - yMin)) * (height - m.t - m.b);
-
-    for (let v = 7; v <= 11; v += 1) {
-      el("line", { x1: m.l, x2: width - m.r, y1: ys(v), y2: ys(v), class: "grid" }, svg);
-      text(svg, m.l - 8, ys(v) + 4, `${v}%`, "tick", "end");
-    }
-    for (let i = 0; i < maxN; i += 2) text(svg, xs(i), height - 18, String(i + 1), "tick", "middle");
-    text(svg, (m.l + width - m.r) / 2, height - 2, "Search round", "tick", "middle");
-
-    seriesList.forEach((s) => {
-      const d = s.points.map((v, i) => `${i ? "L" : "M"}${xs(i)},${ys(v)}`).join(" ");
-      el("path", { d, class: `line s-${s.series}${s.dashed ? " dashed" : ""}` }, svg);
-      const last = s.points.length - 1;
-      el("circle", { cx: xs(last), cy: ys(s.points[last]), r: 4.5, class: `dot s-${s.series}` }, svg);
-    });
-
-    // crosshair + tooltip
-    const cross = el("line", { y1: m.t, y2: height - m.b, class: "crosshair", visibility: "hidden" }, svg);
-    const overlay = el("rect", { x: m.l, y: m.t, width: width - m.l - m.r, height: height - m.t - m.b, class: "hit" }, svg);
-    overlay.addEventListener("pointermove", (e) => {
-      const r = svg.getBoundingClientRect();
-      const px = ((e.clientX - r.left) / r.width) * width;
-      const i = Math.max(0, Math.min(maxN - 1, Math.round(((px - m.l) / (width - m.l - m.r)) * (maxN - 1))));
-      cross.setAttribute("x1", xs(i));
-      cross.setAttribute("x2", xs(i));
-      cross.setAttribute("visibility", "visible");
-      const rowsHtml = seriesList
-        .filter((s) => i < s.points.length)
-        .map((s) => `<div><i class="sw sw-${s.series}"></i>${s.label}: <b>${s.points[i].toFixed(2)}%</b></div>`)
-        .join("");
-      tooltip.innerHTML = `<strong>Round ${i + 1}</strong>${rowsHtml || "<div>All searches stopped</div>"}`;
-      tooltip.hidden = false;
-      tooltip.style.left = `${Math.min(e.clientX + 14, window.innerWidth - tooltip.offsetWidth - 8)}px`;
-      tooltip.style.top = `${e.clientY + 14}px`;
-    });
-    overlay.addEventListener("pointerleave", () => {
-      tooltip.hidden = true;
-      cross.setAttribute("visibility", "hidden");
-    });
-
-    container.replaceChildren(svg);
-  }
-
   // ---------- tables ----------
-  const STATUS = {
-    pass: { icon: "✓", label: "Pass" },
-    fail: { icon: "✕", label: "Fail" },
-    na: { icon: "–", label: "Not assessed" }
-  };
-  const badge = (s) => `<span class="badge b-${s}"><span aria-hidden="true">${STATUS[s].icon}</span> ${STATUS[s].label}</span>`;
-
-  function renderGates() {
-    if (!document.getElementById("gateRows")) return;
-    document.getElementById("gateRows").innerHTML = D.gates
-      .map((g, i) => `<tr class="${g.trimmed === "fail" ? "row-fail" : ""}"><td>${i + 1}</td><th scope="row">${g.name}</th><td>${badge(g.wing)}</td><td>${badge(g.trimmed)}</td><td class="evidence">${g.detail}</td></tr>`)
-      .join("");
-    const count = (k) => D.gates.filter((g) => g[k] === "pass").length;
-    document.getElementById("wingTotal").innerHTML = `<b>${count("wing")} of 8</b> <span class="muted">(3 not assessed)</span>`;
-    document.getElementById("trimTotal").innerHTML = `<b>${count("trimmed")} of 8</b>`;
-  }
-
   function renderData() {
     document.getElementById("datasetRows").innerHTML = D.dataset
       .map((r) => `<tr><th scope="row">${r.source}</th><td>${r.category}</td><td>${r.license}</td><td class="num">${fmt.format(r.records)}</td></tr>`)
@@ -204,28 +135,8 @@
     document.querySelectorAll("[data-asof]").forEach((n) => { n.textContent = D.asOf; });
   }
 
-  function renderConvLegend() {
-    if (!document.getElementById("convLegend")) return;
-    document.getElementById("convLegend").innerHTML = D.convergence
-      .map((s) => `<span><i class="sw sw-${s.series}${s.dashed ? " sw-dashed" : ""}"></i>${s.label}</span>`)
-      .join("");
-  }
-
   // ---------- draw ----------
   function drawCharts() {
-    hbar(document.getElementById("chartWingAlone"), D.wingAlone, {
-      domain: [0, 12], ticks: [0, 2, 4, 6, 8, 10, 12],
-      tickFormat: (t) => `${t}%`, valueFormat: (v) => `${v.toFixed(2)}%`
-    });
-    hbar(document.getElementById("chartTrim"), D.trim.map((r) => ({ ...r, series: r.value > 0 ? "worse" : "ours" })), {
-      domain: [-15, 25], ticks: [-15, -10, -5, 0, 5, 10, 15, 20, 25],
-      tickFormat: (t) => `${t > 0 ? "+" : ""}${t}%`, valueFormat: (v) => `${v > 0 ? "+" : ""}${v.toFixed(1)}%`
-    });
-    const eq = document.getElementById("chartEqualMoment");
-    if (eq) hbar(eq, D.equalMoment, {
-      domain: [-12, 4], ticks: [-12, -8, -4, 0, 4],
-      tickFormat: (t) => `${t > 0 ? "+" : ""}${t}%`, valueFormat: (v) => v === 0 ? "0%" : `${v > 0 ? "+" : ""}${v.toFixed(1)}%`
-    });
     hbar(document.getElementById("chartViscous"), D.viscousFinest, {
       domain: [0, 0.016], ticks: [0, 0.004, 0.008, 0.012, 0.016],
       tickFormat: (t) => t.toFixed(3), valueFormat: (v) => v.toFixed(5)
@@ -234,13 +145,9 @@
       domain: [0, 120000], ticks: [0, 40000, 80000, 120000],
       tickFormat: (t) => `${t / 1000}k`, valueFormat: (v) => fmt.format(v)
     });
-    const conv = document.getElementById("chartConvergence");
-    if (conv) lines(conv, D.convergence);
   }
 
-  renderGates();
   renderData();
-  renderConvLegend();
   drawCharts();
 
   let resizeTimer;

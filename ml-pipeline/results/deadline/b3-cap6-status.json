@@ -1,4 +1,5 @@
 {
+  "correction": "Withdrawn 2026-12-22: these wing runs changed the airfoil only at the kink station, not along the full span, and the solver drag reading was unreliable. Do not use the induced-drag gains or the gate score. See CORRECTION.md.",
   "updated_utc": "2026-12-17T09:29:41.110182+00:00",
   "phase": "plateau",
   "generation": 5,

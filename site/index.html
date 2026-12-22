@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PAVANA · AI-designed airliner wings, verified by physics</title>
-  <meta name="claude:search" content="A dark, single-page project showcase for PAVANA, an AI and CFD airliner-wing design project. Visitors read the mission, headline drag results, bar charts of mesh checks and trim results, new candidate airfoils with an airfoil overlay and aircraft renders, a pass/fail scoreboard, a short neural-network overview and an open dataset table. Similar to a research project landing page or hackathon demo site.">
+  <meta name="claude:search" content="A dark, single-page project showcase for PAVANA, an AI and CFD airliner-wing design project. Visitors read the mission, a dated correction note, a mesh-study chart, new candidate airfoils with an airfoil overlay and aircraft renders, a short neural-network overview and an open dataset table. Similar to a research project landing page or hackathon demo site.">
   <meta name="description" content="PAVANA uses machine learning and CFD on one home PC to search for lower-drag airliner wings, and publishes what passed and what didn't.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,31 +54,26 @@
           <p class="hero-mission">Driven by the conviction that cleaner flight begins with better wings, we design aircraft that burn less fuel for a more sustainable future.</p>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#results">See what we beat</a>
+          <a class="btn btn-primary" href="#results">See where we stand</a>
           <a class="btn" href="#candidates">Meet the new airfoils</a>
         </div>
       </div>
 
-      <dl class="stat-row" aria-label="Headline results">
+      <dl class="stat-row three" aria-label="PAVANA in numbers">
         <div class="stat">
-          <dt>Wing alone</dt>
-          <dd><strong>7.9%</strong> less induced drag</dd>
-          <p>than the published SuperFoil VT/DD 26246 wing, a result confirmed on three meshes</p>
-        </div>
-        <div class="stat">
-          <dt>Wing + tail, trimmed</dt>
-          <dd><strong>10.5%</strong> less induced drag</dd>
-          <p>than the published airfoil trimmed the same way, while passing 7 of 8 benchmark gates on the finest mesh</p>
-        </div>
-        <div class="stat">
-          <dt>Against the classics</dt>
-          <dd><strong>11.5%</strong> less induced drag</dd>
-          <p>than NASA SC(2)-0614 and DFVLR R4, trimmed on the same wing and tail with each airfoil given its own twist search</p>
+          <dt>Training data</dt>
+          <dd><strong>218,248</strong> trials</dd>
+          <p>measured by flow solvers and used to train PAVANA's drag model</p>
         </div>
         <div class="stat">
           <dt>Open data</dt>
           <dd><strong>164,668</strong> records</dd>
           <p>drawn together from five openly licensed aerospace datasets</p>
+        </div>
+        <div class="stat">
+          <dt>Sustainable structures</dt>
+          <dd><strong>39,994</strong> beam designs</dd>
+          <p>generated, independently verified and shared openly in the PAVANA v0.1.0 dataset</p>
         </div>
       </dl>
       <div class="prestige" aria-label="Who we benchmark against">
@@ -93,64 +88,23 @@
       </div>
     </section>
 
-    <!-- What we beat -->
+    <!-- Results: withdrawn pending the full-span solves -->
     <section class="section" id="results" aria-labelledby="beatTitle">
       <div class="section-head">
-        <h2 id="beatTitle" class="display-title">Achievements</h2>
-        <p class="section-sub">Each result below answers a single question: can a wing designed on one home PC outperform published research? Measured on the same A-71 wing planform at matched lift (C<sub>L</sub> 0.30, 0.35 and 0.40) and Mach 0.78, the 3D results show that it can.</p>
+        <h2 id="beatTitle" class="display-title">Where we stand</h2>
+        <p class="section-sub">We are solving each wing again with its airfoil placed along the full span, and new results will appear here once they have been verified.</p>
       </div>
 
-      <p class="prestige-callout">Measured under identical solver settings, every induced-drag result below outperforms <strong>airfoil VT/DD 26246</strong> from <strong>SuperFoil</strong>, a peer-reviewed dataset from <strong>Tsinghua University's AeroLab</strong>.</p>
-      <article class="chart-card latest-card" aria-labelledby="latestTitle">
-        <header>
-          <p class="kicker">Latest · <span data-asof></span></p>
-          <h3 id="latestTitle">Once each aircraft is trimmed, our airfoil outperforms the published wing, NASA SC(2)-0614 and DFVLR R4</h3>
-        </header>
-        <div class="latest-tiles">
-          <div class="cand-tile"><span>Trimmed induced drag vs the published wing</span><strong>10.5% lower</strong><em>Wing + tail, finest 25×65 mesh; 10.4% on 19×49</em></div>
-          <div class="cand-tile"><span>Benchmark gates passed</span><strong>7 of 8</strong><em>The remaining gate, viscous section drag, is being measured again against the published airfoil</em></div>
-          <div class="cand-tile"><span>Trimmed induced drag vs NASA SC(2)-0614 and DFVLR R4</span><strong>About 11.5% lower</strong><em>Same wing and tail, each airfoil given its own twist search</em></div>
-        </div>
-        <div class="chart" id="chartEqualMoment" role="img" aria-label="Trimmed induced drag of each airfoil on the same wing versus the published airfoil"></div>
-        <p class="chart-note">Fitted to the same A-71 wing and tail and given its own twist search, every airfoil is trimmed at C<sub>L</sub> 0.30, 0.35 and 0.40 with the tail held inside its −6° limit. This matters because an airfoil's pitching moment must then be paid for in trimmed drag, which reveals how it would truly perform on an aircraft. Mean trimmed induced drag vs the published airfoil (left of zero is better). VSPAERO, 19×49 mesh.</p>
-      </article>
-
-      <div class="beat-grid">
-        <article class="beat-card">
-          <div class="beat-figure"><strong>−7.9%</strong><span>induced drag</span></div>
-          <h3>Wing alone vs the published wing</h3>
-          <dl>
-            <dt>What we beat</dt><dd>Airfoil VT/DD 26246, fitted to the same A-71 wing with its stock twist. Source: <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noreferrer">SuperFoil</a> (Tsinghua University). <a class="src" href="#reference">How reputable?</a></dd>
-            <dt>Holds under</dt><dd>Isolated wing, VSPAERO, finest 25×65 mesh; lower at all three lift points</dd>
-            <dt>Mesh check</dt><dd>8.04% on 19×49, 7.89% on 25×65 (under 1 point apart)</dd>
-          </dl>
-        </article>
-        <article class="beat-card">
-          <div class="beat-figure"><strong>−12.0%</strong><span>trimmed induced drag</span></div>
-          <h3>Wing + tail, trimmed, vs the published airfoil trimmed</h3>
-          <dl>
-            <dt>What we beat</dt><dd>Airfoil VT/DD 26246, fitted to the same wing and trimmed with the same tail. Source: <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noreferrer">SuperFoil</a> (Tsinghua University). <a class="src" href="#reference">How reputable?</a></dd>
-            <dt>Holds under</dt><dd>Wing and horizontal tail trimmed to |C<sub>m</sub>| &lt; 0.001, static margin 16.7%, 25×65 mesh</dd>
-            <dt>Mesh check</dt><dd>11.78% on 19×49, 11.95% on 25×65</dd>
-          </dl>
-        </article>
-        <article class="beat-card">
-          <div class="beat-figure"><strong>−11.5%</strong><span>trimmed induced drag</span></div>
-          <h3>Our airfoil vs NASA SC(2)-0614 and DFVLR R4</h3>
-          <dl>
-            <dt>What we beat</dt><dd>Two classics of supercritical airfoil design, fitted to the same A-71 wing and tail</dd>
-            <dt>Holds under</dt><dd>Wing and horizontal tail trimmed at C<sub>L</sub> 0.30, 0.35 and 0.40, VSPAERO, 19×49 mesh</dd>
-            <dt>Fair comparison</dt><dd>Every airfoil was given its own twist search under the same −6° tail limit</dd>
-          </dl>
-        </article>
+      <div class="chart-card" id="correction">
+        <p><strong>Correction, 22 December 2026.</strong> We have withdrawn the induced-drag results that appeared on this page, including the comparisons with VT/DD 26246, NASA SC(2)-0614 and DFVLR R4. A closer review revealed that our wing runs had changed the airfoil only at the kink station rather than along the full span, and that the drag reading we relied on was not dependable.</p>
+        <p style="margin-top:14px"><strong>Correction, 21 December 2026.</strong> We withdrew two claims about viscous section drag because those runs had used the wrong airfoil file. We have since repeated the comparison with the correct VT/DD 26246 shape, and our w2 airfoil (14.0% thick) has more section drag than the published one (9.0% thick). The benchmark score has therefore been withdrawn until every gate has been checked again.</p>
       </div>
-      <p class="fine" id="correction"><strong>Correction, 21 December 2026.</strong> An earlier version of this page compared viscous section drag with the wrong airfoil file, an early PAVANA shape that had been labelled as VT/DD 26246. We have withdrawn both claims that relied on it, and the benchmark now stands at 7 of 8 gates. The induced-drag results used the correct published airfoil and are unchanged.</p>
 
       <section class="ref-panel" id="reference" aria-labelledby="refTitle">
-        <h3 id="refTitle">Who we beat: a peer-reviewed reference from Tsinghua University</h3>
+        <h3 id="refTitle">Our reference: a peer-reviewed airfoil from Tsinghua University</h3>
         <div class="ref-grid single">
           <article>
-            <p class="ref-tag">The reference we beat</p>
+            <p class="ref-tag">The reference</p>
             <h4>SuperFoil airfoil VT/DD 26246</h4>
             <dl>
               <dt>What it is</dt><dd>A transonic supercritical airfoil, the type of wing section used on modern airliners, from SuperFoil: 1,420 airfoils with about 20,000 RANS flow solutions, built for drag-divergence studies.</dd>
@@ -170,42 +124,16 @@
         <h2 id="storyTitle" class="display-title">Errors and how we overcame them</h2>
       </div>
 
-      <article class="chart-card">
-        <header>
-          <p class="kicker">Result 1 · Wing alone</p>
-          <h3>Re-twisted with care, the wing cut induced drag by 7.9%, confirmed on three meshes</h3>
-        </header>
-        <div class="legend" aria-hidden="true">
-          <span><i class="sw sw-ours"></i>PAVANA wing</span>
-          <span><i class="sw sw-reference"></i>Published airfoil, same twist freedom</span>
-        </div>
-        <div class="chart" id="chartWingAlone" role="img" aria-label="Induced drag reduction versus the published wing, by mesh"></div>
-        <p class="chart-note">Induced-drag reduction vs the published wing at stock twist, mean of three lift points (higher is better). VSPAERO vortex lattice, Mach 0.78. The faded bar is the coarse-mesh claim that shrank on finer meshes.</p>
-        <p class="lesson"><strong>Lesson:</strong> the coarse mesh overstated the gain by about 3 points, and most of the gain came from twist rather than from our airfoil. This illustrates why a single measurement is never enough.</p>
-        <p class="overcame"><strong>How we overcame it:</strong> recognizing the risk, we made mesh checks a required step, and the 7.9% gain held steady across both of the finest meshes.</p>
-      </article>
-
-      <article class="chart-card">
-        <header>
-          <p class="kicker">Result 2 · Add the tail</p>
-          <h3>The wing-alone winner lost once trimmed. Searching for trimmed drag directly found 12%.</h3>
-        </header>
-        <div class="chart" id="chartTrim" role="img" aria-label="Trimmed induced drag versus the published airfoil"></div>
-        <p class="chart-note">Trimmed induced drag vs the published airfoil trimmed the same way (left of zero is better). Wing plus horizontal tail, trimmed so C<sub>L</sub> hits its target and C<sub>m</sub> ≈ 0 about the CG.</p>
-        <p class="lesson"><strong>Why:</strong> induced drag scales roughly as C<sub>L</sub>² / (π e AR). Because a nose-down pitching moment requires a tail download, the wing must make up that lost lift, and wing-alone gains therefore do not carry over to the aircraft.</p>
-        <p class="overcame"><strong>How we overcame it:</strong> rebuilding the search around trimmed drag, we found a design that cut trimmed induced drag by 12.0% against the published airfoil.</p>
-      </article>
-
       <article class="chart-card two-col">
         <header>
-          <p class="kicker">Result 3 · The viscous gate</p>
+          <p class="kicker">Viscous mesh study</p>
           <h3>A coarse mesh misled us, and the finest one corrected our choice</h3>
         </header>
         <div class="trap">
           <div class="trap-tile"><span>Coarse SU2 mesh</span><strong>About 25%</strong><em>shift in section drag from the mesh alone</em></div>
           <div class="trap-tile bad"><span>Finest SU2 mesh</span><strong>+7.1%</strong><em>section drag of our earlier pick vs the stock airfoil</em></div>
-          <p>A mesh study revealed that the coarse SU2 mesh moves drag by about 25%, far too much to rank airfoils reliably. Accepting that lesson, we redid the 96-airfoil viscous map on a finer mesh and dropped the pick. The trimmed winner from Result 2 also fails here, with section drag of 0.0251 against 0.0175 for the stock airfoil, because removing aft camber creates a shock at cruise Mach.</p>
-          <p class="overcame"><strong>How we overcame it:</strong> we remapped 96 airfoils on the finer mesh and then ranked the candidates by trimmed drag. The two leaders reached 5.9% and 4.5% less trimmed induced drag than the published airfoil. <a class="src" href="#candidates">See the new airfoils</a></p>
+          <p>A mesh study revealed that the coarse SU2 mesh moves drag by about 25%, far too much to rank airfoils reliably. Accepting that lesson, we redid the 96-airfoil viscous map on a finer mesh and dropped the pick.</p>
+          <p class="overcame"><strong>How we overcame it:</strong> recognizing the risk, we made mesh checks a required step before any airfoil is chosen. <a class="src" href="#candidates">See the new airfoils</a></p>
         </div>
         <div>
           <div class="chart" id="chartViscous" role="img" aria-label="Finest-mesh section drag for the stock airfoil and an earlier PAVANA pick"></div>
@@ -218,17 +146,10 @@
     <section class="section" id="candidates" aria-labelledby="candTitle">
       <div class="section-head">
         <h2 id="candTitle" class="display-title">Envision it</h2>
-        <p class="section-sub">Mapping 96 airfoils with SU2 RANS on a fine mesh, we ranked the candidates by trimmed drag and solved a shortlist of four on the finest mesh. The reference is airfoil VT/DD 26246 from the <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noreferrer">SuperFoil dataset</a> of supercritical airfoils (Yang, Li, Zhang and Chen; CC BY-SA 4.0). Updated <span data-asof></span>.</p>
+        <p class="section-sub">Mapping 96 airfoils with SU2 RANS on a fine mesh, we solved a shortlist of four on the finest mesh. The reference is airfoil VT/DD 26246 from the <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noreferrer">SuperFoil dataset</a> of supercritical airfoils (Yang, Li, Zhang and Chen; CC BY-SA 4.0). Updated <span data-asof></span>.</p>
       </div>
 
-      <div class="cand-grid">
-        <div class="cand-figures">
-          <div class="cand-tile">
-            <span>Two leading airfoils, trimmed induced drag after twist optimization</span>
-            <strong>5.9% and 4.5% lower</strong>
-            <em>Wing + tail trimmed, VSPAERO, early twist-search results</em>
-          </div>
-        </div>
+      <div class="cand-grid foils-only">
         <div class="foil-figs">
         <figure class="figure-card">
           <img src="assets/airfoils-overlay.svg" alt="Wing section at the kink station: the stock A-71 section, the published SuperFoil 26246 reference and the PAVANA lead candidate overlaid" loading="lazy">
@@ -467,13 +388,11 @@
       </div>
       <ol class="timeline">
         <li class="done"><h3>Viscous map on a finer SU2 mesh</h3><p>We solved 87 of 96 airfoils and measured the stock and earlier-pick airfoils on the finest mesh.</p></li>
-        <li class="done"><h3>Rank the candidates by trimmed drag</h3><p>We compared 26 candidates at stock twist and carried the strongest forward.</p></li>
+        <li class="done"><h3>Compare 26 candidates on the wing</h3><p>These runs changed the airfoil only at the kink, so they are being replaced by full-span solves.</p></li>
         <li class="done"><h3>Solve the shortlist on the finest SU2 mesh</h3><p>We solved four shortlisted airfoils on the finest mesh.</p></li>
-        <li class="done"><h3>Coarse twist searches for the two leaders</h3><p>The two leaders reached 5.9% and 4.5% below the published airfoil in trimmed induced drag.</p></li>
-        <li class="done"><h3>Gradient-based airfoil design with ADflow</h3><p>Designed with adjoint gradients, a new PAVANA airfoil passes 7 of 8 benchmark gates, with 10.5% less trimmed induced drag than the published wing on the finest mesh.</p></li>
-        <li class="done"><h3>Head-to-head with classic supercritical airfoils</h3><p>Scored at equal moment on the same wing and tail, the PAVANA airfoil outperforms NASA SC(2)-0614 and DFVLR R4, two classics of supercritical design.</p></li>
-        <li class="active"><h3>Viscous check against the published airfoil</h3><p>We are repeating the viscous section comparison with the true VT/DD 26246 shape, which will settle the eighth gate.</p></li>
-        <li class="active"><h3>Finer-mesh twist optimization and final verification</h3><p>Next comes a 19×49 twist search for the two leaders, followed by full verification on the finest 25×65 mesh.</p></li>
+        <li class="done"><h3>Gradient-based airfoil design with ADflow</h3><p>We designed a new PAVANA airfoil, w2, with adjoint gradients.</p></li>
+        <li class="done"><h3>Viscous check against the published airfoil</h3><p>Repeated with the correct VT/DD 26246 shape, the check showed that w2 has more section drag than the published airfoil.</p></li>
+        <li class="active"><h3>Full-span wing solves</h3><p>We are solving the wings again with each airfoil placed at the root, kink and tip, and with its own twist search. New results will follow once they have been verified.</p></li>
         <li><h3>Toward the whole aircraft</h3><p>Adding the fuselage, nacelles and thrust to the trim model and running a full 3D viscous check, we will take PAVANA from the wing to the whole aircraft, bringing us one step closer to flight that burns less fuel.</p></li>
       </ol>
     </section>
@@ -484,7 +403,7 @@
       </div>
       <div class="sources-grid">
         <div class="sources-group">
-          <h3>The reference we beat</h3>
+          <h3>Our reference airfoil</h3>
           <ol>
             <li>Y. Yang, R. Li, Y. Zhang and H. Chen (AeroLab, Tsinghua University). VT/DD supercritical airfoil set. <em>Structural and Multidisciplinary Optimization</em>, Springer, 2026. <a class="src" href="https://link.springer.com/10.1007/s00158-026-04259-0" target="_blank" rel="noopener">link.springer.com/10.1007/s00158-026-04259-0</a></li>
             <li>SuperFoil dataset, Tsinghua University AeroLab. Hugging Face, CC BY-SA 4.0. Source of reference airfoil VT/DD 26246. <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noopener">huggingface.co/datasets/yunplus/SuperFoil</a></li>

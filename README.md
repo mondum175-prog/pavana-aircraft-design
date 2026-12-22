@@ -1,6 +1,6 @@
 # PAVANA: AI-driven aircraft wing design on consumer hardware
 
-PAVANA is an AI-driven wing design system. It searches the airfoil shape and twist of an airliner wing for lower drag using a GPU surrogate model, a CMA-ES optimizer and the VSPAERO and SU2 flow solvers, all on one home PC. Every design is then measured by real flow solvers against a published, peer-reviewed reference.
+PAVANA is an AI-driven wing design system. It searches the airfoil shape and twist of an airliner wing for lower drag using a GPU surrogate model, a CMA-ES optimizer and the VSPAERO and SU2 flow solvers, all on one home PC. Designs are then checked with real flow solvers against a published, peer-reviewed reference.
 
 **Live site: [pavana-khaki.vercel.app](https://pavana-khaki.vercel.app)** · **Airfoil Lab: [pavana-airfoil-lab.vercel.app](https://pavana-airfoil-lab.vercel.app)** · Submitted to FRONTIER//26 (SHIP track)
 
@@ -8,27 +8,15 @@ PAVANA is an AI-driven wing design system. It searches the airfoil shape and twi
 
 ## Results
 
-> **Correction, 21 December 2026.** Two viscous-drag claims were withdrawn because those runs used the wrong airfoil file. The latest design passes 7 of 8 benchmark gates, and the induced-drag results are unchanged. Details are in [CORRECTION.md](CORRECTION.md).
+> **Corrections, 21 and 22 December 2026.** The viscous-drag and induced-drag comparisons with published airfoils have been withdrawn, along with the benchmark score. We are solving the wings again along the full span, and we will share new results once they have been verified. Details are in [CORRECTION.md](CORRECTION.md).
 
-The reference is airfoil **VT/DD 26246** from **SuperFoil**, a peer-reviewed supercritical airfoil dataset from Tsinghua University's AeroLab. Every comparison uses identical solver settings.
-
-| Result | Measured against | Conditions |
-| --- | --- | --- |
-| **7.9% less induced drag**, wing alone | VT/DD 26246 on the same wing at its stock twist | VSPAERO, isolated wing, lower at all three lift points; 8.04% on the 19×49 mesh and 7.89% on 25×65 |
-| **12.0% less trimmed induced drag**, wing plus tail | VT/DD 26246 on the same wing, trimmed with the same tail | Trimmed to \|Cm\| < 0.001, static margin 16.7%; 11.78% on 19×49 and 11.95% on 25×65 |
-| **10.5% less trimmed induced drag** with the latest airfoil, passing 7 of 8 benchmark gates | VT/DD 26246 on the same wing, trimmed with the same tail | VSPAERO; 10.37% on 19×49 and 10.52% on 25×65. The viscous gate is open |
-| **5.9% and 4.5% lower trimmed induced drag** for the two leading new airfoils | VT/DD 26246, trimmed | Early coarse-mesh twist searches; finer-mesh confirmation is running |
-
-Each row is its own design and its own measurement. The results cover the wing and horizontal tail.
-
-![Who we beat, and by how much](gallery/02-achievements.jpg)
+The reference is airfoil **VT/DD 26246** from **SuperFoil**, a peer-reviewed supercritical airfoil dataset from Tsinghua University's AeroLab.
 
 | | |
 | --- | --- |
 | ![Reference](gallery/03-reference-tsinghua.jpg) | ![Aircraft](gallery/04-perspective-render.jpg) |
-| ![New airfoils](gallery/08-new-airfoils.jpg) | ![Pipeline](gallery/10-pipeline.jpg) |
-| ![Wing alone](gallery/11-wing-alone.jpg) | ![Trimmed](gallery/12-trimmed.jpg) |
-| ![Viscous](gallery/13-viscous.jpg) | ![Open data](gallery/14-open-data.jpg) |
+| ![Pipeline](gallery/10-pipeline.jpg) | ![Viscous mesh study](gallery/13-viscous.jpg) |
+| ![Airfoils at true scale](gallery/07-airfoils-true-scale.jpg) | ![Open data](gallery/14-open-data.jpg) |
 
 ## How it works
 
@@ -43,15 +31,14 @@ Everything runs on one Windows PC (RTX 4070, 20 CPU threads, 48 GB memory cap). 
 
 ## Errors and how we overcame them
 
-- **Coarse meshes overstated gains.** The first wing-alone result looked bigger on a coarse mesh (10.8%). Mesh checks became a required step, and the 7.9% gain held across both of the finest meshes.
-- **The wing-alone winner lost once the tail was added.** A nose-down pitching moment forces a tail download that the wing must make up. We rebuilt the search around trimmed drag, and the new design cut trimmed induced drag by 12.0%.
+- **Our wing runs changed the airfoil at only one station.** A closer review revealed that the airfoil had been changed only at the kink, and that the drag reading was not dependable. We withdrew the induced-drag results and are solving each wing again along the full span.
 - **A coarse viscous mesh misled us.** A mesh study showed the coarse SU2 mesh moved drag by about 25%, and on the finest mesh our earlier pick had 7.1% more section drag than the stock airfoil. We dropped it and remapped 96 airfoils on a finer mesh.
-- **We compared against the wrong airfoil file.** The viscous runs labelled "published" had used an early PAVANA shape. We withdrew both claims that relied on it and are repeating the comparison with the true VT/DD 26246 shape.
+- **We compared against the wrong airfoil file.** The viscous runs labelled "published" had used an early PAVANA shape. We withdrew both claims and repeated the comparison with the true VT/DD 26246 shape, where our w2 airfoil has more section drag.
 - **Running a CFD campaign on a home PC.** Memory caps, dropped connections and a USB archive drive that corrupted mid-run. We moved to standalone resumable jobs, and a checksum recovery verified 7,772 files.
 
 ## What's next
 
-Finish the finer-mesh twist optimization for the two leading airfoils and verify them on the finest 25×65 mesh. Then add the fuselage, nacelles and thrust to the trim model, run a full 3D viscous check, and take PAVANA from the wing to the whole aircraft.
+Finish the full-span wing solves, with each airfoil placed at the root, kink and tip and given its own twist search, and verify them on finer meshes. Then add the fuselage, nacelles and thrust to the trim model, run a full 3D viscous check, and take PAVANA from the wing to the whole aircraft.
 
 ## What's in this repository
 
@@ -73,7 +60,7 @@ This repository holds the source code for the website, the Airfoil Lab and the M
 
 ## Sources
 
-- **Reference we beat:** Y. Yang, R. Li, Y. Zhang and H. Chen (AeroLab, Tsinghua University), VT/DD supercritical airfoil set, *Structural and Multidisciplinary Optimization*, Springer, 2026, [doi:10.1007/s00158-026-04259-0](https://link.springer.com/10.1007/s00158-026-04259-0). Airfoil VT/DD 26246 comes from the [SuperFoil dataset](https://huggingface.co/datasets/yunplus/SuperFoil) (CC BY-SA 4.0).
+- **Reference airfoil:** Y. Yang, R. Li, Y. Zhang and H. Chen (AeroLab, Tsinghua University), VT/DD supercritical airfoil set, *Structural and Multidisciplinary Optimization*, Springer, 2026, [doi:10.1007/s00158-026-04259-0](https://link.springer.com/10.1007/s00158-026-04259-0). Airfoil VT/DD 26246 comes from the [SuperFoil dataset](https://huggingface.co/datasets/yunplus/SuperFoil) (CC BY-SA 4.0).
 - **Solvers:** [OpenVSP and VSPAERO](https://openvsp.org) (NASA), [SU2](https://doi.org/10.2514/1.J053813), [Gmsh](https://gmsh.info).
 - **Machine learning:** [deep ensembles](https://arxiv.org/abs/1612.01474), [CMA-ES](https://arxiv.org/abs/1604.00772), [PyTorch](https://arxiv.org/abs/1912.01703).
 - **AI tools:** OpenAI Codex built the original pipeline. Anthropic's Claude rebuilt, re-verified and ran it.

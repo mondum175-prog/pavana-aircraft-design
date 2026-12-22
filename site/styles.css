@@ -357,3 +357,8 @@ a.src:hover { text-decoration-color: var(--text); }
 #plane3d:active { cursor: grabbing; }
 #plane3d:focus-visible { box-shadow: 0 0 0 2px var(--ours); }
 .plane3d-card.no-webgl #plane3d { display: none; }
+
+/* three headline tiles, and airfoil figures without a results column */
+.stat-row.three { grid-template-columns: repeat(3, 1fr); }
+.cand-grid.foils-only { grid-template-columns: 1fr; }
+@media (max-width: 700px) { .stat-row.three { grid-template-columns: 1fr; } }

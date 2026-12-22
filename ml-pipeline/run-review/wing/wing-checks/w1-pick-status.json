@@ -1,4 +1,5 @@
 {
+ "correction": "Withdrawn 2026-12-22: these wing runs changed the airfoil only at the kink station, not along the full span, and the solver drag reading was unreliable. Do not use the induced-drag gains or the gate score. See CORRECTION.md.",
  "note": "picked by hand from 15 scored designs of w1-19x49, search stopped early for the deadline",
  "best": {
   "camber_controls_normalised": [
