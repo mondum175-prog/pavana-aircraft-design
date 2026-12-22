@@ -12,7 +12,7 @@ Every figure on the page is in [`data.js`](data.js), so a results update is a on
 - The FRONTIER//26 write-up (`devpost-submission.md`)
 - The PAVANA compilation README and `pavana-sustainable-structures` v0.1.0
 
-`npm test` checks the key claims (7 of 8 gates, the viscous fail, the 164,668 total, the 7.89% finest-mesh figure) so they can't drift by accident.
+`npm test` checks the key claims (7 of 8 gates, no viscous claim against the published airfoil, the 164,668 total, the 7.89% finest-mesh figure) so they can't drift by accident.
 
 ## Run locally
 

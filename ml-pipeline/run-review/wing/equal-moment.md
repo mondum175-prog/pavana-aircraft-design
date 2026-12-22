@@ -14,12 +14,13 @@ Each section is put on the same PAVANA wing and tail and given its own twist sea
 | DFVLR R4 | 13.4% | -0.145 | 107.0 | 110.8 | +1.7% | 87.3 | -5.74 | within 0.5 deg | finished, 217 designs |
 | NASA SC(2)-0614 | 14.0% | -0.145 | 111.5 | 116.4 | +1.8% | 87.4 | -5.47 | ok | finished, 257 designs |
 | NASA SC(2)-0714 | 14.0% | -0.174 | not run | 121.0 | +6.6% | 91.4 | -5.16 | ok | finished, 135 designs |
-| Published PAVANA section | 9.0% | -0.151 | 113.0 | not run | 0.0% (reference) | 85.9 | -3.33 | ok | reference; reference wing; thinner section |
+| Published SuperFoil VT/DD 26246 | 9.0% | withdrawn | withdrawn | not run | 0.0% (reference) | 85.9 | -3.33 | ok | reference; reference wing; thinner section |
 
 Notes
 
+- Corrected 21 December 2026: the section Cm and section drag once listed for the published airfoil belonged to an early PAVANA shape and were withdrawn. The trimmed induced drag column used the correct airfoil. See [CORRECTION.md](../../../CORRECTION.md).
 - Trimmed induced drag is wing plus tail only, inviscid. Fuselage and engines are not modelled.
-- 'vs published' is the mean ratio of trimmed induced drag at the three lift points against the published PAVANA wing on the same panel density; negative is better.
+- 'vs published' is the mean ratio of trimmed induced drag at the three lift points against the published VT/DD 26246 wing on the same panel density; negative is better.
 - Section drag and trimmed induced drag are not added into one number here: the section value is 2D at CL 0.50 and the wing value is 3D at wing CL 0.30 to 0.40, so a sum would need a sweep and area conversion that has not been validated.
 - The published section is 9.0% thick; every other row is 13.4% to 14.0%. Thinner sections have lower drag for reasons unrelated to shape quality.
 - Boeing 737 sections are left out: the UIUC files have 45 points and the one run that finished (97.9 counts, 10.8% thick) is not trustworthy.

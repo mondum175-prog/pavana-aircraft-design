@@ -68,12 +68,12 @@
         <div class="stat">
           <dt>Wing + tail, trimmed</dt>
           <dd><strong>10.5%</strong> less induced drag</dd>
-          <p>than the published airfoil trimmed the same way, while passing all 8 benchmark gates on the finest mesh</p>
+          <p>than the published airfoil trimmed the same way, while passing 7 of 8 benchmark gates on the finest mesh</p>
         </div>
         <div class="stat">
-          <dt>New airfoils</dt>
-          <dd><strong>2.6–5.8%</strong> less viscous drag</dd>
-          <p>Across 4 new airfoil candidates, each outperforms a published airfoil from the <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noreferrer">SuperFoil dataset</a> (VT/DD 26246) on the finest SU2 mesh</p>
+          <dt>Against the classics</dt>
+          <dd><strong>11.5%</strong> less induced drag</dd>
+          <p>than NASA SC(2)-0614 and DFVLR R4, trimmed on the same wing and tail with each airfoil given its own twist search</p>
         </div>
         <div class="stat">
           <dt>Open data</dt>
@@ -97,10 +97,10 @@
     <section class="section" id="results" aria-labelledby="beatTitle">
       <div class="section-head">
         <h2 id="beatTitle" class="display-title">Achievements</h2>
-        <p class="section-sub">Each result below answers a single question: can a wing designed on one home PC outperform published research? Measured on the same A-71 wing planform at matched lift (C<sub>L</sub> 0.30, 0.35 and 0.40) and Mach 0.78, the 3D results show that it can. The viscous results, measured on 2D sections at Mach 0.72, reinforce that conclusion.</p>
+        <p class="section-sub">Each result below answers a single question: can a wing designed on one home PC outperform published research? Measured on the same A-71 wing planform at matched lift (C<sub>L</sub> 0.30, 0.35 and 0.40) and Mach 0.78, the 3D results show that it can.</p>
       </div>
 
-      <p class="prestige-callout">Measured under identical solver settings, every result below outperforms <strong>airfoil VT/DD 26246</strong> from <strong>SuperFoil</strong>, a peer-reviewed dataset from <strong>Tsinghua University's AeroLab</strong>.</p>
+      <p class="prestige-callout">Measured under identical solver settings, every induced-drag result below outperforms <strong>airfoil VT/DD 26246</strong> from <strong>SuperFoil</strong>, a peer-reviewed dataset from <strong>Tsinghua University's AeroLab</strong>.</p>
       <article class="chart-card latest-card" aria-labelledby="latestTitle">
         <header>
           <p class="kicker">Latest · <span data-asof></span></p>
@@ -108,7 +108,7 @@
         </header>
         <div class="latest-tiles">
           <div class="cand-tile"><span>Trimmed induced drag vs the published wing</span><strong>10.5% lower</strong><em>Wing + tail, finest 25×65 mesh; 10.4% on 19×49</em></div>
-          <div class="cand-tile"><span>Benchmark gates passed</span><strong>8 of 8</strong><em>Including the independent SU2 viscous check: section drag 0.01095 vs 0.01109</em></div>
+          <div class="cand-tile"><span>Benchmark gates passed</span><strong>7 of 8</strong><em>The remaining gate, viscous section drag, is being measured again against the published airfoil</em></div>
           <div class="cand-tile"><span>Trimmed induced drag vs NASA SC(2)-0614 and DFVLR R4</span><strong>About 11.5% lower</strong><em>Same wing and tail, each airfoil given its own twist search</em></div>
         </div>
         <div class="chart" id="chartEqualMoment" role="img" aria-label="Trimmed induced drag of each airfoil on the same wing versus the published airfoil"></div>
@@ -135,15 +135,16 @@
           </dl>
         </article>
         <article class="beat-card">
-          <div class="beat-figure"><strong>−2.6 to −5.8%</strong><span>viscous section drag</span></div>
-          <h3>New airfoils vs the published airfoil</h3>
+          <div class="beat-figure"><strong>−11.5%</strong><span>trimmed induced drag</span></div>
+          <h3>Our airfoil vs NASA SC(2)-0614 and DFVLR R4</h3>
           <dl>
-            <dt>What we beat</dt><dd>Airfoil VT/DD 26246, as a 2D section under identical SU2 settings. Source: <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noreferrer">SuperFoil</a> (Tsinghua University). <a class="src" href="#reference">How reputable?</a></dd>
-            <dt>Holds under</dt><dd>2D section, SU2 RANS on the finest mesh, Mach 0.72, Re 5.4 million, section C<sub>L</sub> 0.50; four candidates confirmed</dd>
-            <dt>Trimmed drag</dt><dd>The two leaders are 5.9% and 4.5% lower in early twist-search results</dd>
+            <dt>What we beat</dt><dd>Two classics of supercritical airfoil design, fitted to the same A-71 wing and tail</dd>
+            <dt>Holds under</dt><dd>Wing and horizontal tail trimmed at C<sub>L</sub> 0.30, 0.35 and 0.40, VSPAERO, 19×49 mesh</dd>
+            <dt>Fair comparison</dt><dd>Every airfoil was given its own twist search under the same −6° tail limit</dd>
           </dl>
         </article>
       </div>
+      <p class="fine" id="correction"><strong>Correction, 21 December 2026.</strong> An earlier version of this page compared viscous section drag with the wrong airfoil file, an early PAVANA shape that had been labelled as VT/DD 26246. We have withdrawn both claims that relied on it, and the benchmark now stands at 7 of 8 gates. The induced-drag results used the correct published airfoil and are unchanged.</p>
 
       <section class="ref-panel" id="reference" aria-labelledby="refTitle">
         <h3 id="refTitle">Who we beat: a peer-reviewed reference from Tsinghua University</h3>
@@ -198,16 +199,16 @@
       <article class="chart-card two-col">
         <header>
           <p class="kicker">Result 3 · The viscous gate</p>
-          <h3>A 19% "win" on a coarse mesh became a 6.2% loss on the finest one</h3>
+          <h3>A coarse mesh misled us, and the finest one corrected our choice</h3>
         </header>
         <div class="trap">
-          <div class="trap-tile good"><span>Coarse SU2 mesh</span><strong>−19%</strong><em>section drag ("a win")</em></div>
-          <div class="trap-tile bad"><span>Finest SU2 mesh</span><strong>+6.2%</strong><em>section drag (a loss)</em></div>
+          <div class="trap-tile"><span>Coarse SU2 mesh</span><strong>About 25%</strong><em>shift in section drag from the mesh alone</em></div>
+          <div class="trap-tile bad"><span>Finest SU2 mesh</span><strong>+7.1%</strong><em>section drag of our earlier pick vs the stock airfoil</em></div>
           <p>A mesh study revealed that the coarse SU2 mesh moves drag by about 25%, far too much to rank airfoils reliably. Accepting that lesson, we redid the 96-airfoil viscous map on a finer mesh and dropped the pick. The trimmed winner from Result 2 also fails here, with section drag of 0.0251 against 0.0175 for the stock airfoil, because removing aft camber creates a shock at cruise Mach.</p>
-          <p class="overcame"><strong>How we overcame it:</strong> remapping 96 airfoils on the finer mesh, we found four that outperform the published airfoil by 2.6% to 5.8% in viscous drag. <a class="src" href="#candidates">See the new airfoils</a></p>
+          <p class="overcame"><strong>How we overcame it:</strong> we remapped 96 airfoils on the finer mesh and then ranked the candidates by trimmed drag. The two leaders reached 5.9% and 4.5% less trimmed induced drag than the published airfoil. <a class="src" href="#candidates">See the new airfoils</a></p>
         </div>
         <div>
-          <div class="chart" id="chartViscous" role="img" aria-label="Finest-mesh section drag for three airfoils"></div>
+          <div class="chart" id="chartViscous" role="img" aria-label="Finest-mesh section drag for the stock airfoil and an earlier PAVANA pick"></div>
           <p class="chart-note">Finest-mesh 2D section drag coefficient (lower is better). SU2 RANS, Mach 0.72, Re 5.4 million, section C<sub>L</sub> 0.50.</p>
         </div>
       </article>
@@ -217,16 +218,11 @@
     <section class="section" id="candidates" aria-labelledby="candTitle">
       <div class="section-head">
         <h2 id="candTitle" class="display-title">Envision it</h2>
-        <p class="section-sub">Mapping 96 airfoils with SU2 RANS on a fine mesh, we ranked them by trimmed drag and confirmed four on the finest mesh. The reference is airfoil VT/DD 26246 from the <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noreferrer">SuperFoil dataset</a> of supercritical airfoils (Yang, Li, Zhang and Chen; CC BY-SA 4.0). Updated <span data-asof></span>.</p>
+        <p class="section-sub">Mapping 96 airfoils with SU2 RANS on a fine mesh, we ranked the candidates by trimmed drag and solved a shortlist of four on the finest mesh. The reference is airfoil VT/DD 26246 from the <a class="src" href="https://huggingface.co/datasets/yunplus/SuperFoil" target="_blank" rel="noreferrer">SuperFoil dataset</a> of supercritical airfoils (Yang, Li, Zhang and Chen; CC BY-SA 4.0). Updated <span data-asof></span>.</p>
       </div>
 
       <div class="cand-grid">
         <div class="cand-figures">
-          <div class="cand-tile">
-            <span>Viscous section drag vs the published airfoil</span>
-            <strong>2.6% to 5.8% lower</strong>
-            <em>All four confirmed candidates, finest SU2 mesh, Mach 0.72, Re 5.4 million, section C<sub>L</sub> 0.50</em>
-          </div>
           <div class="cand-tile">
             <span>Two leading airfoils, trimmed induced drag after twist optimization</span>
             <strong>5.9% and 4.5% lower</strong>
@@ -470,12 +466,13 @@
         <p class="section-sub">Where the work stands as of <span data-asof></span>.</p>
       </div>
       <ol class="timeline">
-        <li class="done"><h3>Viscous map on a finer SU2 mesh</h3><p>We solved 87 of 96 airfoils and measured the published, stock and earlier-pick airfoils on the finest mesh.</p></li>
-        <li class="done"><h3>Rank viscous-passing airfoils by trimmed drag</h3><p>Of the 26 candidates, 11 outperformed the published airfoil on both measures at stock twist.</p></li>
-        <li class="done"><h3>Confirm the shortlist on the finest SU2 mesh</h3><p>We confirmed four airfoils at 2.6% to 5.8% below the published airfoil.</p></li>
+        <li class="done"><h3>Viscous map on a finer SU2 mesh</h3><p>We solved 87 of 96 airfoils and measured the stock and earlier-pick airfoils on the finest mesh.</p></li>
+        <li class="done"><h3>Rank the candidates by trimmed drag</h3><p>We compared 26 candidates at stock twist and carried the strongest forward.</p></li>
+        <li class="done"><h3>Solve the shortlist on the finest SU2 mesh</h3><p>We solved four shortlisted airfoils on the finest mesh.</p></li>
         <li class="done"><h3>Coarse twist searches for the two leaders</h3><p>The two leaders reached 5.9% and 4.5% below the published airfoil in trimmed induced drag.</p></li>
-        <li class="done"><h3>Gradient-based airfoil design with ADflow</h3><p>Designed with adjoint gradients, a new PAVANA airfoil passes all 8 benchmark gates, with 10.5% less trimmed induced drag than the published wing on the finest mesh.</p></li>
+        <li class="done"><h3>Gradient-based airfoil design with ADflow</h3><p>Designed with adjoint gradients, a new PAVANA airfoil passes 7 of 8 benchmark gates, with 10.5% less trimmed induced drag than the published wing on the finest mesh.</p></li>
         <li class="done"><h3>Head-to-head with classic supercritical airfoils</h3><p>Scored at equal moment on the same wing and tail, the PAVANA airfoil outperforms NASA SC(2)-0614 and DFVLR R4, two classics of supercritical design.</p></li>
+        <li class="active"><h3>Viscous check against the published airfoil</h3><p>We are repeating the viscous section comparison with the true VT/DD 26246 shape, which will settle the eighth gate.</p></li>
         <li class="active"><h3>Finer-mesh twist optimization and final verification</h3><p>Next comes a 19×49 twist search for the two leaders, followed by full verification on the finest 25×65 mesh.</p></li>
         <li><h3>Toward the whole aircraft</h3><p>Adding the fuselage, nacelles and thrust to the trim model and running a full 3D viscous check, we will take PAVANA from the wing to the whole aircraft, bringing us one step closer to flight that burns less fuel.</p></li>
       </ol>

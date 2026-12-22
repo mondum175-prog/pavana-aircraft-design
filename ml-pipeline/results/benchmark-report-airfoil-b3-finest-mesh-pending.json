@@ -188,12 +188,8 @@
       {
         "id": "viscous_check",
         "requirement": "An independent viscous (SU2) check does not lose to the published reference",
-        "status": "pass",
-        "evidence": {
-          "candidate_cd": 0.01223665908,
-          "reference_cd": 0.01282361985,
-          "scope": "2D SU2 RANS section, Mach 0.72, Re 5.4e6, CL 0.50, finest mesh (scale 0.5); also ahead on scale 0.7 (0.01171 vs 0.01376)"
-        }
+        "status": "not_assessed",
+        "evidence": "Corrected 2026-12-21: the section labelled 'published' in this SU2/ADflow comparison was pavana-published.dat, an early PAVANA shape (13.9% thick), not SuperFoil VT/DD 26246 (9.0% thick). The comparison is withdrawn. See CORRECTION.md."
       },
       {
         "id": "thickness_and_fuel",
@@ -252,9 +248,9 @@
       }
     ],
     "counts": {
-      "pass": 6,
+      "pass": 5,
       "fail": 1,
-      "not_assessed": 1
+      "not_assessed": 2
     },
     "verdict": "fail"
   },

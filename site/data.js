@@ -4,7 +4,7 @@
 // results/ reports, the FRONTIER//26 write-up, and the PAVANA compilation README.
 // Update here, and the page follows.
 window.PAVANA_DATA = {
-  asOf: "20 December 2026",
+  asOf: "21 December 2026",
 
   // Result 1: wing alone, induced-drag reduction vs the published SuperFoil
   // VT/DD 26246 wing at stock twist. Mean of CL 0.30, 0.35, 0.40 at Mach 0.78.
@@ -31,10 +31,9 @@ window.PAVANA_DATA = {
   // Result 3: SU2 RANS 2D section drag at Mach 0.72, Re 5.4 million, section CL 0.50.
   viscousFinest: [
     { label: "Stock A-71 airfoil", value: 0.01273, series: "stock" },
-    { label: "Published SuperFoil", value: 0.01282, series: "reference" },
     { label: "Earlier PAVANA pick", value: 0.01363, series: "ours" }
   ],
-  viscousTrap: { coarse: -19, finest: 6.2, meshShift: 25 },
+  viscousTrap: { finestVsStock: 7.1, meshShift: 25 },
   trimmedWinnerSection: { ours: 0.0251, stock: 0.0175 },
 
   // Latest result: the three-lift PAVANA section (w2) on the A-71 wing and tail,
@@ -43,8 +42,9 @@ window.PAVANA_DATA = {
   latest: {
     trimmedFinest: 10.52,   // % less mean trimmed induced drag vs published, 25×65
     trimmedFine: 10.37,     // same on 19×49
-    gatesPassed: 8,
-    viscous: { ours: 0.01095, published: 0.01109 } // SU2 RANS 2D section, CL 0.50
+    // The viscous gate is open: its earlier runs used the wrong reference file
+    // (an early PAVANA shape, not VT/DD 26246), so it is not counted as passed.
+    gatesPassed: 7
   },
 
   // Equal-moment ranking: every section on the same wing and tail, each with its
