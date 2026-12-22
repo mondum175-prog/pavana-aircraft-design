@@ -1,4 +1,5 @@
 {
+  "correction": "Withdrawn 2026-12-22: these wing runs changed the airfoil only at the kink station, not along the full span, and the solver drag reading was unreliable. Do not use the induced-drag gains or the gate score. See CORRECTION.md.",
   "scope": "Wing plus horizontal-tail trim and static margin in VSPAERO.\n\nScope, stated plainly: lifting surfaces only (main wing and horizontal tail as thin\nsurfaces from the archived A-71 model). Fuselage, nacelles, pylons, vertical tail and\nthrust moments are not in this model, so this is a tail-on trim screen, not the full\n30-gate whole-aircraft acceptance. Limits come from the original benchmark:\n|CL residual| < 0.001, |Cm| < 0.001 about the CG, alpha in [-4, 10] deg, tail\nincidence in [-6, 6] deg, static margin 5% to 20% of the reference chord.",
   "candidate": {
     "camber_controls_over_chord": [
@@ -253,7 +254,7 @@
       {
         "id": "drag_vs_published",
         "requirement": "Lower induced drag than the published reference at every lift point, same solver settings",
-        "status": "pass",
+        "status": "not_assessed",
         "evidence": {
           "ratios": [
             0.8986832588454559,
@@ -266,7 +267,7 @@
       {
         "id": "mesh_independence",
         "requirement": "The drag advantage changes by under one percentage point between the two finer meshes",
-        "status": "pass",
+        "status": "not_assessed",
         "evidence": {
           "fine": {
             "mean_improvement_percent": 8.198279586615486,
@@ -306,7 +307,7 @@
       {
         "id": "aircraft_trim",
         "requirement": "Whole-aircraft trim: residual pitching moment below 0.001 within control limits",
-        "status": "pass",
+        "status": "not_assessed",
         "evidence": {
           "cm_residual": 9.7048108e-05,
           "within_control_limits": true,
@@ -326,7 +327,7 @@
       {
         "id": "static_margin",
         "requirement": "Positive static margin",
-        "status": "pass",
+        "status": "not_assessed",
         "evidence": {
           "static_margin": 0.1657242239023485
         }
@@ -342,16 +343,16 @@
       {
         "id": "solver_convergence",
         "requirement": "Every solver history used as evidence is converged",
-        "status": "pass",
+        "status": "not_assessed",
         "evidence": {
           "all_histories_accepted": true
         }
       }
     ],
     "counts": {
-      "pass": 7,
+      "pass": 2,
       "fail": 0,
-      "not_assessed": 1
+      "not_assessed": 6
     },
     "verdict": "incomplete"
   },

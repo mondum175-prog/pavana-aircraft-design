@@ -1,4 +1,5 @@
 {
+  "correction": "Withdrawn 2026-12-22: these wing runs changed the airfoil only at the kink station, not along the full span, and the solver drag reading was unreliable. Do not use the induced-drag gains or the gate score. See CORRECTION.md.",
   "scope": "Stage 3, first pass: centre-of-gravity position against trimmed drag.\n\nThe cambered wing's nose-down pitching moment has to be cancelled by the tail. Moving the\ncentre of gravity aft lets the wing's lift cancel part of it, so the tail carries less\ndownload and trimmed induced drag falls; static margin falls by the same fraction of chord.\nThis sweeps the shift for one design and for the published airfoil at stock twist (each at\nthe same shift, so the comparison stays like for like) and reports drag, tail setting and\nstatic margin, flagging the shifts that keep static margin within 5% to 20%.",
   "mesh": [
     19,

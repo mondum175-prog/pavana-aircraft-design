@@ -1,5 +1,7 @@
 # Wing sections scored at equal moment
 
+> Withdrawn 22 December 2026: the induced-drag comparisons and gate scores below came from wing runs that changed the airfoil only at the kink station, with an unreliable drag reading. See [CORRECTION.md](../../../CORRECTION.md).
+
 Generated 2026-12-21 04:22 UTC. Interim rows are marked; searches still running are refreshed on every sync.
 
 Each section is put on the same PAVANA wing and tail and given its own twist search (VSPAERO, 19x49 panels, trimmed at three lift points, tail limit -6 deg enforced). A section with a large nose-down moment therefore pays for it in trimmed induced drag. Section drag is ADflow RANS at Mach 0.72, Re 5.4e6, CL 0.50, 1000 chords.
@@ -18,7 +20,7 @@ Each section is put on the same PAVANA wing and tail and given its own twist sea
 
 Notes
 
-- Corrected 21 December 2026: the section Cm and section drag once listed for the published airfoil belonged to an early PAVANA shape and were withdrawn. The trimmed induced drag column used the correct airfoil. See [CORRECTION.md](../../../CORRECTION.md).
+- Corrected 21 December 2026: the section Cm and section drag once listed for the published airfoil belonged to an early PAVANA shape and were withdrawn. See [CORRECTION.md](../../../CORRECTION.md).
 - Trimmed induced drag is wing plus tail only, inviscid. Fuselage and engines are not modelled.
 - 'vs published' is the mean ratio of trimmed induced drag at the three lift points against the published VT/DD 26246 wing on the same panel density; negative is better.
 - Section drag and trimmed induced drag are not added into one number here: the section value is 2D at CL 0.50 and the wing value is 3D at wing CL 0.30 to 0.40, so a sum would need a sweep and area conversion that has not been validated.

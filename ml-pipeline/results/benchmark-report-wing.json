@@ -1,4 +1,5 @@
 {
+  "correction": "Withdrawn 2026-12-22: these wing runs changed the airfoil only at the kink station, not along the full span, and the solver drag reading was unreliable. Do not use the induced-drag gains or the gate score. See CORRECTION.md.",
   "candidate_twist_deg": {
     "root": 1.966812,
     "kink": 1.246498,
@@ -382,7 +383,7 @@
       {
         "id": "drag_vs_published",
         "requirement": "Lower induced drag than the published reference at every lift point, same solver settings",
-        "status": "pass",
+        "status": "not_assessed",
         "evidence": {
           "ratios": [
             0.9063137602540674,
@@ -395,7 +396,7 @@
       {
         "id": "mesh_independence",
         "requirement": "The drag advantage changes by under one percentage point between the two finer meshes",
-        "status": "pass",
+        "status": "not_assessed",
         "evidence": {
           "fine": {
             "mean_improvement_percent": 8.03219737899571,
@@ -455,16 +456,16 @@
       {
         "id": "solver_convergence",
         "requirement": "Every solver history used as evidence is converged",
-        "status": "pass",
+        "status": "not_assessed",
         "evidence": {
           "all_histories_accepted": true
         }
       }
     ],
     "counts": {
-      "pass": 5,
+      "pass": 2,
       "fail": 0,
-      "not_assessed": 3
+      "not_assessed": 6
     },
     "verdict": "incomplete"
   }

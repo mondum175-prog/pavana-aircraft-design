@@ -1,5 +1,7 @@
 # What is running now and why (updated 2026-12-19 01:06 UTC)
 
+> Withdrawn 22 December 2026: the induced-drag comparisons and gate scores below came from wing runs that changed the airfoil only at the kink station, with an unreliable drag reading. See [CORRECTION.md](../../CORRECTION.md).
+
 - 2026-12-21 03:55 UTC: cmP04 optimisation finished (coarse mean 128.41 vs 127.21 for w2, Cm -0.040). Its middle-mesh three-lift check is running, and its wing twist search (trimB\cmP04-19x49, chain-eq2.ps1) was started to see whether the smaller moment buys more trimmed induced drag than the 1.2 counts of section drag it costs.
 - 2026-12-21 02:50 UTC: cmP02 (moment floor -0.02) stopped by hand and not restarted: after 82 iterations it could not hold lift 0.50 with that moment and the mean drag was 157 counts and rising. cmP04 (floor -0.04) is feasible, coarse mean 128.57 against 127.21 for w2, still running.
 - 2026-12-21 01:05 UTC: all equal-moment twist searches are finished or were ended by hand once flat for hours (sc0614 238 designs, cm10 129, sc0714 131, stock 133); equal-moment.md is final for these rows. Pattern: the less nose-down the section, the lower the trimmed induced drag (w2 -10.4%, cm10 -8.5%, stock -2.2%, R4 +1.7%, SC(2)-0614 +1.8%, SC(2)-0714 +6.6%). Next runs started for that reason: 'cmP04' and 'cmP02' = the w2 three-lift optimisation repeated with a TIGHTER moment floor (-0.04 and -0.02), to find where section-drag cost overtakes trim gain; each gets a wing twist search afterwards. cm10m (middle-mesh continuation) still running.

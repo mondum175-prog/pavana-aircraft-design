@@ -1,4 +1,5 @@
 {
+  "correction": "Withdrawn 2026-12-22: these wing runs changed the airfoil only at the kink station, not along the full span, and the solver drag reading was unreliable. Do not use the induced-drag gains or the gate score. See CORRECTION.md.",
   "section_file": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\pavana-ml-rebuild\\benchmark\\airfoils\\pavana-w2.dat",
   "scope": "Wing plus horizontal-tail trim and static margin in VSPAERO.\n\nScope, stated plainly: lifting surfaces only (main wing and horizontal tail as thin\nsurfaces from the archived A-71 model). Fuselage, nacelles, pylons, vertical tail and\nthrust moments are not in this model, so this is a tail-on trim screen, not the full\n30-gate whole-aircraft acceptance. Limits come from the original benchmark:\n|CL residual| < 0.001, |Cm| < 0.001 about the CG, alpha in [-4, 10] deg, tail\nincidence in [-6, 6] deg, static margin 5% to 20% of the reference chord.",
   "candidate": {
@@ -254,7 +255,7 @@
       {
         "id": "drag_vs_published",
         "requirement": "Lower induced drag than the published reference at every lift point, same solver settings",
-        "status": "pass",
+        "status": "not_assessed",
         "evidence": {
           "ratios": [
             0.8731324953120365,
@@ -267,7 +268,7 @@
       {
         "id": "mesh_independence",
         "requirement": "The drag advantage changes by under one percentage point between the two finer meshes",
-        "status": "pass",
+        "status": "not_assessed",
         "evidence": {
           "fine": {
             "mean_improvement_percent": 10.366512744778767,
@@ -290,8 +291,12 @@
       {
         "id": "viscous_check",
         "requirement": "An independent viscous (SU2) check does not lose to the published reference",
-        "status": "not_assessed",
-        "evidence": "Corrected 2026-12-21: the section labelled 'published' in this SU2/ADflow comparison was pavana-published.dat, an early PAVANA shape (13.9% thick), not SuperFoil VT/DD 26246 (9.0% thick). The comparison is withdrawn. See CORRECTION.md."
+        "status": "fail",
+        "evidence": {
+          "candidate_cd": 0.01095,
+          "reference_cd": 0.00882,
+          "scope": "2D SU2 RANS section at CL 0.50 against the correct SuperFoil VT/DD 26246 (9.0% thick; w2 is 14.0% thick). Repeated 2026-12-22."
+        }
       },
       {
         "id": "thickness_and_fuel",
@@ -307,7 +312,7 @@
       {
         "id": "aircraft_trim",
         "requirement": "Whole-aircraft trim: residual pitching moment below 0.001 within control limits",
-        "status": "pass",
+        "status": "not_assessed",
         "evidence": {
           "cm_residual": 5.94432e-07,
           "within_control_limits": true,
@@ -327,7 +332,7 @@
       {
         "id": "static_margin",
         "requirement": "Positive static margin",
-        "status": "pass",
+        "status": "not_assessed",
         "evidence": {
           "static_margin": 0.1663478016296803
         }
@@ -343,18 +348,18 @@
       {
         "id": "solver_convergence",
         "requirement": "Every solver history used as evidence is converged",
-        "status": "pass",
+        "status": "not_assessed",
         "evidence": {
           "all_histories_accepted": true
         }
       }
     ],
     "counts": {
-      "pass": 7,
-      "fail": 0,
-      "not_assessed": 1
+      "pass": 2,
+      "fail": 1,
+      "not_assessed": 5
     },
-    "verdict": "incomplete"
+    "verdict": "fail"
   },
   "static_margin_in_original_5_to_20_percent_range": true
 }
