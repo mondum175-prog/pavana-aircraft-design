@@ -125,7 +125,7 @@
     document.getElementById("datasetRows").innerHTML = D.dataset
       .map((r) => `<tr><th scope="row">${r.source}</th><td>${r.category}</td><td>${r.license}</td><td class="num">${fmt.format(r.records)}</td></tr>`)
       .join("") +
-      `<tr class="total"><th scope="row">Total</th><td></td><td></td><td class="num">${fmt.format(D.dataset.reduce((a, r) => a + r.records, 0))}</td></tr>`;
+      `<tr class="total"><th scope="row">Source total</th><td></td><td></td><td class="num">${fmt.format(D.dataset.reduce((a, r) => a + r.records, 0))}</td></tr><tr class="total"><th scope="row">Compiled records</th><td></td><td></td><td class="num">${fmt.format(D.compiledRecords)}</td></tr>`;
     const b = D.beams;
     document.getElementById("beamStats").innerHTML = [
       ["Load and envelope cases", fmt.format(b.cases)],

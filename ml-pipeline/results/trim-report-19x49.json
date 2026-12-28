@@ -25,7 +25,7 @@
           "cdiw": 0.008277739631,
           "cm_residual": 1.400828e-06,
           "cl_residual": -6.020589999877757e-07,
-          "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trim-19x49\\cases\\candidate\\cl30-step2",
+          "receipt_path": "[local]/cl30-step2",
           "within_control_limits": true
         },
         {
@@ -38,7 +38,7 @@
           "cdiw": 0.010193738449,
           "cm_residual": 1.201822e-06,
           "cl_residual": -4.833739999932085e-07,
-          "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trim-19x49\\cases\\candidate\\cl35-step2",
+          "receipt_path": "[local]/cl35-step2",
           "within_control_limits": true
         },
         {
@@ -51,7 +51,7 @@
           "cdiw": 0.01237933239,
           "cm_residual": -1.5215474e-05,
           "cl_residual": -5.871378200000832e-05,
-          "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trim-19x49\\cases\\candidate\\cl40-step1",
+          "receipt_path": "[local]/cl40-step1",
           "within_control_limits": true
         }
       ],
@@ -81,7 +81,7 @@
           "cdiw": 0.007760583586,
           "cm_residual": 8.434188e-06,
           "cl_residual": -2.7010689999662496e-06,
-          "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trim-19x49\\cases\\best-airfoil-stock-twist\\cl30-step2",
+          "receipt_path": "[local]/cl30-step2",
           "within_control_limits": true
         },
         {
@@ -94,7 +94,7 @@
           "cdiw": 0.009684092689,
           "cm_residual": 5.138932e-06,
           "cl_residual": -1.6903189999917245e-06,
-          "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trim-19x49\\cases\\best-airfoil-stock-twist\\cl35-step2",
+          "receipt_path": "[local]/cl35-step2",
           "within_control_limits": true
         },
         {
@@ -107,7 +107,7 @@
           "cdiw": 0.011879674208,
           "cm_residual": -2.736686e-06,
           "cl_residual": 8.622749999576129e-07,
-          "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trim-19x49\\cases\\best-airfoil-stock-twist\\cl40-step2",
+          "receipt_path": "[local]/cl40-step2",
           "within_control_limits": true
         }
       ],
@@ -137,7 +137,7 @@
           "cdiw": 0.006610274736,
           "cm_residual": -3.7825828e-05,
           "cl_residual": 1.08894410000282e-05,
-          "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trim-19x49\\cases\\published-stock-twist\\cl30-step2",
+          "receipt_path": "[local]/cl30-step2",
           "within_control_limits": true
         },
         {
@@ -150,7 +150,7 @@
           "cdiw": 0.008500013396,
           "cm_residual": -4.6840731e-05,
           "cl_residual": 1.368799300000001e-05,
-          "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trim-19x49\\cases\\published-stock-twist\\cl35-step2",
+          "receipt_path": "[local]/cl35-step2",
           "within_control_limits": true
         },
         {
@@ -163,7 +163,7 @@
           "cdiw": 0.010668564947,
           "cm_residual": -4.6176496e-05,
           "cl_residual": 1.3659908999985593e-05,
-          "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trim-19x49\\cases\\published-stock-twist\\cl40-step2",
+          "receipt_path": "[local]/cl40-step2",
           "within_control_limits": true
         }
       ],

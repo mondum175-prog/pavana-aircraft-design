@@ -48,7 +48,7 @@
           "alpha_deg": 0.25663735149999994,
           "cdiw": 0.00533268988,
           "cmy": -0.121536918469,
-          "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\fine-published-stock-twist\\a0p2566373515"
+          "receipt_path": "[local]/a0p2566373515"
         },
         {
           "target_cl": 0.35,
@@ -58,7 +58,7 @@
           "alpha_deg": 0.7567587891000002,
           "cdiw": 0.007122618806,
           "cmy": -0.123453701371,
-          "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\fine-published-stock-twist\\a0p7567587891"
+          "receipt_path": "[local]/a0p7567587891"
         },
         {
           "target_cl": 0.4,
@@ -68,7 +68,7 @@
           "alpha_deg": 1.2569391556999998,
           "cdiw": 0.009188889874,
           "cmy": -0.125316635672,
-          "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\fine-published-stock-twist\\a1p2569391557"
+          "receipt_path": "[local]/a1p2569391557"
         }
       ],
       "candidate": {
@@ -82,7 +82,7 @@
             "alpha_deg": -2.4379192522000004,
             "cdiw": 0.00483356843,
             "cmy": -0.178454568993,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\fine-candidate\\am2p4379192522"
+            "receipt_path": "[local]/am2p4379192522"
           },
           {
             "target_cl": 0.35,
@@ -92,7 +92,7 @@
             "alpha_deg": -1.9382367955999997,
             "cdiw": 0.006566039207,
             "cmy": -0.180654013448,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\fine-candidate\\am1p9382367956"
+            "receipt_path": "[local]/am1p9382367956"
           },
           {
             "target_cl": 0.4,
@@ -102,7 +102,7 @@
             "alpha_deg": -1.4425544605,
             "cdiw": 0.008552772369,
             "cmy": -0.183260678961,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\fine-candidate\\am1p4425544605"
+            "receipt_path": "[local]/am1p4425544605"
           }
         ],
         "vs_published_as_installed": {
@@ -127,7 +127,7 @@
             "alpha_deg": 0.25663735149999994,
             "cdiw": 0.00533268988,
             "cmy": -0.121536918469,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\fine-published-stock-twist\\a0p2566373515"
+            "receipt_path": "[local]/a0p2566373515"
           },
           {
             "target_cl": 0.35,
@@ -137,7 +137,7 @@
             "alpha_deg": 0.7567587891000002,
             "cdiw": 0.007122618806,
             "cmy": -0.123453701371,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\fine-published-stock-twist\\a0p7567587891"
+            "receipt_path": "[local]/a0p7567587891"
           },
           {
             "target_cl": 0.4,
@@ -147,7 +147,7 @@
             "alpha_deg": 1.2569391556999998,
             "cdiw": 0.009188889874,
             "cmy": -0.125316635672,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\fine-published-stock-twist\\a1p2569391557"
+            "receipt_path": "[local]/a1p2569391557"
           }
         ],
         "vs_published_as_installed": {
@@ -172,7 +172,7 @@
             "alpha_deg": -0.7128677185000001,
             "cdiw": 0.005236146352,
             "cmy": -0.161171932013,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\fine-best-airfoil-stock-twist\\am0p7128677185"
+            "receipt_path": "[local]/am0p7128677185"
           },
           {
             "target_cl": 0.35,
@@ -182,7 +182,7 @@
             "alpha_deg": -0.2141563792,
             "cdiw": 0.007001716378,
             "cmy": -0.163354234205,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\fine-best-airfoil-stock-twist\\am0p2141563792"
+            "receipt_path": "[local]/am0p2141563792"
           },
           {
             "target_cl": 0.4,
@@ -192,7 +192,7 @@
             "alpha_deg": 0.2861157838000001,
             "cdiw": 0.009046725176,
             "cmy": -0.165339409811,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\fine-best-airfoil-stock-twist\\a0p2861157838"
+            "receipt_path": "[local]/a0p2861157838"
           }
         ],
         "vs_published_as_installed": {
@@ -217,7 +217,7 @@
           "alpha_deg": 0.14856324810000004,
           "cdiw": 0.005330452831,
           "cmy": -0.124638816522,
-          "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\finer-published-stock-twist\\a0p1485632481"
+          "receipt_path": "[local]/a0p1485632481"
         },
         {
           "target_cl": 0.35,
@@ -227,7 +227,7 @@
           "alpha_deg": 0.6500883952,
           "cdiw": 0.007124549047,
           "cmy": -0.126672518706,
-          "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\finer-published-stock-twist\\a0p6500883952"
+          "receipt_path": "[local]/a0p6500883952"
         },
         {
           "target_cl": 0.4,
@@ -237,7 +237,7 @@
           "alpha_deg": 1.1519033633,
           "cdiw": 0.00919735433,
           "cmy": -0.128655205435,
-          "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\finer-published-stock-twist\\a1p1519033633"
+          "receipt_path": "[local]/a1p1519033633"
         }
       ],
       "candidate": {
@@ -251,7 +251,7 @@
             "alpha_deg": -2.5662963548,
             "cdiw": 0.004840875641,
             "cmy": -0.18171758915,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\finer-candidate\\am2p5662963548"
+            "receipt_path": "[local]/am2p5662963548"
           },
           {
             "target_cl": 0.35,
@@ -261,7 +261,7 @@
             "alpha_deg": -2.0653322118000004,
             "cdiw": 0.006576063993,
             "cmy": -0.184079748344,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\finer-candidate\\am2p0653322118"
+            "receipt_path": "[local]/am2p0653322118"
           },
           {
             "target_cl": 0.4,
@@ -271,7 +271,7 @@
             "alpha_deg": -1.5668769225,
             "cdiw": 0.008572685579,
             "cmy": -0.186674199999,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\finer-candidate\\am1p5668769225"
+            "receipt_path": "[local]/am1p5668769225"
           }
         ],
         "vs_published_as_installed": {
@@ -296,7 +296,7 @@
             "alpha_deg": 0.14856324810000004,
             "cdiw": 0.005330452831,
             "cmy": -0.124638816522,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\finer-published-stock-twist\\a0p1485632481"
+            "receipt_path": "[local]/a0p1485632481"
           },
           {
             "target_cl": 0.35,
@@ -306,7 +306,7 @@
             "alpha_deg": 0.6500883952,
             "cdiw": 0.007124549047,
             "cmy": -0.126672518706,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\finer-published-stock-twist\\a0p6500883952"
+            "receipt_path": "[local]/a0p6500883952"
           },
           {
             "target_cl": 0.4,
@@ -316,7 +316,7 @@
             "alpha_deg": 1.1519033633,
             "cdiw": 0.00919735433,
             "cmy": -0.128655205435,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\finer-published-stock-twist\\a1p1519033633"
+            "receipt_path": "[local]/a1p1519033633"
           }
         ],
         "vs_published_as_installed": {
@@ -341,7 +341,7 @@
             "alpha_deg": -0.8444639492999999,
             "cdiw": 0.005229954596,
             "cmy": -0.164678845254,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\finer-best-airfoil-stock-twist\\am0p8444639493"
+            "receipt_path": "[local]/am0p8444639493"
           },
           {
             "target_cl": 0.35,
@@ -351,7 +351,7 @@
             "alpha_deg": -0.3434648340000001,
             "cdiw": 0.007002787161,
             "cmy": -0.166919942602,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\finer-best-airfoil-stock-twist\\am0p3434648340"
+            "receipt_path": "[local]/am0p3434648340"
           },
           {
             "target_cl": 0.4,
@@ -361,7 +361,7 @@
             "alpha_deg": 0.15791875760000004,
             "cdiw": 0.009051829864,
             "cmy": -0.169055364682,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\verify-final\\cases\\finer-best-airfoil-stock-twist\\a0p1579187576"
+            "receipt_path": "[local]/a0p1579187576"
           }
         ],
         "vs_published_as_installed": {

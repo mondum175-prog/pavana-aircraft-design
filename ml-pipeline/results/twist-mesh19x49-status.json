@@ -53,7 +53,7 @@
         "alpha_deg": -2.4379787056,
         "cdiw": 0.004833378427,
         "cmy": -0.178454304002,
-        "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\twist-best-airfoil-mesh19x49\\cases\\g0003-7c9d4812f804\\am2p4379787056"
+        "receipt_path": "[local]/am2p4379787056"
       },
       {
         "target_cl": 0.35,
@@ -63,7 +63,7 @@
         "alpha_deg": -1.9382414588999999,
         "cdiw": 0.006566021775,
         "cmy": -0.180653993186,
-        "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\twist-best-airfoil-mesh19x49\\cases\\g0003-7c9d4812f804\\am1p9382414589"
+        "receipt_path": "[local]/am1p9382414589"
       },
       {
         "target_cl": 0.4,
@@ -73,7 +73,7 @@
         "alpha_deg": -1.4425583414,
         "cdiw": 0.008552755765,
         "cmy": -0.183260661849,
-        "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\twist-best-airfoil-mesh19x49\\cases\\g0003-7c9d4812f804\\am1p4425583414"
+        "receipt_path": "[local]/am1p4425583414"
       }
     ],
     "comparison": {

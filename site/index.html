@@ -61,13 +61,13 @@
 
       <dl class="stat-row three" aria-label="PAVANA in numbers">
         <div class="stat">
-          <dt>Training data</dt>
-          <dd><strong>218,248</strong> trials</dd>
-          <p>measured by flow solvers and used to train PAVANA's drag model</p>
+          <dt>Wing archive</dt>
+          <dd><strong>218,247</strong> trials</dd>
+          <p>complete wing trials after removing one repeated shape</p>
         </div>
         <div class="stat">
           <dt>Open data</dt>
-          <dd><strong>164,668</strong> records</dd>
+          <dd><strong>164,667</strong> records</dd>
           <p>drawn together from five openly licensed aerospace datasets</p>
         </div>
         <div class="stat">
@@ -92,7 +92,7 @@
     <section class="section" id="results" aria-labelledby="beatTitle">
       <div class="section-head">
         <h2 id="beatTitle" class="display-title">Where we stand</h2>
-        <p class="section-sub">We are solving each wing again with its airfoil placed along the full span, and new results will appear here once they have been verified.</p>
+        <p class="section-sub">We completed six full-span searches. Three wings failed at least one fine-mesh check, so the comparison remains incomplete.</p>
       </div>
 
       <div class="chart-card" id="correction">
@@ -194,7 +194,7 @@
       </div>
 
       <ol class="pipeline" aria-label="PAVANA pipeline">
-        <li><span>Data</span><p>218,248 solver-measured wing trials, plus 164,668 open aerospace records</p></li>
+        <li><span>Data</span><p>218,247 wing trials and 164,667 records in the compiled aerospace table</p></li>
         <li><span>Learn</span><p>A neural-network drag model with uncertainty</p></li>
         <li><span>Search</span><p>CMA-ES plus model-picked candidates, 12–18 solvers in parallel</p></li>
         <li><span>Measure</span><p>OpenVSP geometry and VSPAERO at matched lift</p></li>
@@ -210,7 +210,7 @@
           <div class="nn-wrap">
 <svg class="nn-diagram" viewBox="0 0 640 430" role="img" aria-labelledby="nnTitle nnDesc" xmlns="http://www.w3.org/2000/svg">
 <title id="nnTitle">How PAVANA's neural networks think</title>
-<desc id="nnDesc">Shape controls for camber and twist go into an ensemble of neural networks. Each network predicts the wing's drag. Where the predictions agree the model is confident; where they spread apart it is uncertain. The search sends the most promising and most uncertain shapes to the flow solvers, and each measured result is fed back to retrain the networks.</desc>
+<desc id="nnDesc">Shape controls for camber and twist go into an ensemble of neural networks. Each network predicts the wing's drag. The spread between predictions helps prioritize solver checks. The search sends the most promising and most uncertain shapes to the flow solvers, and each measured result is fed back to retrain the networks.</desc>
 <defs>
 <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8eef7"/></marker>
 <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,0.16)"/><stop offset="1" stop-color="rgba(255,255,255,0.05)"/></linearGradient>
@@ -301,7 +301,7 @@
 <text x="230.0" y="238" class="small" text-anchor="middle">shape</text>
 <text x="370.0" y="238" class="small" text-anchor="middle">drag</text>
 <text x="304" y="292" class="small" text-anchor="middle">several networks, trained separately</text>
-<text x="304" y="306" class="small" text-anchor="middle">on 218,248 solver-measured wings</text>
+<text x="304" y="306" class="small" text-anchor="middle">on archived wing trials</text>
 <path d="M410,145 L446,145" class="arrow" marker-end="url(#ah)"/>
 <rect x="452" y="40" width="168" height="250" rx="12" class="blk"/>
 <text x="536" y="66" class="small" text-anchor="middle">each network votes</text>
@@ -313,7 +313,7 @@
 <circle cx="517.5" cy="108" r="4.5" class="vote"/>
 <circle cx="520.2" cy="108" r="4.5" class="vote"/>
 <line x1="515.4" y1="93" x2="515.4" y2="123" class="mean"/>
-<text x="536" y="140" class="t" text-anchor="middle">agree → confident</text>
+<text x="536" y="140" class="t" text-anchor="middle">agree → low spread</text>
 <line x1="470" y1="190" x2="602" y2="190" class="axis"/>
 <rect x="487.8" y="179" width="93.8" height="22" rx="11" class="band wide"/>
 <circle cx="493.8" cy="190" r="4.5" class="vote"/>
@@ -322,7 +322,7 @@
 <circle cx="557.1" cy="190" r="4.5" class="vote"/>
 <circle cx="575.6" cy="190" r="4.5" class="vote"/>
 <line x1="536.0" y1="175" x2="536.0" y2="205" class="mean"/>
-<text x="536" y="222" class="t" text-anchor="middle">disagree → uncertain</text>
+<text x="536" y="222" class="t" text-anchor="middle">disagree → high spread</text>
 <text x="470" y="262" class="small" text-anchor="start">lower drag</text>
 <text x="602" y="262" class="small" text-anchor="end">higher</text>
 <rect x="350" y="350" width="270" height="70" rx="12" class="blk act"/>
@@ -342,11 +342,10 @@
       <div class="model-grid one">
         <article class="model-card">
           <h3>The neural network, in brief</h3>
-          <p>At its core, PAVANA's drag model is a small team of neural networks trained on wings the solvers have already measured. Given a handful of shape controls for camber and twist, each network predicts the wing's induced drag. Where the networks agree, the prediction is trusted, and where they disagree, the model recognizes its own uncertainty.</p>
-          <p>This design allows the search to spend expensive solver time only on the most promising and most informative shapes. The network never decides a result. It suggests candidates, and every number on this page was measured by a solver, which reflects our commitment to evidence over prediction.</p>
+          <p>At its core, PAVANA's drag model is a small team of neural networks trained on wings the solvers have already measured. Given a handful of shape controls for camber and twist, each network predicts the wing's induced drag. We use disagreement among the networks to prioritize solver checks.</p>
+          <p>This design allows the search to spend expensive solver time only on the most promising and most informative shapes. The network suggests candidates. The solver checks each selected design.</p>
           <dl class="model-stats">
-            <div><dt>Training data</dt><dd>218,248 measured trials</dd></div>
-            <div><dt>Error on unseen frontier designs</dt><dd>~0.02% of the measured drag range</dd></div>
+            <div><dt>Wing archive</dt><dd>218,247 trials after removing one repeated shape</dd></div>
             <div><dt>Hardware</dt><dd>One RTX 4070 GPU</dd></div>
           </dl>
         </article>
@@ -358,7 +357,7 @@
     <!-- Data -->
     <section class="section" id="data" aria-labelledby="dataTitle">
       <div class="section-head">
-        <h2 id="dataTitle">164,668 openly licensed aerospace records in one table.</h2>
+        <h2 id="dataTitle">164,667 openly licensed aerospace records in one table.</h2>
         <p class="section-sub">Built so that others can build on it, the table keeps each row's source, original ID, license and required credit. It is now being prepared for open release.</p>
       </div>
       <div class="data-grid">
@@ -392,7 +391,7 @@
         <li class="done"><h3>Solve the shortlist on the finest SU2 mesh</h3><p>We solved four shortlisted airfoils on the finest mesh.</p></li>
         <li class="done"><h3>Gradient-based airfoil design with ADflow</h3><p>We designed a new PAVANA airfoil, w2, with adjoint gradients.</p></li>
         <li class="done"><h3>Viscous check against the published airfoil</h3><p>Repeated with the correct VT/DD 26246 shape, the check showed that w2 has more section drag than the published airfoil.</p></li>
-        <li class="active"><h3>Full-span wing solves</h3><p>We are solving the wings again with each airfoil placed at the root, kink and tip, and with its own twist search. New results will follow once they have been verified.</p></li>
+        <li class="active"><h3>Full-span wing solves</h3><p>Six full-span twist searches have finished. Three wings failed at least one fine-mesh check, so we have no verified six-way ranking.</p></li>
         <li><h3>Toward the whole aircraft</h3><p>Adding the fuselage, nacelles and thrust to the trim model and running a full 3D viscous check, we will take PAVANA from the wing to the whole aircraft, bringing us one step closer to flight that burns less fuel.</p></li>
       </ol>
     </section>
@@ -433,7 +432,8 @@
           </ol>
         </div>
         <div class="sources-group">
-          <h3>Datasets in our 164,668-record table</h3>
+          <h3>Source datasets for the compiled table</h3>
+          <p>The compiled table contains 164,667 records. We removed one duplicate DeepJEB bracket, 537_142, and kept 142_537. The table shows the counts after that removal.</p>
           <ol>
             <li>AeroVerse. Hugging Face, CC BY 4.0. 104,705 conceptual aircraft. <a class="src" href="https://huggingface.co/datasets/fyyqwq/AeroVerse" target="_blank" rel="noopener">huggingface.co/datasets/fyyqwq/AeroVerse</a></li>
             <li>S. Yoo, L. Jeong, J. Ra, D. Lee, S. Yang, H. Jeong and N. Kang (KAIST, Hanyang University, Narnia Labs). DeepJEB++: Foundation Model-Driven Large-Scale 3D Engineering Dataset via 2D Latent Space Augmentation. 2026. Data: ODC-By 1.0. <a class="src" href="https://arxiv.org/abs/2606.12994" target="_blank" rel="noopener">arxiv.org/abs/2606.12994</a></li>

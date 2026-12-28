@@ -60,7 +60,7 @@
         "cdiw": 0.005951869955,
         "cm_residual": -1.196434e-06,
         "cl_residual": 4.448620000152559e-07,
-        "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\b3-cap6-19x49\\cases\\g0000-0970320bfba2\\cl30-step2",
+        "receipt_path": "[local]/cl30-step2",
         "within_control_limits": true
       },
       {
@@ -73,7 +73,7 @@
         "cdiw": 0.007818591371,
         "cm_residual": -6.63749e-07,
         "cl_residual": 2.2479900002592146e-07,
-        "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\b3-cap6-19x49\\cases\\g0000-0970320bfba2\\cl35-step2",
+        "receipt_path": "[local]/cl35-step2",
         "within_control_limits": true
       },
       {
@@ -86,7 +86,7 @@
         "cdiw": 0.009962829601,
         "cm_residual": 8.0737e-08,
         "cl_residual": -5.216400000840338e-08,
-        "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\b3-cap6-19x49\\cases\\g0000-0970320bfba2\\cl40-step2",
+        "receipt_path": "[local]/cl40-step2",
         "within_control_limits": true
       }
     ],

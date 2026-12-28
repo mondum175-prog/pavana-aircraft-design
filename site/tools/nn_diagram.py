@@ -4,7 +4,7 @@ o=[]
 A=o.append
 A(f'<svg class="nn-diagram" viewBox="0 0 {W} {H}" role="img" aria-labelledby="nnTitle nnDesc" xmlns="http://www.w3.org/2000/svg">')
 A('<title id="nnTitle">How PAVANA\'s neural networks think</title>')
-A('<desc id="nnDesc">Shape controls for camber and twist go into an ensemble of neural networks. Each network predicts the wing\'s drag. Where the predictions agree the model is confident; where they spread apart it is uncertain. The search sends the most promising and most uncertain shapes to the flow solvers, and each measured result is fed back to retrain the networks.</desc>')
+A('<desc id="nnDesc">Shape controls for camber and twist go into an ensemble of neural networks. Each network predicts the wing\'s drag. The spread between predictions helps prioritize solver checks. The search sends the most promising and most uncertain shapes to the flow solvers, and each measured result is fed back to retrain the networks.</desc>')
 A('''<defs>
 <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8eef7"/></marker>
 <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,0.16)"/><stop offset="1" stop-color="rgba(255,255,255,0.05)"/></linearGradient>
@@ -70,7 +70,7 @@ for k in range(4,0,-1):
     net(200+k*8,40+k*8,False)
 net(200,40,True)
 text(304,292,"several networks, trained separately","small","middle")
-text(304,306,"on 218,248 solver-measured wings","small","middle")
+text(304,306,"on archived wing trials","small","middle")
 
 # arrow 2
 A('<path d="M410,145 L446,145" class="arrow" marker-end="url(#ah)"/>')
@@ -86,8 +86,8 @@ def strip(y0,vals,label,conf):
     for x in xs: A(f'<circle cx="{x:.1f}" cy="{y0}" r="4.5" class="vote"/>')
     m=sum(xs)/len(xs); A(f'<line x1="{m:.1f}" y1="{y0-15}" x2="{m:.1f}" y2="{y0+15}" class="mean"/>')
     text(536,y0+32,label,"t","middle")
-strip(108,[0.30,0.33,0.35,0.36,0.38],"agree → confident",True)
-strip(190,[0.18,0.34,0.52,0.66,0.80],"disagree → uncertain",False)
+strip(108,[0.30,0.33,0.35,0.36,0.38],"agree → low spread",True)
+strip(190,[0.18,0.34,0.52,0.66,0.80],"disagree → high spread",False)
 text(470,262,"lower drag","small"); text(602,262,"higher","small","end")
 
 # --- bottom loop

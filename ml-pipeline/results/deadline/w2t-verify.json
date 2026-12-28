@@ -1,6 +1,6 @@
 {
   "correction": "Withdrawn 2026-12-22: these wing runs changed the airfoil only at the kink station, not along the full span, and the solver drag reading was unreliable. Do not use the induced-drag gains or the gate score. See CORRECTION.md.",
-  "section_file": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\pavana-ml-rebuild\\benchmark\\airfoils\\pavana-w2.dat",
+  "section_file": "[local]/pavana-w2.dat",
   "scope": "Wing plus horizontal-tail trim and static margin in VSPAERO.\n\nScope, stated plainly: lifting surfaces only (main wing and horizontal tail as thin\nsurfaces from the archived A-71 model). Fuselage, nacelles, pylons, vertical tail and\nthrust moments are not in this model, so this is a tail-on trim screen, not the full\n30-gate whole-aircraft acceptance. Limits come from the original benchmark:\n|CL residual| < 0.001, |Cm| < 0.001 about the CG, alpha in [-4, 10] deg, tail\nincidence in [-6, 6] deg, static margin 5% to 20% of the reference chord.",
   "candidate": {
     "camber_controls_over_chord": [
@@ -36,7 +36,7 @@
             "cdiw": 0.005781087785,
             "cm_residual": -4.72826e-07,
             "cl_residual": 1.524109999873069e-07,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w2t-verify\\cases\\fine-candidate\\cl30-step2",
+            "receipt_path": "[local]/cl30-step2",
             "within_control_limits": true
           },
           {
@@ -49,7 +49,7 @@
             "cdiw": 0.007637269073,
             "cm_residual": -3.76118e-07,
             "cl_residual": 6.397000001934217e-08,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w2t-verify\\cases\\fine-candidate\\cl35-step2",
+            "receipt_path": "[local]/cl35-step2",
             "within_control_limits": true
           },
           {
@@ -62,7 +62,7 @@
             "cdiw": 0.009771796268,
             "cm_residual": -1.1503e-08,
             "cl_residual": -7.716100003385407e-08,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w2t-verify\\cases\\fine-candidate\\cl40-step2",
+            "receipt_path": "[local]/cl40-step2",
             "within_control_limits": true
           }
         ],
@@ -93,7 +93,7 @@
             "cdiw": 0.006610274736,
             "cm_residual": -3.7825828e-05,
             "cl_residual": 1.08894410000282e-05,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w2t-verify\\cases\\fine-published-stock-twist\\cl30-step2",
+            "receipt_path": "[local]/cl30-step2",
             "within_control_limits": true
           },
           {
@@ -106,7 +106,7 @@
             "cdiw": 0.008500013396,
             "cm_residual": -4.6840731e-05,
             "cl_residual": 1.368799300000001e-05,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w2t-verify\\cases\\fine-published-stock-twist\\cl35-step2",
+            "receipt_path": "[local]/cl35-step2",
             "within_control_limits": true
           },
           {
@@ -119,7 +119,7 @@
             "cdiw": 0.010668564947,
             "cm_residual": -4.6176496e-05,
             "cl_residual": 1.3659908999985593e-05,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w2t-verify\\cases\\fine-published-stock-twist\\cl40-step2",
+            "receipt_path": "[local]/cl40-step2",
             "within_control_limits": true
           }
         ],
@@ -152,7 +152,7 @@
             "cdiw": 0.005837948498,
             "cm_residual": -4.95025e-07,
             "cl_residual": 1.8535500001526373e-07,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w2t-verify\\cases\\finer-candidate\\cl30-step2",
+            "receipt_path": "[local]/cl30-step2",
             "within_control_limits": true
           },
           {
@@ -165,7 +165,7 @@
             "cdiw": 0.007705293644,
             "cm_residual": -5.8542e-08,
             "cl_residual": -6.585999967612111e-09,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w2t-verify\\cases\\finer-candidate\\cl35-step2",
+            "receipt_path": "[local]/cl35-step2",
             "within_control_limits": true
           },
           {
@@ -178,7 +178,7 @@
             "cdiw": 0.009849571542,
             "cm_residual": -5.94432e-07,
             "cl_residual": 5.833010000011463e-07,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w2t-verify\\cases\\finer-candidate\\cl40-step2",
+            "receipt_path": "[local]/cl40-step2",
             "within_control_limits": true
           }
         ],
@@ -209,7 +209,7 @@
             "cdiw": 0.006686211462,
             "cm_residual": -2.9943273e-05,
             "cl_residual": 8.673105000023273e-06,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w2t-verify\\cases\\finer-published-stock-twist\\cl30-step2",
+            "receipt_path": "[local]/cl30-step2",
             "within_control_limits": true
           },
           {
@@ -222,7 +222,7 @@
             "cdiw": 0.00858946692,
             "cm_residual": -3.3617552e-05,
             "cl_residual": 9.799581000002888e-06,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w2t-verify\\cases\\finer-published-stock-twist\\cl35-step2",
+            "receipt_path": "[local]/cl35-step2",
             "within_control_limits": true
           },
           {
@@ -235,7 +235,7 @@
             "cdiw": 0.010772853969,
             "cm_residual": -2.9936124e-05,
             "cl_residual": 8.778686999999508e-06,
-            "receipt_path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\trimB\\w2t-verify\\cases\\finer-published-stock-twist\\cl40-step2",
+            "receipt_path": "[local]/cl40-step2",
             "within_control_limits": true
           }
         ],

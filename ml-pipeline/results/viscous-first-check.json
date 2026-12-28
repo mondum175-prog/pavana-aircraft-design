@@ -20,7 +20,7 @@
       "status": "section_screen_met",
       "revision": "pavana-a71-section-multipoint-v1",
       "source": "https://doi.org/10.2514/1.C037365",
-      "path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\viscous\\a71-sections\\1b1ea164eb4179a3c29e8631445ce7a7e0cbca081afe200274f40b2f854b56db\\cruise\\attempt-001\\probe-04-warm",
+      "path": "[local]/probe-04-warm",
       "scope": "2D section diagnostic at matched research conditions",
       "lift_controller": "su2-fixed-angle-bracket-v1",
       "mesh_quality": {
@@ -35,7 +35,7 @@
       },
       "fixed_angle_probes": [
         {
-          "path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\viscous\\a71-sections\\1b1ea164eb4179a3c29e8631445ce7a7e0cbca081afe200274f40b2f854b56db\\cruise\\attempt-001\\probe-01-cold",
+          "path": "[local]/probe-01-cold",
           "alpha_deg": 2.0,
           "history": {
             "cl": 0.5541665581,
@@ -53,7 +53,7 @@
           }
         },
         {
-          "path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\viscous\\a71-sections\\1b1ea164eb4179a3c29e8631445ce7a7e0cbca081afe200274f40b2f854b56db\\cruise\\attempt-001\\probe-02-warm",
+          "path": "[local]/probe-02-warm",
           "alpha_deg": 1.5,
           "history": {
             "cl": 0.4572319998,
@@ -71,7 +71,7 @@
           }
         },
         {
-          "path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\viscous\\a71-sections\\1b1ea164eb4179a3c29e8631445ce7a7e0cbca081afe200274f40b2f854b56db\\cruise\\attempt-001\\probe-03-warm",
+          "path": "[local]/probe-03-warm",
           "alpha_deg": 1.7206024401928903,
           "history": {
             "cl": 0.5007824857,
@@ -89,7 +89,7 @@
           }
         },
         {
-          "path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\viscous\\a71-sections\\1b1ea164eb4179a3c29e8631445ce7a7e0cbca081afe200274f40b2f854b56db\\cruise\\attempt-001\\probe-04-warm",
+          "path": "[local]/probe-04-warm",
           "alpha_deg": 1.7166388046267478,
           "history": {
             "cl": 0.5000252553,
@@ -151,7 +151,7 @@
       "status": "mesh_rejected",
       "revision": "pavana-a71-section-multipoint-v1",
       "source": "https://doi.org/10.2514/1.C037365",
-      "path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\viscous\\a71-sections\\a1530b58709d177f9d52c813c3e8b1b24592b6fc341e09c39ba12172a99bd25a\\cruise\\attempt-001",
+      "path": "[local]/attempt-001",
       "scope": "2D section diagnostic at matched research conditions",
       "lift_controller": "su2-fixed-angle-bracket-v1",
       "blocker": "The viscous mesh has an inverted or collapsed cell",
@@ -170,7 +170,7 @@
       "status": "section_screen_met",
       "revision": "pavana-a71-section-multipoint-v1",
       "source": "https://doi.org/10.2514/1.C037365",
-      "path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\viscous\\a71-sections\\4bfdac2ba0d4bae0ae2f62728435995ab5bff3a6e4b369ce8c7d8f0da82dc307\\cruise\\attempt-001\\probe-06-warm",
+      "path": "[local]/probe-06-warm",
       "scope": "2D section diagnostic at matched research conditions",
       "lift_controller": "su2-fixed-angle-bracket-v1",
       "mesh_quality": {
@@ -185,7 +185,7 @@
       },
       "fixed_angle_probes": [
         {
-          "path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\viscous\\a71-sections\\4bfdac2ba0d4bae0ae2f62728435995ab5bff3a6e4b369ce8c7d8f0da82dc307\\cruise\\attempt-001\\probe-01-cold",
+          "path": "[local]/probe-01-cold",
           "alpha_deg": 2.0,
           "history": {
             "cl": 0.7709421934,
@@ -203,7 +203,7 @@
           }
         },
         {
-          "path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\viscous\\a71-sections\\4bfdac2ba0d4bae0ae2f62728435995ab5bff3a6e4b369ce8c7d8f0da82dc307\\cruise\\attempt-001\\probe-02-warm",
+          "path": "[local]/probe-02-warm",
           "alpha_deg": 1.5,
           "history": {
             "cl": 0.6658518156,
@@ -221,7 +221,7 @@
           }
         },
         {
-          "path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\viscous\\a71-sections\\4bfdac2ba0d4bae0ae2f62728435995ab5bff3a6e4b369ce8c7d8f0da82dc307\\cruise\\attempt-001\\probe-03-warm",
+          "path": "[local]/probe-03-warm",
           "alpha_deg": 0.7109086527615479,
           "history": {
             "cl": 0.4987503006,
@@ -239,7 +239,7 @@
           }
         },
         {
-          "path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\viscous\\a71-sections\\4bfdac2ba0d4bae0ae2f62728435995ab5bff3a6e4b369ce8c7d8f0da82dc307\\cruise\\attempt-001\\probe-04-warm",
+          "path": "[local]/probe-04-warm",
           "alpha_deg": 1.105454326380774,
           "history": {
             "cl": 0.5815107533,
@@ -257,7 +257,7 @@
           }
         },
         {
-          "path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\viscous\\a71-sections\\4bfdac2ba0d4bae0ae2f62728435995ab5bff3a6e4b369ce8c7d8f0da82dc307\\cruise\\attempt-001\\probe-05-warm",
+          "path": "[local]/probe-05-warm",
           "alpha_deg": 0.9081814895711608,
           "history": {
             "cl": 0.5399842014,
@@ -275,7 +275,7 @@
           }
         },
         {
-          "path": "C:\\Users\\Monish\\Documents\\Codex\\2026-11-07\\hi\\work\\pavana_ml_rebuild\\viscous\\a71-sections\\4bfdac2ba0d4bae0ae2f62728435995ab5bff3a6e4b369ce8c7d8f0da82dc307\\cruise\\attempt-001\\probe-06-warm",
+          "path": "[local]/probe-06-warm",
           "alpha_deg": 0.7168875133838559,
           "history": {
             "cl": 0.4999270606,

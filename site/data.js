@@ -17,12 +17,13 @@ window.PAVANA_DATA = {
   // withdrawn on 22 December 2026. See the correction note on the page.
 
   // Compiled open dataset (draft, not yet published).
+  compiledRecords: 164667,
   dataset: [
     { source: "AeroVerse", category: "Conceptual whole aircraft", license: "CC BY 4.0", records: 104705 },
     { source: "PAVANA v0.1.0", category: "Aluminium box beam, analytical", license: "CC BY 4.0", records: 39994 },
     { source: "DeepJEB++ v1.2", category: "Jet-engine bracket, FEA", license: "ODC-By 1.0", records: 15360 },
     { source: "Purdue Transonic Wing", category: "Transonic wing, aerostructural", license: "CC BY 4.0", records: 2471 },
-    { source: "DeepJEB v1.0", category: "Jet-engine bracket, FEA", license: "ODC-By 1.0", records: 2138 }
+    { source: "DeepJEB v1.0", category: "Jet-engine bracket, FEA", license: "ODC-By 1.0", records: 2137 }
   ],
 
   beams: {
@@ -33,8 +34,8 @@ window.PAVANA_DATA = {
   },
 
   model: {
-    trials: 218248,
-    frontierErrorPercentOfRange: 0.018,
+    trials: 218247,
+    duplicateTrialsRemoved: 1,
     randomErrorPercentOfRange: 0.067
   }
 };

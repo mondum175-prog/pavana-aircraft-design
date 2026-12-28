@@ -12,7 +12,7 @@ Every figure on the page is in [`data.js`](data.js), so a results update is a on
 - The FRONTIER//26 write-up (`devpost-submission.md`)
 - The PAVANA compilation README and `pavana-sustainable-structures` v0.1.0
 
-The induced-drag results and the benchmark score were withdrawn on 22 December 2026. `npm test` checks that they stay off the page, along with the 164,668-record total.
+The induced-drag results and the benchmark score were withdrawn on 22 December 2026. `npm test` checks that they stay off the page, and checks the wing trial count and the 164,667-record total.
 
 ## Run locally
 

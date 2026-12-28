@@ -33,6 +33,13 @@ test("viscous chart shows no published airfoil", () => {
   assert.ok(!D.viscousFinest.some((r) => r.series === "reference"));
 });
 
-test("dataset totals 164,668 records", () => {
-  assert.strictEqual(D.dataset.reduce((a, r) => a + r.records, 0), 164668);
+test("dataset totals 164,667 records", () => {
+  assert.strictEqual(D.compiledRecords, 164667);
+  const sourceTotal = D.dataset.reduce((sum, row) => sum + row.records, 0);
+  assert.strictEqual(sourceTotal, D.compiledRecords);
+  assert.strictEqual(D.model.trials, 218247);
+  assert.strictEqual(D.model.trials + D.model.duplicateTrialsRemoved, 218248);
+  assert.match(html, /complete wing trials after removing one repeated shape/);
+  assert.doesNotMatch(html, /218,248 solver-measured wings/);
+  assert.doesNotMatch(html, /0\.02%|the prediction is trusted|agree → confident/);
 });

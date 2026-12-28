@@ -20,8 +20,8 @@ The reference is airfoil **VT/DD 26246** from **SuperFoil**, a peer-reviewed sup
 
 ## How it works
 
-- **Data.** 218,248 solver-measured wing trials, plus a compiled table of 164,668 openly licensed aerospace records from five datasets.
-- **Learn.** A deep ensemble in PyTorch on an RTX 4070 predicts a wing's drag from a handful of shape controls, with an uncertainty estimate. On unseen frontier designs its error was about 0.02% of the measured drag range.
+- **Data.** 218,247 wing trials after removing one repeated shape from 218,248 complete screens. The compiled table contains 164,667 records from five aerospace datasets after removing one duplicate DeepJEB record.
+- **Learn.** A deep ensemble in PyTorch on an RTX 4070 predicts a wing's drag from a handful of shape controls, with an uncertainty estimate.
 - **Search.** CMA-ES plus model-picked candidates, with 12 to 18 solvers in parallel and automatic plateau detection.
 - **Measure.** OpenVSP geometry and VSPAERO at matched lift (CL 0.30, 0.35, 0.40, Mach 0.78).
 - **Trim.** A wing-plus-tail solver that holds the target lift with \|Cm\| < 0.001 about the CG.
@@ -56,7 +56,7 @@ This repository holds the source code for the website, the Airfoil Lab and the M
 
 ## Related data
 
-[PAVANA Sustainable Aerospace Structures](https://github.com/mondum175-prog/pavana-sustainable-structures): an openly licensed, independently verified dataset of 39,994 feasible aluminium box-beam designs.
+PAVANA Sustainable Aerospace Structures contains 39,994 feasible aluminium box-beam designs. The source repository is private.
 
 ## Sources
 
@@ -66,5 +66,7 @@ This repository holds the source code for the website, the Airfoil Lab and the M
 - **AI tools:** OpenAI Codex built the original pipeline. Anthropic's Claude rebuilt, re-verified and ran it.
 
 ## License
+
+Original PAVANA code, including the showcase site and Airfoil Lab, is licensed under [Apache License 2.0](LICENSE). Third-party code, fonts, datasets and airfoil coordinates retain their respective licenses.
 
 Results and images: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
