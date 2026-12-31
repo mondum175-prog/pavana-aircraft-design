@@ -127,6 +127,11 @@
       for (let i = 0; i < a.length; i += 4) { tctx.moveTo(a[i], a[i + 1]); tctx.lineTo(a[i + 2], a[i + 3]); }
       tctx.stroke();
     }
+    compose();
+  }
+
+  // lay the stream over the page with the window cut out at its current size
+  function compose() {
     ctx.globalCompositeOperation = "source-over";
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(bg, 0, 0);
@@ -148,17 +153,20 @@
     if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h);
   }
 
+  // the air moves only while the window is still opening and motion isn't paused
+  function flowing() { return hole.e < 0.995 && !document.documentElement.classList.contains("motion-paused"); }
+
   function frame(now) {
     raf = 0;
     const dt = last ? Math.min(2.5, (now - last) / 16.67) : 1;
     last = now; t += dt / 60;
-    if (hole.e < 0.995 && !document.documentElement.classList.contains("motion-paused")) { step(dt); render(); }
+    if (flowing()) { step(dt); render(); }
     if (running) raf = requestAnimationFrame(frame);
   }
   function play() { if (running) return; running = true; last = 0; raf = requestAnimationFrame(frame); }
   function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
 
-  window.addEventListener("intro-hole", () => { if (window.__introHole) hole = window.__introHole; if (!running) render(); });
+  window.addEventListener("intro-hole", () => { if (window.__introHole) hole = window.__introHole; if (!running || !flowing()) compose(); });
   window.addEventListener("resize", () => { size(); render(); });
   window.addEventListener("pointermove", (ev) => {
     const r = canvas.getBoundingClientRect();
