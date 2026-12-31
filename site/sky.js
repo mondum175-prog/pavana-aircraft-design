@@ -105,7 +105,7 @@
     const frame = (now) => {
       raf = 0;
       const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
-      last = now; clock += dt;
+      last = now; if (!document.documentElement.classList.contains("motion-paused")) clock += dt;
       draw();
       if (!document.hidden) raf = requestAnimationFrame(frame);
     };

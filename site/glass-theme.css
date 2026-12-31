@@ -98,28 +98,28 @@ th, td { border-color: rgba(224, 234, 249, 0.16); }
 /* ---------- neural-network diagram ---------- */
 .nn-wrap { margin-top: 18px; overflow-x: auto; }
 .nn-diagram { display: block; width: 100%; min-width: 520px; height: auto; font-family: var(--sans); }
-.nn-diagram .t { fill: #f3f7fc; font-size: 12.5px; }
-.nn-diagram .small { fill: #c9d3e0; font-size: 11px; }
-.nn-diagram .step { fill: #fff; font-size: 13px; font-weight: 600; }
-.nn-diagram .blk { fill: rgba(255, 255, 255, 0.07); stroke: rgba(240, 246, 253, 0.3); }
-.nn-diagram .blk.act { fill: rgba(124, 196, 255, 0.12); stroke: rgba(124, 196, 255, 0.5); }
-.nn-diagram .chip { fill: rgba(20, 32, 50, 0.35); stroke: rgba(240, 246, 253, 0.22); }
-.nn-diagram .foil { fill: rgba(124, 196, 255, 0.22); stroke: #7cc4ff; stroke-width: 1.5; }
-.nn-diagram .handle { fill: #e8c77a; stroke: rgba(20, 30, 45, 0.8); stroke-width: 1.5; }
-.nn-diagram .net { fill: rgba(30, 44, 66, 0.55); stroke: rgba(240, 246, 253, 0.35); }
-.nn-diagram .net.back { fill: rgba(30, 44, 66, 0.35); stroke: rgba(240, 246, 253, 0.18); }
-.nn-diagram .edge { stroke: rgba(180, 215, 255, 0.28); stroke-width: 1; }
-.nn-diagram .node { fill: #2b3c56; stroke: #cfe6ff; stroke-width: 1.5; }
-.nn-diagram .node.in { fill: #e8c77a; stroke: #fff3d6; }
-.nn-diagram .node.out { fill: #7cc4ff; stroke: #fff; }
-.nn-diagram .axis { stroke: rgba(240, 246, 253, 0.4); stroke-width: 1.5; }
-.nn-diagram .band.ok { fill: rgba(63, 191, 106, 0.22); stroke: rgba(120, 230, 160, 0.6); }
-.nn-diagram .band.wide { fill: rgba(232, 199, 122, 0.16); stroke: rgba(232, 199, 122, 0.6); }
-.nn-diagram .vote { fill: #7cc4ff; stroke: #fff; stroke-width: 1.2; }
-.nn-diagram .mean { stroke: #fff; stroke-width: 2; }
-.nn-diagram .arrow { fill: none; stroke: #e8eef7; stroke-width: 1.6; }
-.nn-diagram .arrow.thin { stroke-width: 1.2; }
-.nn-diagram .arrow.loop { stroke-dasharray: 5 4; stroke: rgba(232, 238, 247, 0.75); }
+.nn-art .t { fill: #f3f7fc; font-size: 12.5px; }
+.nn-art .small { fill: #c9d3e0; font-size: 11px; }
+.nn-art .step { fill: #fff; font-size: 13px; font-weight: 600; }
+.nn-art .blk { fill: rgba(255, 255, 255, 0.07); stroke: rgba(240, 246, 253, 0.3); }
+.nn-art .blk.act { fill: rgba(124, 196, 255, 0.12); stroke: rgba(124, 196, 255, 0.5); }
+.nn-art .chip { fill: rgba(20, 32, 50, 0.35); stroke: rgba(240, 246, 253, 0.22); }
+.nn-art .foil { fill: rgba(124, 196, 255, 0.22); stroke: #7cc4ff; stroke-width: 1.5; }
+.nn-art .handle { fill: #e8c77a; stroke: rgba(20, 30, 45, 0.8); stroke-width: 1.5; }
+.nn-art .net { fill: rgba(30, 44, 66, 0.55); stroke: rgba(240, 246, 253, 0.35); }
+.nn-art .net.back { fill: rgba(30, 44, 66, 0.35); stroke: rgba(240, 246, 253, 0.18); }
+.nn-art .edge { stroke: rgba(180, 215, 255, 0.28); stroke-width: 1; }
+.nn-art .node { fill: #2b3c56; stroke: #cfe6ff; stroke-width: 1.5; }
+.nn-art .node.in { fill: #e8c77a; stroke: #fff3d6; }
+.nn-art .node.out { fill: #7cc4ff; stroke: #fff; }
+.nn-art .axis { stroke: rgba(240, 246, 253, 0.4); stroke-width: 1.5; }
+.nn-art .band.ok { fill: rgba(63, 191, 106, 0.22); stroke: rgba(120, 230, 160, 0.6); }
+.nn-art .band.wide { fill: rgba(232, 199, 122, 0.16); stroke: rgba(232, 199, 122, 0.6); }
+.nn-art .vote { fill: #7cc4ff; stroke: #fff; stroke-width: 1.2; }
+.nn-art .mean { stroke: #fff; stroke-width: 2; }
+.nn-art .arrow { fill: none; stroke: #e8eef7; stroke-width: 1.6; }
+.nn-art .arrow.thin { stroke-width: 1.2; }
+.nn-art .arrow.loop { stroke-dasharray: 5 4; stroke: rgba(232, 238, 247, 0.75); }
 .nn-card { margin-bottom: 18px; }
 .nn-card .nn-wrap { max-width: 860px; margin: 18px auto 0; }
 .nn-card .chart-note { text-align: center; }
@@ -248,3 +248,153 @@ body::before { transition: opacity .8s ease; }
 .intro-flow { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .intro-window { background: radial-gradient(ellipse at 50% 50%, rgba(10, 16, 26, 0.34), rgba(10, 16, 26, 0) 70%); }
 .intro-cue { z-index: 2; }
+
+/* ==========================================================================
+   Readability and layout pass, 25 December 2026
+   ========================================================================== */
+:root {
+  --text-2: #e6ecf4;
+  --text-3: #d0dae7;
+  --reference: #ffa366;
+  --neutral: #c3ccd8;
+  --good: #8ff0b2;
+  --bad: #ffb0a8;
+  --mono: var(--sans);   /* figures share the body face */
+}
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px rgba(10, 18, 30, 0.75); }
+main:focus { outline: none; }
+
+/* the bar stays readable when a light card slides under it */
+.topbar { background: rgba(27, 39, 58, 0.78); }
+.topbar nav a.is-lit { color: #14202f; }
+.topbar nav a { transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
+.nav-glide { background: rgba(240, 247, 255, 0.94); }
+
+/* panels carry a little more shade, so text holds up over bright cloud */
+.stat, .prestige, .chart-card, .model-card, .ref-panel, .table-shell, .pipeline li,
+.hero-mission-block, .footer, .sources-group { background: rgba(34, 48, 72, 0.5); }
+.section-sub, .timeline { text-shadow: 0 1px 12px rgba(12, 20, 32, 0.75); }
+
+/* one scale for section titles, and no text below 14.5px */
+.section h2.display-title { font-size: clamp(1.85rem, 4.4vw, 3.3rem); line-height: 1.12; letter-spacing: 0.02em; text-wrap: balance; }
+.section-head { max-width: 960px; }
+.section-sub { max-width: 68ch; color: #fff; }
+/* a soft patch of shade behind each section heading, where the cloud is brightest */
+.section-head { position: relative; }
+.section-head::before { content: ""; position: absolute; inset: -34px -60px -30px; z-index: -1; pointer-events: none;
+  background: rgba(20, 30, 46, 0.5); filter: blur(28px); border-radius: 60px; }
+.stat dt, .stat-note, .chart-note, .fine, .trap-tile span, .trap-tile em, .pipeline p, .prestige span, .prestige .src,
+.prestige-label, .figure-card figcaption, .mode-label, .sources-group li, .footer p, thead th { font-size: 0.92rem; }
+.stat dd.stat-note { margin: 0; line-height: 1.45; color: var(--text-3); }
+.viz .tick, .viz .sublabel { font-size: 13px; }
+.chart-note { max-width: 88ch; }
+
+/* corrections: date on the left, explanation on the right */
+.correction { display: grid; grid-template-columns: 250px minmax(0, 72ch); gap: 6px 28px; }
+.correction h3 { font-size: 1rem; line-height: 1.5; }
+.correction p { color: var(--text-2); }
+.correction + .correction { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+/* reference: one panel, with questions beside their answers */
+.ref-panel { padding: 28px; }
+.ref-panel > h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.ref-grid article { padding: 0; background: none; border: 0; border-radius: 0; }
+.ref-grid h4 { margin: 0 0 20px; color: var(--text-2); font-weight: 500; }
+.ref-grid dl { grid-template-columns: 250px minmax(0, 72ch); gap: 14px 28px; }
+.ref-grid dt { font-size: 1rem; color: #fff; }
+.ref-grid dd { margin: 0; font-size: 1rem; }
+
+/* airfoil drawings: blue is always ours, orange is always the reference */
+.foil-card { margin: 0; }
+.foil-card h3 { font-size: 1.3rem; }
+.foil-svg { display: block; width: 100%; height: auto; margin-top: 18px; overflow: visible; }
+.foil-svg path { fill: none; stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.foil-svg .chord { stroke: var(--line-strong); stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
+.foil-svg .f-stock { stroke: var(--neutral); }
+.foil-svg .f-reference { stroke: var(--reference); }
+.foil-svg .f-ours { stroke: var(--ours); }
+.foil-svg.solid .f-stock { fill: rgba(195, 204, 216, 0.16); }
+.foil-svg.solid .f-reference { fill: rgba(255, 163, 102, 0.16); }
+.foil-svg.solid .f-ours { fill: rgba(124, 196, 255, 0.18); }
+.legend { list-style: none; padding: 0; margin-bottom: 0; font-size: 0.95rem; }
+.legend li { display: inline-flex; align-items: center; gap: 9px; }
+.legend .sw { width: 22px; height: 4px; border-radius: 2px; }
+.sw-stock { background: var(--neutral); }
+.foil-trio { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.foil-trio strong { display: block; margin-top: 12px; }
+.foil-trio span { color: var(--text-2); font-size: 0.95rem; }
+.cand-grid { margin-bottom: 18px; }
+
+/* aircraft views: the white picture melts into its card */
+.render-row .figure-card { background: #eef2f7; }
+.render-row .figure-card img { mix-blend-mode: multiply; border-radius: 0; }
+.figure-card figcaption { color: #35404f; }
+
+/* network diagram on phones */
+.nn-steps { display: none; }
+.pipeline span::before { color: var(--text-3); font-size: 0.9rem; }
+
+/* dataset table with its own bars */
+.table-shell.compact { margin-top: 0; }
+.cat { display: block; color: var(--text-3); font-size: 0.92rem; }
+.row-bar { display: block; width: var(--w); min-width: 3px; height: 8px; margin-top: 9px; border-radius: 0 4px 4px 0; background: var(--neutral); }
+.row-bar.ours { background: var(--ours); }
+tbody tr:not(.total) th { width: 60%; }
+td.num { font-size: 1rem; }
+
+/* status */
+.status-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; align-items: start; }
+.status-now, .status-done { padding: 28px 28px 4px 34px; background: rgba(34, 48, 72, 0.5); border: 1px solid rgba(240, 246, 253, 0.24); border-radius: var(--radius);
+  box-shadow: var(--glass-shadow); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); }
+.status-now h3 { font-size: 1.25rem; }
+.state { display: block; margin-top: 2px; font-size: 0.92rem; font-weight: 600; color: var(--text-3); }
+.done .state { color: var(--good); }
+.active .state { color: var(--ours); }
+.redo .state { color: #f0d08a; }
+.timeline li.redo::before { background: #f0d08a; border-color: #f0d08a; }
+
+.nn-art .small { fill: #e2e9f2; }
+
+/* pause switch */
+.motion-btn { margin-top: 18px; font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.motion-paused .intro-cue::after { animation: none; }
+
+@media (max-width: 1000px) {
+  .topbar { flex-wrap: nowrap; gap: 14px; padding: 8px 0 8px 18px; }
+  .topbar .wordmark { font-size: 1.15rem; }
+  .topbar nav { flex: 1; width: auto; min-width: 0; gap: 8px; padding: 4px 28px 4px 10px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12px calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, transparent, #000 12px calc(100% - 32px), transparent); }
+  .topbar nav a { font-size: 0.92rem; padding: 0 15px; min-height: 44px; display: inline-flex; align-items: center; }
+  .status-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .correction, .ref-grid dl { grid-template-columns: 1fr; gap: 4px; }
+  .ref-grid dd + dt { margin-top: 14px; }
+  .section { padding-top: 72px; }
+  .chart-card, .model-card, .ref-panel { padding: 22px 20px; }
+  .foil-trio { grid-template-columns: 1fr; gap: 24px; margin-top: 18px; }
+  .foil-trio .foil-svg { margin-top: 0; }
+  #plane3d { height: 250px; }
+  .plane3d-modes { width: 100%; }
+  .nn-diagram { display: none; }
+  .nn-card .nn-wrap { overflow: visible; }
+  .nn-steps { display: grid; gap: 26px; margin: 0; padding: 0; list-style: none; counter-reset: nn; }
+  .nn-steps li { counter-increment: nn; }
+  .nn-steps h4 { margin: 0; font-size: 1.05rem; }
+  .nn-steps h4::before { content: counter(nn) ". "; }
+  .nn-steps svg { display: block; width: 100%; max-width: 270px; height: auto; margin: 14px auto; font-family: var(--sans); }
+  .nn-steps p { color: var(--text-2); margin-top: 4px; }
+  th, td { padding: 14px 12px; }
+  .footer { margin-left: 12px; margin-right: 12px; }
+}
+@media (pointer: coarse) {
+  .btn { min-height: 48px; }
+  .squash-toggle { margin: 7px 0; }
+  .squash-toggle::before { content: ""; position: absolute; inset: -8px; }
+  .mode-label { padding: 11px 0; }
+}
+@media (max-width: 380px) { th, td { padding: 12px 8px; } }
+main { overflow-x: clip; }   /* the heading shade never widens the page */
+.btn-primary { background: rgba(66, 94, 134, 0.78); }
+.btn-primary:hover { background: rgba(84, 116, 160, 0.86); }
+@media (max-width: 700px) { .nn-art .arrow { display: none; } }

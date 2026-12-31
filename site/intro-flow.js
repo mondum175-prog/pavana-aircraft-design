@@ -152,7 +152,7 @@
     raf = 0;
     const dt = last ? Math.min(2.5, (now - last) / 16.67) : 1;
     last = now; t += dt / 60;
-    if (hole.e < 0.995) { step(dt); render(); }
+    if (hole.e < 0.995 && !document.documentElement.classList.contains("motion-paused")) { step(dt); render(); }
     if (running) raf = requestAnimationFrame(frame);
   }
   function play() { if (running) return; running = true; last = 0; raf = requestAnimationFrame(frame); }

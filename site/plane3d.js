@@ -108,7 +108,7 @@
     }`;
   const fs = `
     precision mediump float;
-    uniform vec3 uColor;
+    uniform vec3 uColor; uniform float uGain;
     varying float vE; varying float vDepth; varying float vV; varying float vCp;
     vec3 pressure(float cp) {
       // suction (negative) blue -> cyan -> green -> yellow -> red (stagnation)
@@ -126,7 +126,7 @@
       vec3 hot = vec3(0.95, 0.98, 1.0);
       vec3 base = mix(uColor * (0.55 + 0.45 * vDepth), pressure(vCp) * (0.7 + 0.3 * vDepth), clamp(vV, 0.0, 1.0));
       vec3 col = mix(base, hot, clamp(vE * (1.0 - 0.7 * vV), 0.0, 1.0));
-      gl_FragColor = vec4(col, a * (0.4 + 0.3 * vDepth + 0.3 * vE + 0.2 * vV));
+      gl_FragColor = vec4(col, a * (0.4 + 0.3 * vDepth + 0.3 * vE + 0.2 * vV) * uGain);
     }`;
   function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
   const prog = gl.createProgram();
@@ -145,7 +145,7 @@
   buf(seedA, "aR", 1, gl.STATIC_DRAW);
   buf(cpA, "aCp", 1, gl.STATIC_DRAW);
   const U = (n) => gl.getUniformLocation(prog, n);
-  const uColor = U("uColor"), uRot = U("uRot"), uD = U("uD"), uF = U("uF"), uAspect = U("uAspect"), uSize = U("uSize");
+  const uColor = U("uColor"), uRot = U("uRot"), uD = U("uD"), uF = U("uF"), uAspect = U("uAspect"), uSize = U("uSize"), uGain = U("uGain");
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
   gl.disable(gl.DEPTH_TEST);
@@ -245,7 +245,7 @@
 
   function step(now) {
     if (!pointer.down) {
-      yawVel += (AUTO - yawVel) * 0.012;
+      yawVel += ((document.documentElement.classList.contains("motion-paused") ? 0 : AUTO) - yawVel) * 0.012;
       pitchVel *= 0.92;
       pitch += (0.3 - pitch) * 0.008;
     } else if (pointer.dragged) { yawVel *= 0.8; pitchVel *= 0.8; }
@@ -339,7 +339,10 @@
     gl.uniform3fv(uColor, color);
     gl.uniformMatrix3fv(uRot, false, R);
     gl.uniform1f(uD, D); gl.uniform1f(uF, F); gl.uniform1f(uAspect, W / H);
-    gl.uniform1f(uSize, 2.6 * dpr);
+    // the same points crowd together on a phone, so each one gets smaller and fainter
+    const roomy = Math.min(1, W / 900);
+    gl.uniform1f(uSize, 2.6 * dpr * (0.6 + 0.4 * roomy));
+    gl.uniform1f(uGain, 0.25 + 0.75 * roomy);
     gl.drawArrays(gl.POINTS, 0, N);
   }
 
