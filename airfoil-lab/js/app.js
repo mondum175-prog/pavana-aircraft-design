@@ -126,6 +126,7 @@
       if (Math.abs(yv) < 1e-6) c.setLineDash([6, 5]);
       c.beginPath(); c.moveTo(X(-0.04), gy); c.lineTo(X(1.04), gy); c.stroke(); c.setLineDash([]);
       if (H < 320 && Math.round(Math.abs(yv) / ystep) % 2 === 1) continue;
+      if (W > 520 && gy < 28) continue; // the legend sits here
       c.fillStyle = "rgba(200, 192, 240, 0.4)"; var yl = Math.abs(yv) < 1e-6 ? " 0" : (yv > 0 ? " " : "") + yv.toFixed(state.vscale > 1 ? 3 : 2); c.fillText(yl, 4, gy);
     }
     c.fillStyle = "rgba(200, 192, 240, 0.5)"; c.textAlign = "right"; c.textBaseline = "top";
@@ -155,7 +156,7 @@
       c.strokeStyle = "rgba(126, 227, 255, 0.75)"; c.lineWidth = 1.2;
       c.beginPath(); c.moveTo(tx, tyu); c.lineTo(tx, tyl); c.moveTo(tx - 4, tyu); c.lineTo(tx + 4, tyu); c.moveTo(tx - 4, tyl); c.lineTo(tx + 4, tyl); c.stroke();
       c.fillStyle = "rgba(126, 227, 255, 0.95)"; c.font = "600 10.5px 'IBM Plex Mono', monospace"; c.textAlign = "left"; c.textBaseline = "middle";
-      var tlx = tx + 8, tly = tyu - 10;
+      var tlx = tx + 8, tly = tyl - (tyl - tyu) * 0.28; // inside the section, clear of the control points
       c.fillText("t " + (geo.tmax * 100).toFixed(1) + "%", tlx, tly);
     }
     // control polygons
@@ -372,7 +373,7 @@
   function setRunning(on) {
     running = on;
     if (on) { flow.run(); state.ran = true; } else flow.pause();
-    $("runBtn").textContent = on ? "Pause airflow" : (state.ran ? "Resume airflow" : "Run airflow test");
+    ($("runBtn").querySelector(".fx-label") || $("runBtn")).textContent = on ? "Pause airflow" : (state.ran ? "Resume airflow" : "Run airflow test");
     $("runOverlay").classList.toggle("gone", on || state.ran);
     var chip = $("tunnelState");
     chip.innerHTML = on ? '<i class="live-dot"></i>Airflow on' : '<i class="live-dot idle"></i>' + (state.ran ? "Paused" : "Ready");

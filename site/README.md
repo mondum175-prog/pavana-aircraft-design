@@ -14,8 +14,6 @@ Every figure on the page is in [`data.js`](data.js), so a results update is a on
 
 The induced-drag results and the benchmark score were withdrawn on 22 December 2026. `npm test` checks that they stay off the page, and checks the wing trial count and the 164,667-record total.
 
-The airfoil drawings are inline SVG in `index.html`, using the same outlines as `assets/airfoils-overlay.svg` and `assets/airfoils-true-scale.svg`. Blue is always PAVANA and orange is always the published reference.
-
 ## Run locally
 
 ```bash

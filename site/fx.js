@@ -29,12 +29,10 @@
     let current = null, hovered = null, lastLeft = null;
 
     function place(link) {
-      links.forEach((a) => a.classList.toggle("is-lit", a === link));
       if (!link) { pill.style.opacity = "0"; return; }
       const navBox = nav.getBoundingClientRect(), box = link.getBoundingClientRect();
       const left = box.left - navBox.left + nav.scrollLeft;
-      // "right" is measured from the visible edge, even when the row scrolls
-      const right = nav.clientWidth - (left + box.width);
+      const right = nav.clientWidth - (left + box.width); // measured from the visible edge, even when the row scrolls
       if (reduce || lastLeft === null) {
         pill.style.transition = "opacity .2s ease";
       } else if (left > lastLeft) {
@@ -67,7 +65,6 @@
       const link = best ? links.find((a) => a.getAttribute("href") === "#" + best.id) : null;
       if (link !== current) {
         links.forEach((a) => a.classList.toggle("is-active", a === link));
-        links.forEach((a) => { if (a === link) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
         current = link;
         // on narrow screens the row scrolls, so bring the current section into view
         if (link && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
@@ -77,21 +74,6 @@
     window.addEventListener("scroll", spy, { passive: true });
     window.addEventListener("resize", () => { lastLeft = null; refresh(); });
     spy();
-  }
-
-  // ---------- pause switch for the clouds, the landing airflow and the 3D model ----------
-  const motionBtn = document.getElementById("motionToggle");
-  if (motionBtn) {
-    const root = document.documentElement;
-    const setPaused = (on) => {
-      root.classList.toggle("motion-paused", on);
-      motionBtn.textContent = on ? "Resume background motion" : "Pause background motion";
-      try { localStorage.setItem("pavana-motion", on ? "paused" : "on"); } catch (e) { /* private mode */ }
-    };
-    let saved = null;
-    try { saved = localStorage.getItem("pavana-motion"); } catch (e) { /* private mode */ }
-    if (saved === "paused") setPaused(true);
-    motionBtn.addEventListener("click", () => setPaused(!root.classList.contains("motion-paused")));
   }
 
   // ---------- landing intro: the window opens to fill the screen on the first scroll ----------
