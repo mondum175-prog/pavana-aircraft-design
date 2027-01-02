@@ -89,7 +89,7 @@
     for (const t of ticks) {
       const x = xs(t);
       el("line", { x1: x, x2: x, y1: top, y2: top + rows.length * rowH, class: t === 0 ? "axis-zero" : "grid" }, svg);
-      text(svg, x, height - 8, opts.tickFormat(t), "tick", "middle");
+      text(svg, x, height - 8, opts.tickFormat(t), "tick", x < 16 ? "start" : "middle");
     }
 
     rows.forEach((row, i) => {

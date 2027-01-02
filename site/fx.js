@@ -32,7 +32,7 @@
       if (!link) { pill.style.opacity = "0"; return; }
       const navBox = nav.getBoundingClientRect(), box = link.getBoundingClientRect();
       const left = box.left - navBox.left + nav.scrollLeft;
-      const right = nav.scrollWidth - (left + box.width);
+      const right = nav.clientWidth - (left + box.width); // measured from the visible edge, even when the row scrolls
       if (reduce || lastLeft === null) {
         pill.style.transition = "opacity .2s ease";
       } else if (left > lastLeft) {
@@ -66,6 +66,8 @@
       if (link !== current) {
         links.forEach((a) => a.classList.toggle("is-active", a === link));
         current = link;
+        // on narrow screens the row scrolls, so bring the current section into view
+        if (link && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
         refresh();
       }
     };
