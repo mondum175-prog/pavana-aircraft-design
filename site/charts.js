@@ -41,6 +41,12 @@
     node.addEventListener("pointerenter", show);
     node.addEventListener("pointermove", move);
     node.addEventListener("pointerleave", () => { tooltip.hidden = true; });
+    node.setAttribute("tabindex", "0");
+    node.addEventListener("focus", () => {
+      const r = node.getBoundingClientRect();
+      show({ clientX: r.right, clientY: r.top });
+    });
+    node.addEventListener("blur", () => { tooltip.hidden = true; });
   }
 
   // Bar with rounded data-end, square at the baseline.
@@ -116,11 +122,10 @@
 
   // ---------- tables ----------
   function renderData() {
-    const most = Math.max(...D.dataset.map((r) => r.records));
     document.getElementById("datasetRows").innerHTML = D.dataset
-      .map((r) => `<tr><th scope="row">${r.source}<span class="cat">${r.category}</span><i class="row-bar${r.source.startsWith("PAVANA") ? " ours" : ""}" style="--w:${(100 * r.records / most).toFixed(1)}%"></i></th><td>${r.license}</td><td class="num">${fmt.format(r.records)}</td></tr>`)
+      .map((r) => `<tr><th scope="row">${r.source}</th><td>${r.category}</td><td>${r.license}</td><td class="num">${fmt.format(r.records)}</td></tr>`)
       .join("") +
-      `<tr class="total"><th scope="row">Source total</th><td></td><td class="num">${fmt.format(D.dataset.reduce((a, r) => a + r.records, 0))}</td></tr><tr class="total"><th scope="row">Compiled records</th><td></td><td class="num">${fmt.format(D.compiledRecords)}</td></tr>`;
+      `<tr class="total"><th scope="row">Source total</th><td></td><td></td><td class="num">${fmt.format(D.dataset.reduce((a, r) => a + r.records, 0))}</td></tr><tr class="total"><th scope="row">Compiled records</th><td></td><td></td><td class="num">${fmt.format(D.compiledRecords)}</td></tr>`;
     const b = D.beams;
     document.getElementById("beamStats").innerHTML = [
       ["Load and envelope cases", fmt.format(b.cases)],
@@ -135,6 +140,10 @@
     hbar(document.getElementById("chartViscous"), D.viscousFinest, {
       domain: [0, 0.016], ticks: [0, 0.004, 0.008, 0.012, 0.016],
       tickFormat: (t) => t.toFixed(3), valueFormat: (v) => v.toFixed(5)
+    });
+    hbar(document.getElementById("chartDataset"), D.dataset.map((r) => ({ label: r.source, value: r.records, series: r.source.startsWith("PAVANA") ? "ours" : "stock" })), {
+      domain: [0, 120000], ticks: [0, 40000, 80000, 120000],
+      tickFormat: (t) => `${t / 1000}k`, valueFormat: (v) => fmt.format(v)
     });
   }
 
